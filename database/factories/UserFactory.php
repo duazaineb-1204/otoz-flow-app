@@ -46,6 +46,16 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function admin(): static
+    {
+        return $this->afterMaking(fn (User $user) => $user->is_admin = true);
+    }
+
+    public function deactivated(): static
+    {
+        return $this->afterMaking(fn (User $user) => $user->deactivated_at = now());
+    }
+
     /**
      * Indicate that the model has two-factor authentication configured.
      */

@@ -8,7 +8,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -22,7 +21,7 @@ defineOptions({
 defineProps<{
     status?: string;
     canResetPassword: boolean;
-    canRegister: boolean;
+    accessRemoved?: boolean;
 }>();
 </script>
 
@@ -30,7 +29,17 @@ defineProps<{
     <Head title="Log in" />
 
     <div
-        v-if="status"
+        v-if="accessRemoved"
+        role="alert"
+        class="mb-4 text-center text-sm font-medium text-red-600"
+        data-test="access-removed"
+    >
+        Your access was removed, so you were signed out. Ask an admin to restore
+        it.
+    </div>
+
+    <div
+        v-else-if="status"
         class="mb-4 text-center text-sm font-medium text-green-600"
     >
         {{ status }}
@@ -100,12 +109,8 @@ defineProps<{
             </Button>
         </div>
 
-        <div
-            class="text-center text-sm text-muted-foreground"
-            v-if="canRegister"
-        >
-            Don't have an account?
-            <TextLink :href="register()" :tabindex="5">Sign up</TextLink>
-        </div>
+        <p class="text-center text-sm text-muted-foreground">
+            Accounts are by invitation. Ask an admin if you need one.
+        </p>
     </Form>
 </template>

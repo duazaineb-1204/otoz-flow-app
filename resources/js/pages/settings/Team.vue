@@ -1,0 +1,326 @@
+<script setup lang="ts">
+import { Form, Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import TeamInvitationController from '@/actions/App/Http/Controllers/Settings/TeamInvitationController';
+import TeamMemberController from '@/actions/App/Http/Controllers/Settings/TeamMemberController';
+import Heading from '@/components/Heading.vue';
+import InputError from '@/components/InputError.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { index } from '@/routes/team';
+
+type Member = {
+    id: number;
+    name: string;
+    email: string;
+    isAdmin: boolean;
+    isActive: boolean;
+    isMe: boolean;
+    canDeactivate: boolean;
+    canReactivate: boolean;
+};
+
+type Invitation = {
+    id: number;
+    email: string;
+    name: string | null;
+    isAdmin: boolean;
+    status: 'pending' | 'expired';
+    invitedBy: string | null;
+    expiresAt: string;
+};
+
+const props = defineProps<{
+    members: Member[];
+    invitations: Invitation[];
+    status?: string;
+}>();
+
+defineOptions({
+    layout: {
+        breadcrumbs: [{ title: 'Team access', href: index() }],
+    },
+});
+
+const statusMessage = computed(
+    () =>
+        ({
+            'invitation-sent': 'Invitation sent.',
+            'invitation-revoked':
+                'Invitation cancelled. Its link no longer works.',
+            'member-deactivated': 'Access removed.',
+            'member-reactivated': 'Access restored.',
+        })[props.status ?? ''] ?? null,
+);
+
+const formatDate = (iso: string) =>
+    new Date(iso).toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+    });
+</script>
+
+<template>
+    <Head title="Team access" />
+
+    <h1 class="sr-only">Team access</h1>
+
+    <p
+        v-if="statusMessage"
+        role="status"
+        class="text-sm font-medium text-green-600"
+        data-test="team-status"
+    >
+        {{ statusMessage }}
+    </p>
+
+    <div class="flex flex-col space-y-6">
+        <Heading
+            variant="small"
+            title="Invite someone"
+            description="They get an email with a link to set their password. The link works once and lasts 7 days."
+        />
+
+        <Form
+            v-bind="TeamInvitationController.store.form()"
+            reset-on-success
+            :options="{ preserveScroll: true }"
+            class="space-y-6"
+            v-slot="{ errors, processing }"
+        >
+            <div class="grid gap-2">
+                <Label for="invite-email">Email address</Label>
+                <Input
+                    id="invite-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                />
+                <InputError :message="errors.email" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="invite-name">Name (optional)</Label>
+                <Input
+                    id="invite-name"
+                    name="name"
+                    type="text"
+                    placeholder="Pre-filled on their form"
+                />
+                <InputError :message="errors.name" />
+            </div>
+
+            <Label for="invite-admin" class="flex items-center gap-3">
+                <Checkbox id="invite-admin" name="is_admin" value="1" />
+                <span>Admin: can invite people and remove access</span>
+            </Label>
+
+            <Button :disabled="processing" data-test="send-invitation-button">
+                Send invitation
+            </Button>
+        </Form>
+    </div>
+
+    <div class="flex flex-col space-y-4">
+        <Heading
+            variant="small"
+            title="Invitations not yet accepted"
+            description="Send again for a fresh 7-day link. The old link stops working."
+        />
+
+        <p
+            v-if="invitations.length === 0"
+            class="text-sm text-muted-foreground"
+        >
+            No open invitations.
+        </p>
+
+        <ul v-else class="divide-y rounded-lg border">
+            <li
+                v-for="invitation in invitations"
+                :key="invitation.id"
+                class="flex flex-wrap items-center justify-between gap-3 p-3"
+                :data-test="`invitation-${invitation.id}`"
+            >
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-medium">
+                        {{ invitation.name ?? invitation.email }}
+                        <Badge
+                            v-if="invitation.isAdmin"
+                            variant="secondary"
+                            class="ml-1"
+                            >Admin</Badge
+                        >
+                    </p>
+                    <p class="truncate text-xs text-muted-foreground">
+                        <template v-if="invitation.name"
+                            >{{ invitation.email }} ·
+                        </template>
+                        <span
+                            v-if="invitation.status === 'expired'"
+                            class="text-red-600"
+                            >Expired
+                            {{ formatDate(invitation.expiresAt) }}</span
+                        >
+                        <span v-else
+                            >Expires
+                            {{ formatDate(invitation.expiresAt) }}</span
+                        >
+                        <template v-if="invitation.invitedBy">
+                            · invited by {{ invitation.invitedBy }}</template
+                        >
+                    </p>
+                </div>
+
+                <div class="flex gap-2">
+                    <Form
+                        v-bind="
+                            TeamInvitationController.resend.form(invitation.id)
+                        "
+                        :options="{ preserveScroll: true }"
+                        v-slot="{ processing }"
+                    >
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            :disabled="processing"
+                        >
+                            Send again
+                        </Button>
+                    </Form>
+                    <Form
+                        v-if="invitation.status === 'pending'"
+                        v-bind="
+                            TeamInvitationController.destroy.form(invitation.id)
+                        "
+                        :options="{ preserveScroll: true }"
+                        v-slot="{ processing }"
+                    >
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            :disabled="processing"
+                        >
+                            Cancel
+                        </Button>
+                    </Form>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="flex flex-col space-y-4">
+        <Heading
+            variant="small"
+            title="People with access"
+            description="Removing access signs the person out at once. Their work stays in Flow."
+        />
+
+        <ul class="divide-y rounded-lg border">
+            <li
+                v-for="member in members"
+                :key="member.id"
+                class="flex flex-wrap items-center justify-between gap-3 p-3"
+                :data-test="`member-${member.id}`"
+            >
+                <div class="min-w-0">
+                    <p
+                        class="truncate text-sm font-medium"
+                        :class="{ 'text-muted-foreground': !member.isActive }"
+                    >
+                        {{ member.name }}
+                        <span v-if="member.isMe" class="font-normal"
+                            >(you)</span
+                        >
+                        <Badge
+                            v-if="member.isAdmin"
+                            variant="secondary"
+                            class="ml-1"
+                            >Admin</Badge
+                        >
+                        <Badge
+                            v-if="!member.isActive"
+                            variant="outline"
+                            class="ml-1"
+                            >No access</Badge
+                        >
+                    </p>
+                    <p class="truncate text-xs text-muted-foreground">
+                        {{ member.email }}
+                    </p>
+                </div>
+
+                <Dialog v-if="member.canDeactivate">
+                    <DialogTrigger as-child>
+                        <Button size="sm" variant="outline"
+                            >Remove access</Button
+                        >
+                    </DialogTrigger>
+                    <DialogContent>
+                        <Form
+                            v-bind="
+                                TeamMemberController.deactivate.form(member.id)
+                            "
+                            :options="{ preserveScroll: true }"
+                            class="space-y-6"
+                            v-slot="{ processing }"
+                        >
+                            <DialogHeader class="space-y-3">
+                                <DialogTitle
+                                    >Remove access for
+                                    {{ member.name }}?</DialogTitle
+                                >
+                                <DialogDescription>
+                                    They are signed out at once and can't sign
+                                    in again until access is restored. Nothing
+                                    they did in Flow is deleted.
+                                </DialogDescription>
+                            </DialogHeader>
+                            <DialogFooter class="gap-2">
+                                <DialogClose as-child>
+                                    <Button variant="secondary"
+                                        >Keep access</Button
+                                    >
+                                </DialogClose>
+                                <Button
+                                    type="submit"
+                                    variant="destructive"
+                                    :disabled="processing"
+                                    :data-test="`confirm-deactivate-${member.id}`"
+                                >
+                                    Remove access
+                                </Button>
+                            </DialogFooter>
+                        </Form>
+                    </DialogContent>
+                </Dialog>
+
+                <Form
+                    v-if="member.canReactivate"
+                    v-bind="TeamMemberController.reactivate.form(member.id)"
+                    :options="{ preserveScroll: true }"
+                    v-slot="{ processing }"
+                >
+                    <Button size="sm" variant="outline" :disabled="processing">
+                        Restore access
+                    </Button>
+                </Form>
+            </li>
+        </ul>
+    </div>
+</template>

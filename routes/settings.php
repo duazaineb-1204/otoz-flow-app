@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Controllers\Settings\TeamController;
+use App\Http\Controllers\Settings\TeamInvitationController;
+use App\Http\Controllers\Settings\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
@@ -21,4 +24,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('user-password.update');
 
     Route::inertia('settings/appearance', 'settings/Appearance')->name('appearance.edit');
+
+    // Team access (admins only; enforced by InvitationPolicy and UserPolicy).
+    Route::get('settings/team', [TeamController::class, 'index'])->name('team.index');
+    Route::post('settings/team/invitations', [TeamInvitationController::class, 'store'])
+        ->middleware('throttle:20,1')
+        ->name('team.invitations.store');
+    Route::post('settings/team/invitations/{invitation}/resend', [TeamInvitationController::class, 'resend'])
+        ->middleware('throttle:20,1')
+        ->name('team.invitations.resend');
+    Route::delete('settings/team/invitations/{invitation}', [TeamInvitationController::class, 'destroy'])
+        ->name('team.invitations.destroy');
+    Route::post('settings/team/members/{user}/deactivate', [TeamMemberController::class, 'deactivate'])
+        ->name('team.members.deactivate');
+    Route::post('settings/team/members/{user}/reactivate', [TeamMemberController::class, 'reactivate'])
+        ->name('team.members.reactivate');
 });

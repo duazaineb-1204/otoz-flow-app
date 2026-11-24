@@ -144,7 +144,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // No open registration: people join by invitation (InvitationController).
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([

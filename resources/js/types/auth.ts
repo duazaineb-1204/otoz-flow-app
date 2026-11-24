@@ -4,6 +4,8 @@ export type User = {
     email: string;
     avatar?: string;
     email_verified_at: string | null;
+    is_admin: boolean;
+    deactivated_at: string | null;
     created_at: string;
     updated_at: string;
     [key: string]: unknown;
@@ -11,6 +13,9 @@ export type User = {
 
 export type Auth = {
     user: User;
+    can: {
+        manageTeam: boolean;
+    };
 };
 
 export type TwoFactorConfigContent = {
