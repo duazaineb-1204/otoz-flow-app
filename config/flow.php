@@ -64,6 +64,9 @@ return [
     */
     'late_after_working_days' => (int) env('FLOW_LATE_AFTER_WORKING_DAYS', 3),
 
+    // Working days and stage ages are counted in Japan time.
+    'timezone' => 'Asia/Tokyo',
+
     /*
     | Japan public holidays. Working days skip these and weekends.
     | Extend the list each year.

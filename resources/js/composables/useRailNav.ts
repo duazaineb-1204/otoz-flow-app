@@ -14,7 +14,7 @@ import {
     Sparkles,
     Users,
 } from 'lucide-vue-next';
-import { dashboard } from '@/routes';
+import { board, dashboard } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
 import type { RailGroup } from '@/types';
 
@@ -37,7 +37,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'board',
                     labelKey: 'nav.board',
                     icon: LayoutGrid,
-                    href: null,
+                    href: board(),
                 },
                 { key: 'cars', labelKey: 'nav.cars', icon: Car, href: null },
                 {

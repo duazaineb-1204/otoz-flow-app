@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\InvitationController;
+use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+    Route::get('board', [BoardController::class, 'index'])->name('board');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.
     Route::get('cars/create', [CarController::class, 'create'])->name('cars.create');

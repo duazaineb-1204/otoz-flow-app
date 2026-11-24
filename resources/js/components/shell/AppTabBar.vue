@@ -3,11 +3,11 @@ import { Link } from '@inertiajs/vue3';
 import { Bell, House, LayoutGrid, Menu, ScanLine } from 'lucide-vue-next';
 import { useI18n } from 'vue-i18n';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
-import { dashboard } from '@/routes';
+import { board, dashboard } from '@/routes';
 
 /**
  * Phone tab bar (design `.tabbar`, ≤820px): Today, Board, Scan, Alerts,
- * More. Board, Scan and Alerts stay disabled until their pages exist.
+ * More. Scan and Alerts stay disabled until their pages exist.
  */
 const emit = defineEmits<{ openMenu: [] }>();
 
@@ -31,9 +31,15 @@ const tab =
         >
             <House class="size-5" />{{ t('nav.today') }}
         </Link>
+        <Link
+            :href="board()"
+            :aria-current="isCurrentUrl(board()) ? 'page' : undefined"
+            :class="[tab, 'aria-[current=page]:text-navy']"
+        >
+            <LayoutGrid class="size-5" />{{ t('nav.board') }}
+        </Link>
         <span
             v-for="item in [
-                { key: 'board', icon: LayoutGrid, label: t('nav.board') },
                 { key: 'scan', icon: ScanLine, label: t('shell.scan') },
                 { key: 'alerts', icon: Bell, label: t('shell.alerts') },
             ]"

@@ -253,5 +253,185 @@
         "task": "新しいタスク",
         "taskHint": "インターコムでチームに依頼します。",
         "shortcut": "ショートカット：N"
+    },
+    "stages": {
+        "car_sale": "車両購入",
+        "data_entry": "データ入力",
+        "inland": "陸送",
+        "export_cert": "輸出抹消",
+        "insp_ship": "検査・船積",
+        "forwarder": "フォワーダー",
+        "finance": "入金確認",
+        "bl_release": "BLリリース",
+        "docs_dispatch": "書類発送",
+        "accessories": "付属品",
+        "completed": "完了"
+    },
+    "req": {
+        "car": {
+            "folder_no": "フォルダー番号",
+            "purchase_date": "購入日",
+            "auction_site_id": "オークション会場",
+            "destination_port_id": "仕向港",
+            "make_id": "メーカー",
+            "chassis_no": "車台番号",
+            "purchase_price": "購入価格",
+            "shipping_agent_id": "船会社",
+            "purchase_source": "仕入先",
+            "has_shaken": "車検の有無",
+            "yard_id": "ヤード"
+        },
+        "car_sale": {
+            "vehicle_check": "車両確認",
+            "import_rule": "輸入規制確認",
+            "inspection_required": "検査の要否",
+            "accessories_required": "付属品の要否",
+            "customer_approval": "顧客承認",
+            "auction_payment": "オークション支払い",
+            "car_purchased": "購入済み"
+        },
+        "inland": {
+            "company_id": "陸送会社",
+            "requested_at": "依頼送信日",
+            "sender_name": "送り主",
+            "receiver_name": "受取人",
+            "receiver_at": "ヤード到着"
+        },
+        "export_cert": {
+            "ad_received_date": "AD受領日",
+            "issue_ec_date": "EC発行日",
+            "ec_expiry_date": "EC有効期限",
+            "share_ec": "ECを買主に共有",
+            "english_ec": "英文EC作成",
+            "in_land_transport": "陸送状況"
+        },
+        "insp_ship": {
+            "apply_inspection": "検査申請",
+            "inspection_company_id": "検査会社",
+            "inspection_date": "検査日",
+            "inspection_result": "結果",
+            "booking_status": "ブッキング状況",
+            "ic_issue_date": "IC発行日",
+            "fail_reason": "不合格の理由",
+            "repair_decision": "修理か再出品か",
+            "re_inspection_customer_approval": "再検査の顧客承認",
+            "re_inspection_requested": "再検査依頼",
+            "re_inspection_cost": "再検査費用",
+            "re_inspection_date": "再検査日",
+            "re_inspection_result": "再検査結果"
+        },
+        "forwarder": {
+            "request_consignee_detail": "荷受人情報の依頼",
+            "consignee_name": "荷受人名",
+            "consignee_phone": "荷受人電話",
+            "consignee_address": "荷受人住所",
+            "company_email": "会社メール",
+            "incorporate_cost": "費用計上",
+            "bl_copy_status": "コピーBLの状況",
+            "review_consignee_details": "荷受人確認",
+            "shipping_invoice_status": "船積請求書の状況",
+            "vessel_name": "本船",
+            "etd": "ETD",
+            "eta": "ETA",
+            "car_boarded": "船積済み",
+            "export_document": "輸出書類受領"
+        },
+        "finance": {
+            "share_final_invoice": "最終請求書の共有",
+            "payment_status": "全額入金",
+            "send_docs_approval": "書類送付の承認"
+        },
+        "bl_release": {
+            "bl_dispatch_method": "BL送付方法",
+            "bl_delivery_status": "配達状況",
+            "bl_courier_tracking_id": "宅配追跡番号"
+        },
+        "dispatch": {
+            "export_certificate": "輸出抹消証明書を発送",
+            "original_bl": "BLを発送",
+            "inspection_certificate": "検査証明書を発送",
+            "tracking_no": "宅配追跡番号"
+        },
+        "accessories": {
+            "acc_required": "送付する付属品",
+            "dispatch_date": "発送日",
+            "tracking_no": "追跡番号",
+            "cost": "費用"
+        },
+        "completed": {
+            "recycle_fee": "リサイクル料金",
+            "recycle_app_date": "リサイクル申請日",
+            "recycle_payment_received": "リサイクル料金受領"
+        }
+    },
+    "docs": {
+        "auction_sheet": "オークションシート",
+        "auction_document": "オークション書類",
+        "auction_invoice": "オークション請求書",
+        "proforma_invoice": "プロフォーマインボイス",
+        "export_certificate": "輸出抹消証明書",
+        "english_ec": "英文EC",
+        "export_document": "輸出書類",
+        "ed_document": "ED書類",
+        "inspection_certificate": "検査証明書",
+        "copy_bl": "コピーBL",
+        "original_bl": "オリジナルBL",
+        "bl_surrendered": "サレンダーBL",
+        "shipping_invoice": "船積請求書",
+        "commercial_invoice": "コマーシャルインボイス",
+        "repair_invoice": "修理請求書",
+        "insurance_document": "保険請求書類",
+        "cancellation_document": "キャンセル書類",
+        "recycle_paper": "リサイクル書類",
+        "yard_pictures": "ヤード写真"
+    },
+    "blockers": {
+        "finance_not_fully_paid": "全額入金待ち",
+        "reauction_chosen": "再出品を選択済み：売却を記録してください",
+        "re_inspection_failed": "再検査不合格：再度判断してください",
+        "reauction_in_progress": "再出品中のため保留"
+    },
+    "board": {
+        "title": "ボード",
+        "summary": "{count}台が11のステージを進行中。陸送はデータ入力と並行して進みます。ステージをクリックで絞り込み。",
+        "filterPlaceholder": "フォルダー・車台番号・ディーラーで絞り込み",
+        "filterLabel": "車両を絞り込み",
+        "view": "表示",
+        "boardView": "ボード",
+        "listView": "リスト",
+        "stagesLabel": "ステージ",
+        "filtersLabel": "フィルター",
+        "late": "遅延",
+        "lateCount": "{count}件遅延",
+        "blocked": "ブロック中",
+        "mine": "自分",
+        "office": "拠点",
+        "allOffices": "全拠点",
+        "japan": "日本",
+        "pakistan": "パキスタン",
+        "clear": "クリア",
+        "alongside": "データ入力と並行",
+        "target": "目標 {days} 営業日",
+        "noCars": "車両なし",
+        "noMatch": "条件に合う車両がありません。",
+        "empty": "車両はまだありません。追加して始めましょう。",
+        "next": "次",
+        "fill": "{item}を入力",
+        "fillMore": "{item}ほか{count}件を入力",
+        "complete": "{stage}を完了にする",
+        "lateDays": "遅延・{days}日",
+        "days": "{days}日",
+        "unassigned": "担当者なし",
+        "progress": "このステージの{percent}%完了",
+        "cols": {
+            "folder": "フォルダー",
+            "car": "車両",
+            "stage": "ステージ",
+            "days": "滞留日数",
+            "next": "次の作業",
+            "destination": "仕向地",
+            "owner": "担当"
+        },
+        "openSoon": "車両の詳細は次のステップで追加されます"
     }
 }

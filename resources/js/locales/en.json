@@ -253,5 +253,185 @@
         "task": "New task",
         "taskHint": "Ask a teammate in Intercom.",
         "shortcut": "Shortcut: N"
+    },
+    "stages": {
+        "car_sale": "Car Sale",
+        "data_entry": "Data Entry",
+        "inland": "Inland",
+        "export_cert": "Export Cert",
+        "insp_ship": "Insp & Ship",
+        "forwarder": "Forwarder",
+        "finance": "Finance",
+        "bl_release": "BL Release",
+        "docs_dispatch": "Docs Dispatch",
+        "accessories": "Accessories",
+        "completed": "Completed"
+    },
+    "req": {
+        "car": {
+            "folder_no": "Folder no.",
+            "purchase_date": "Purchase date",
+            "auction_site_id": "Auction site",
+            "destination_port_id": "Destination port",
+            "make_id": "Make",
+            "chassis_no": "Chassis no.",
+            "purchase_price": "Purchase price",
+            "shipping_agent_id": "Shipping partner",
+            "purchase_source": "Purchase source",
+            "has_shaken": "Has shaken",
+            "yard_id": "Yard"
+        },
+        "car_sale": {
+            "vehicle_check": "Vehicle check",
+            "import_rule": "Import rule",
+            "inspection_required": "Inspection required",
+            "accessories_required": "Accessories required",
+            "customer_approval": "Customer approval",
+            "auction_payment": "Auction payment",
+            "car_purchased": "Car purchased"
+        },
+        "inland": {
+            "company_id": "Inland company",
+            "requested_at": "Request sent",
+            "sender_name": "Sender",
+            "receiver_name": "Receiver",
+            "receiver_at": "Received at yard"
+        },
+        "export_cert": {
+            "ad_received_date": "AD received date",
+            "issue_ec_date": "EC issue date",
+            "ec_expiry_date": "EC expiry date",
+            "share_ec": "EC shared with buyer",
+            "english_ec": "English EC prepared",
+            "in_land_transport": "Inland transport"
+        },
+        "insp_ship": {
+            "apply_inspection": "Apply for inspection",
+            "inspection_company_id": "Inspection company",
+            "inspection_date": "Inspection date",
+            "inspection_result": "Result",
+            "booking_status": "Booking status",
+            "ic_issue_date": "IC issue date",
+            "fail_reason": "Failure reason",
+            "repair_decision": "Repair or re-auction",
+            "re_inspection_customer_approval": "Customer approval for re-inspection",
+            "re_inspection_requested": "Re-inspection requested",
+            "re_inspection_cost": "Re-inspection cost",
+            "re_inspection_date": "Re-inspection date",
+            "re_inspection_result": "Re-inspection result"
+        },
+        "forwarder": {
+            "request_consignee_detail": "Consignee details requested",
+            "consignee_name": "Consignee name",
+            "consignee_phone": "Consignee phone",
+            "consignee_address": "Consignee address",
+            "company_email": "Company email",
+            "incorporate_cost": "Incorporate cost",
+            "bl_copy_status": "Copy BL status",
+            "review_consignee_details": "Consignee reviewed",
+            "shipping_invoice_status": "Shipping invoice status",
+            "vessel_name": "Vessel",
+            "etd": "ETD",
+            "eta": "ETA",
+            "car_boarded": "Car boarded",
+            "export_document": "Export document received"
+        },
+        "finance": {
+            "share_final_invoice": "Final invoice shared",
+            "payment_status": "Fully paid",
+            "send_docs_approval": "Send-docs approval"
+        },
+        "bl_release": {
+            "bl_dispatch_method": "BL dispatch method",
+            "bl_delivery_status": "Delivery status",
+            "bl_courier_tracking_id": "Courier tracking ID"
+        },
+        "dispatch": {
+            "export_certificate": "Dispatch the Export Certificate",
+            "original_bl": "Dispatch the BL",
+            "inspection_certificate": "Dispatch the Inspection Certificate",
+            "tracking_no": "Courier tracking number"
+        },
+        "accessories": {
+            "acc_required": "Accessories to send",
+            "dispatch_date": "Dispatch date",
+            "tracking_no": "Tracking no.",
+            "cost": "Cost"
+        },
+        "completed": {
+            "recycle_fee": "Recycle fee",
+            "recycle_app_date": "Recycle application date",
+            "recycle_payment_received": "Recycle payment received"
+        }
+    },
+    "docs": {
+        "auction_sheet": "Auction Sheet",
+        "auction_document": "Auction Document",
+        "auction_invoice": "Auction Invoice",
+        "proforma_invoice": "Proforma Invoice",
+        "export_certificate": "Export Certificate",
+        "english_ec": "English EC",
+        "export_document": "Export Document",
+        "ed_document": "ED Document",
+        "inspection_certificate": "Inspection Certificate",
+        "copy_bl": "Copy BL",
+        "original_bl": "Original BL",
+        "bl_surrendered": "Surrendered BL",
+        "shipping_invoice": "Shipping Invoice",
+        "commercial_invoice": "Commercial Invoice",
+        "repair_invoice": "Repair Invoice",
+        "insurance_document": "Insurance Claim Document",
+        "cancellation_document": "Cancellation Document",
+        "recycle_paper": "Recycle Paper",
+        "yard_pictures": "Yard Photos"
+    },
+    "blockers": {
+        "finance_not_fully_paid": "Waiting for full payment",
+        "reauction_chosen": "Re-auction chosen: record the sale",
+        "re_inspection_failed": "Re-inspection failed: decide again",
+        "reauction_in_progress": "Held while the re-auction runs"
+    },
+    "board": {
+        "title": "Board",
+        "summary": "{count} cars moving through 11 stages. Inland runs alongside Data Entry. Click a stage to filter.",
+        "filterPlaceholder": "Filter folder, chassis, dealer",
+        "filterLabel": "Filter cars",
+        "view": "View",
+        "boardView": "Board",
+        "listView": "List",
+        "stagesLabel": "Stages",
+        "filtersLabel": "Filters",
+        "late": "Late",
+        "lateCount": "{count} late",
+        "blocked": "Blocked",
+        "mine": "Mine",
+        "office": "Office",
+        "allOffices": "All offices",
+        "japan": "Japan",
+        "pakistan": "Pakistan",
+        "clear": "Clear",
+        "alongside": "Runs alongside Data Entry",
+        "target": "target {days} working days",
+        "noCars": "No cars here",
+        "noMatch": "No cars match these filters.",
+        "empty": "No cars yet. Add one to start.",
+        "next": "Next",
+        "fill": "Fill {item}",
+        "fillMore": "Fill {item} and {count} more",
+        "complete": "Mark {stage} as completed",
+        "lateDays": "Late · {days}d",
+        "days": "{days}d",
+        "unassigned": "No owner yet",
+        "progress": "{percent}% of this stage done",
+        "cols": {
+            "folder": "Folder",
+            "car": "Car",
+            "stage": "Stage",
+            "days": "Days in stage",
+            "next": "Next step",
+            "destination": "Destination",
+            "owner": "Owner"
+        },
+        "openSoon": "Opening a car comes in the next step"
     }
 }

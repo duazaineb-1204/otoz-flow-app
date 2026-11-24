@@ -21,4 +21,5 @@ it('passes the frontend regression script', function (string $script) {
     'localeParityRegression',
     'toastRegression',
     'addCarSectionsRegression',
+    'boardRegression',
 ]);
