@@ -71,6 +71,63 @@
         "security": "ログインとセキュリティ",
         "look": "言語と表示",
         "team": "チームアクセス",
-        "description": "プロフィール、ログイン方法、表示設定を管理します。"
+        "description": "プロフィール、ログイン方法、表示設定を管理します。",
+        "lists": "リスト"
+    },
+    "lists": {
+        "title": "リスト",
+        "description": "車両で選ぶ選択肢です。削除せずに無効にしてください。使用中の車両には残りますが、新しい車両では選べなくなります。",
+        "names": {
+            "dealers": "ディーラー",
+            "makes": "メーカー",
+            "car_models": "車種",
+            "countries": "国",
+            "ports": "港",
+            "auction_sites": "オークション会場",
+            "shipping_agents": "船会社",
+            "yards": "ヤード",
+            "inland_companies": "陸送会社",
+            "inspection_companies": "検査会社"
+        },
+        "fields": {
+            "name": "名前",
+            "country_id": "国",
+            "contact_name": "担当者",
+            "email": "メール",
+            "phone": "電話",
+            "make_id": "メーカー",
+            "model_code": "型式",
+            "inspection_required": "検査が必要",
+            "kind": "種類",
+            "channel": "依頼の送信方法"
+        },
+        "options": {
+            "load": "積出港",
+            "destination": "仕向港",
+            "email": "メール",
+            "whatsapp": "WhatsApp",
+            "both": "メールとWhatsApp"
+        },
+        "yes": "はい",
+        "no": "いいえ",
+        "none": "—",
+        "status": "状態",
+        "active": "有効",
+        "off": "無効",
+        "offTag": "無効",
+        "add": "追加",
+        "addTitle": "{list}に追加",
+        "editTitle": "{name}を編集",
+        "edit": "編集",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "switchOff": "無効にする",
+        "switchOn": "有効にする",
+        "search": "このリストを検索",
+        "empty": "このリストはまだ空です。",
+        "noMatch": "一致する項目がありません。",
+        "added": "追加しました。",
+        "saved": "保存しました。",
+        "choose": "選択…"
     }
 }

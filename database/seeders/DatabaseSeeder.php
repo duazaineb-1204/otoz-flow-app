@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $this->call(LookupSeeder::class);
+
         // Local-only admin, so the team-access page can be tried.
         User::factory()->admin()->create([
             'name' => 'Test User',

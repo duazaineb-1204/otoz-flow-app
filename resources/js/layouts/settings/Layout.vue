@@ -6,6 +6,7 @@ import PageHeader from '@/components/flow/PageHeader.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
+import { index as lookupsIndex } from '@/routes/lookups';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import { index as teamIndex } from '@/routes/team';
@@ -27,7 +28,13 @@ const tabs = computed<NavItem[]>(() => [
     ...(page.props.auth.can.manageTeam
         ? [{ title: t('settings.team'), href: teamIndex() }]
         : []),
+    ...(page.props.auth.can.manageLookups
+        ? [{ title: t('settings.lists'), href: lookupsIndex() }]
+        : []),
 ]);
+
+// Lists has a table; the other settings are narrow forms.
+const wide = computed(() => isCurrentOrParentUrl(lookupsIndex()));
 </script>
 
 <template>
@@ -51,7 +58,12 @@ const tabs = computed<NavItem[]>(() => [
         </Link>
     </nav>
 
-    <section class="max-w-xl space-y-12 rounded-2xl bg-surface p-5 shadow-card">
+    <section
+        :class="[
+            'space-y-12 rounded-2xl bg-surface p-5 shadow-card',
+            wide ? 'max-w-none' : 'max-w-xl',
+        ]"
+    >
         <slot />
     </section>
 </template>

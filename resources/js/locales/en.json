@@ -71,6 +71,63 @@
         "security": "Sign-in & security",
         "look": "Language & look",
         "team": "Team access",
-        "description": "Your profile, how you sign in, and how Flow looks for you."
+        "description": "Your profile, how you sign in, and how Flow looks for you.",
+        "lists": "Lists"
+    },
+    "lists": {
+        "title": "Lists",
+        "description": "The choices people pick from on cars. Switch an entry off instead of deleting it: cars that use it keep it, but it is not offered for new ones.",
+        "names": {
+            "dealers": "Dealers",
+            "makes": "Makes",
+            "car_models": "Car models",
+            "countries": "Countries",
+            "ports": "Ports",
+            "auction_sites": "Auction sites",
+            "shipping_agents": "Shipping agents",
+            "yards": "Yards",
+            "inland_companies": "Inland companies",
+            "inspection_companies": "Inspection companies"
+        },
+        "fields": {
+            "name": "Name",
+            "country_id": "Country",
+            "contact_name": "Contact",
+            "email": "Email",
+            "phone": "Phone",
+            "make_id": "Make",
+            "model_code": "Model code",
+            "inspection_required": "Needs inspection",
+            "kind": "Kind",
+            "channel": "Sends requests by"
+        },
+        "options": {
+            "load": "Port of loading",
+            "destination": "Destination port",
+            "email": "Email",
+            "whatsapp": "WhatsApp",
+            "both": "Email and WhatsApp"
+        },
+        "yes": "Yes",
+        "no": "No",
+        "none": "—",
+        "status": "Status",
+        "active": "Active",
+        "off": "Switched off",
+        "offTag": "off",
+        "add": "Add",
+        "addTitle": "Add to {list}",
+        "editTitle": "Edit {name}",
+        "edit": "Edit",
+        "save": "Save",
+        "cancel": "Cancel",
+        "switchOff": "Switch off",
+        "switchOn": "Switch on",
+        "search": "Search this list",
+        "empty": "Nothing in this list yet.",
+        "noMatch": "No entry matches.",
+        "added": "Added.",
+        "saved": "Saved.",
+        "choose": "Choose…"
     }
 }

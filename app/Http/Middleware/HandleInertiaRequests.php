@@ -44,6 +44,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
                 'can' => [
                     'manageTeam' => (bool) $request->user()?->can('viewAny', Invitation::class),
+                    'manageLookups' => (bool) $request->user()?->can('manage-lookups'),
                 ],
             ],
             'preferences' => Preferences::for($request),

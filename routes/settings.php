@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Settings\LookupController;
 use App\Http\Controllers\Settings\PreferencesController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use App\Http\Controllers\Settings\TeamController;
 use App\Http\Controllers\Settings\TeamInvitationController;
 use App\Http\Controllers\Settings\TeamMemberController;
+use App\Support\Lookups\LookupRegistry;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
@@ -28,6 +30,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('settings/preferences', [PreferencesController::class, 'update'])
         ->middleware('throttle:60,1')
         ->name('preferences.update');
+
+    // Reference lists (admins only; the manage-lookups gate).
+    Route::get('settings/lists/{list?}', [LookupController::class, 'index'])
+        ->whereIn('list', LookupRegistry::keys())
+        ->name('lookups.index');
+    Route::post('settings/lists/{list}', [LookupController::class, 'store'])
+        ->whereIn('list', LookupRegistry::keys())
+        ->name('lookups.store');
+    Route::patch('settings/lists/{list}/{entry}', [LookupController::class, 'update'])
+        ->whereIn('list', LookupRegistry::keys())
+        ->whereNumber('entry')
+        ->name('lookups.update');
 
     // Team access (admins only; enforced by InvitationPolicy and UserPolicy).
     Route::get('settings/team', [TeamController::class, 'index'])->name('team.index');
