@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Invitation;
+use App\Support\Preferences;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -45,7 +46,8 @@ class HandleInertiaRequests extends Middleware
                     'manageTeam' => (bool) $request->user()?->can('viewAny', Invitation::class),
                 ],
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'preferences' => Preferences::for($request),
+            'railCollapsed' => $request->cookie('rail_collapsed') === 'true',
         ];
     }
 }

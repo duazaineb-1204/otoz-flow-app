@@ -1,47 +1,48 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
+import { Head, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import PageHeader from '@/components/flow/PageHeader.vue';
 
-defineOptions({
-    layout: {
-        breadcrumbs: [
-            {
-                title: 'Dashboard',
-                href: dashboard(),
-            },
-        ],
-    },
+/**
+ * Today (design `#today`). The work queue, tiles and cards arrive with the
+ * board and Intercom (PLAN.md step 23); for now it greets the user.
+ */
+const { t, locale } = useI18n();
+const page = usePage();
+
+const firstName = computed(() => page.props.auth.user.name.split(' ')[0]);
+
+const greetingKey = computed(() => {
+    const hour = new Date().getHours();
+
+    if (hour < 12) {
+        return 'today.morning';
+    }
+
+    return hour < 18 ? 'today.afternoon' : 'today.evening';
 });
+
+const dateLine = computed(() =>
+    new Date().toLocaleDateString(locale.value === 'ja' ? 'ja-JP' : 'en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+    }),
+);
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head :title="t('nav.today')" />
 
-    <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    <PageHeader
+        :eyebrow="dateLine"
+        :title="t(greetingKey, { name: firstName })"
+    />
+
+    <section
+        class="rounded-xl bg-surface px-4 py-[22px] text-center text-ink-3 shadow-card"
     >
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-        </div>
-        <div
-            class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
-        </div>
-    </div>
+        {{ t('today.empty') }}
+    </section>
 </template>

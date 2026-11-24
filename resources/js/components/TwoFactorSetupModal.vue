@@ -19,7 +19,7 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { Spinner } from '@/components/ui/spinner';
-import { useAppearance } from '@/composables/useAppearance';
+import { usePreferences } from '@/composables/usePreferences';
 import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
 import { confirm } from '@/routes/two-factor';
 import type { TwoFactorConfigContent } from '@/types';
@@ -29,7 +29,7 @@ type Props = {
     twoFactorEnabled: boolean;
 };
 
-const { resolvedAppearance } = useAppearance();
+const { resolvedTheme: resolvedAppearance } = usePreferences();
 
 const props = defineProps<Props>();
 const isOpen = defineModel<boolean>('isOpen');

@@ -1,10 +1,15 @@
-import { createInertiaApp } from '@inertiajs/vue3';
-import { initializeTheme } from '@/composables/useAppearance';
+import { createInertiaApp, router } from '@inertiajs/vue3';
+import {
+    syncPreferences,
+    watchSystemTheme,
+} from '@/composables/usePreferences';
+import { i18n } from '@/i18n';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import type { Preferences } from '@/types';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'OTOZ Flow';
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -18,10 +23,18 @@ createInertiaApp({
                 return AppLayout;
         }
     },
+    withApp(app, { page }) {
+        syncPreferences(page.props.preferences as Preferences);
+        app.use(i18n);
+    },
     progress: {
-        color: '#4B5563',
+        color: '#2563eb',
     },
 });
 
-// This will set light / dark mode on page load...
-initializeTheme();
+// Pick up a language or theme saved on another device.
+router.on('navigate', (event) => {
+    syncPreferences(event.detail.page.props.preferences as Preferences);
+});
+
+watchSystemTheme();

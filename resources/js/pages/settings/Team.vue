@@ -20,7 +20,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { index } from '@/routes/team';
 
 type Member = {
     id: number;
@@ -48,12 +47,6 @@ const props = defineProps<{
     invitations: Invitation[];
     status?: string;
 }>();
-
-defineOptions({
-    layout: {
-        breadcrumbs: [{ title: 'Team access', href: index() }],
-    },
-});
 
 const statusMessage = computed(
     () =>

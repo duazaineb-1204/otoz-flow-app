@@ -2,11 +2,17 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Preferences;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Applies the language and theme before the page renders, so the first
+ * paint already has the right <html lang> and light/dark class.
+ */
 class HandleAppearance
 {
     /**
@@ -16,7 +22,10 @@ class HandleAppearance
      */
     public function handle(Request $request, Closure $next): Response
     {
-        View::share('appearance', $request->cookie('appearance') ?? 'system');
+        $preferences = Preferences::for($request);
+
+        App::setLocale($preferences['locale']);
+        View::share('appearance', $preferences['theme']);
 
         return $next($request);
     }

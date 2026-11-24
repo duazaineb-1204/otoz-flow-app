@@ -1,14 +1,84 @@
 <script setup lang="ts">
-import AppLayout from '@/layouts/app/AppSidebarLayout.vue';
-import type { BreadcrumbItem } from '@/types';
+import { router, usePage } from '@inertiajs/vue3';
+import { useMediaQuery } from '@vueuse/core';
+import { computed, onUnmounted, ref, watch } from 'vue';
+import ToastHost from '@/components/flow/ToastHost.vue';
+import AppRail from '@/components/shell/AppRail.vue';
+import AppTabBar from '@/components/shell/AppTabBar.vue';
+import AppTopBar from '@/components/shell/AppTopBar.vue';
 
-const { breadcrumbs = [] } = defineProps<{
-    breadcrumbs?: BreadcrumbItem[];
-}>();
+/**
+ * The signed-in app shell (design `.app`): rail on the left (232px, or 68px
+ * collapsed), top bar, scrolling page. At ≤820px the rail becomes an
+ * overlay and a tab bar appears at the bottom.
+ */
+const page = usePage();
+
+const phone = useMediaQuery('(max-width: 820px)');
+const collapsed = ref(page.props.railCollapsed);
+const railOpen = ref(false);
+
+function toggleMenu(): void {
+    if (phone.value) {
+        railOpen.value = !railOpen.value;
+
+        return;
+    }
+
+    collapsed.value = !collapsed.value;
+    document.cookie = `rail_collapsed=${collapsed.value};path=/;max-age=${365 * 24 * 60 * 60};SameSite=Lax`;
+}
+
+// Close the phone menu after navigating, and when leaving phone width.
+const stopListening = router.on('navigate', () => (railOpen.value = false));
+onUnmounted(stopListening);
+watch(phone, (isPhone) => !isPhone && (railOpen.value = false));
+
+const showRail = computed(() => !phone.value || railOpen.value);
 </script>
 
 <template>
-    <AppLayout :breadcrumbs="breadcrumbs">
-        <slot />
-    </AppLayout>
+    <div
+        :class="[
+            'grid h-dvh',
+            phone
+                ? 'grid-cols-1'
+                : collapsed
+                  ? 'grid-cols-[68px_1fr]'
+                  : 'grid-cols-[232px_1fr]',
+        ]"
+    >
+        <AppRail
+            v-if="showRail"
+            :collapsed="collapsed"
+            :phone="phone"
+            :class="phone && 'fixed inset-y-0 left-0 z-50 h-dvh w-[270px]'"
+            @close="railOpen = false"
+        />
+        <div
+            v-if="phone && railOpen"
+            class="fixed inset-0 z-[49] bg-[rgba(9,18,30,.42)]"
+            aria-hidden="true"
+            @click="railOpen = false"
+        />
+
+        <div class="flex min-h-0 min-w-0 flex-col">
+            <AppTopBar
+                :menu-expanded="phone ? railOpen : !collapsed"
+                :phone="phone"
+                :collapsed="collapsed"
+                @toggle-menu="toggleMenu"
+            />
+            <main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-auto">
+                <div
+                    class="mx-auto flex max-w-[1360px] flex-col gap-[18px] px-6 pt-[22px] pb-10 max-[820px]:px-3.5 max-[820px]:pt-4 max-[820px]:pb-[90px]"
+                >
+                    <slot />
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <AppTabBar @open-menu="railOpen = true" />
+    <ToastHost />
 </template>

@@ -1,0 +1,117 @@
+import {
+    Bell,
+    Car,
+    ChartColumn,
+    CircleHelp,
+    Flag,
+    House,
+    JapaneseYen,
+    LayoutGrid,
+    MessagesSquare,
+    ScanLine,
+    Settings,
+    Ship,
+    Sparkles,
+    Users,
+} from 'lucide-vue-next';
+import { dashboard } from '@/routes';
+import { edit as editProfile } from '@/routes/profile';
+import type { RailGroup } from '@/types';
+
+/**
+ * The left rail, in the design's order. Pages a later build step adds have
+ * `href: null`; they show dimmed until then (see PLAN.md, section 6).
+ */
+export function useRailNav(): RailGroup[] {
+    return [
+        {
+            labelKey: 'nav.work',
+            items: [
+                {
+                    key: 'today',
+                    labelKey: 'nav.today',
+                    icon: House,
+                    href: dashboard(),
+                },
+                {
+                    key: 'board',
+                    labelKey: 'nav.board',
+                    icon: LayoutGrid,
+                    href: null,
+                },
+                { key: 'cars', labelKey: 'nav.cars', icon: Car, href: null },
+                {
+                    key: 'scan',
+                    labelKey: 'nav.scan',
+                    icon: ScanLine,
+                    href: null,
+                },
+                {
+                    key: 'intercom',
+                    labelKey: 'nav.intercom',
+                    icon: MessagesSquare,
+                    href: null,
+                },
+                {
+                    key: 'finance',
+                    labelKey: 'nav.finance',
+                    icon: JapaneseYen,
+                    href: null,
+                },
+                {
+                    key: 'shipments',
+                    labelKey: 'nav.shipments',
+                    icon: Ship,
+                    href: null,
+                },
+                {
+                    key: 'outcomes',
+                    labelKey: 'nav.outcomes',
+                    icon: Flag,
+                    href: null,
+                },
+            ],
+        },
+        {
+            labelKey: 'nav.insight',
+            items: [
+                {
+                    key: 'alerts',
+                    labelKey: 'nav.alerts',
+                    icon: Bell,
+                    href: null,
+                },
+                {
+                    key: 'analytics',
+                    labelKey: 'nav.analytics',
+                    icon: ChartColumn,
+                    href: null,
+                },
+                {
+                    key: 'copilot',
+                    labelKey: 'nav.copilot',
+                    icon: Sparkles,
+                    href: null,
+                },
+                { key: 'team', labelKey: 'nav.team', icon: Users, href: null },
+            ],
+        },
+        {
+            labelKey: 'nav.support',
+            items: [
+                {
+                    key: 'help',
+                    labelKey: 'nav.help',
+                    icon: CircleHelp,
+                    href: null,
+                },
+                {
+                    key: 'account',
+                    labelKey: 'nav.account',
+                    icon: Settings,
+                    href: editProfile(),
+                },
+            ],
+        },
+    ];
+}

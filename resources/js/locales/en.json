@@ -1,0 +1,76 @@
+{
+    "nav": {
+        "work": "Work",
+        "insight": "Insight",
+        "support": "Support",
+        "today": "Today",
+        "board": "Board",
+        "cars": "Cars",
+        "scan": "Scan & Fill",
+        "intercom": "Intercom",
+        "finance": "Finance chase",
+        "shipments": "Shipments",
+        "outcomes": "Outcomes",
+        "alerts": "Alerts",
+        "analytics": "Analytics",
+        "copilot": "Copilot",
+        "team": "Team",
+        "help": "Help & words",
+        "account": "Account"
+    },
+    "shell": {
+        "mainNav": "Main",
+        "quickNav": "Quick",
+        "menu": "Menu",
+        "closeMenu": "Close menu",
+        "expandMenu": "Expand menu",
+        "collapseMenu": "Collapse menu",
+        "search": "Search folder, chassis, model or action",
+        "new": "New",
+        "language": "Language",
+        "notifications": "Notifications",
+        "switchToDark": "Switch to dark mode",
+        "switchToLight": "Switch to light mode",
+        "comingSoon": "Coming in a later step",
+        "more": "More",
+        "scan": "Scan",
+        "alerts": "Alerts",
+        "settings": "Settings",
+        "logOut": "Sign out",
+        "yourAccount": "Your account",
+        "admin": "Admin",
+        "member": "Member"
+    },
+    "auth": {
+        "tagline": "Every car. Every stage. One place.",
+        "intro": "Track Japan-to-Pakistan exports from auction purchase to final document delivery."
+    },
+    "preferences": {
+        "title": "Language & look",
+        "description": "Saved on your account, so they follow you to any device.",
+        "language": "Language",
+        "theme": "Theme",
+        "mode": "Mode",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System",
+        "basic": "Basic",
+        "advanced": "Advanced",
+        "basicHelp": "Plain words, help under each field, and only what is left to fill.",
+        "advancedHelp": "Field keys, the rule box, and every field.",
+        "saved": "Saved."
+    },
+    "today": {
+        "morning": "Good morning, {name}",
+        "afternoon": "Good afternoon, {name}",
+        "evening": "Good evening, {name}",
+        "empty": "Your work queue appears here once cars are on the board."
+    },
+    "settings": {
+        "profile": "Profile",
+        "security": "Sign-in & security",
+        "look": "Language & look",
+        "team": "Team access",
+        "description": "Your profile, how you sign in, and how Flow looks for you."
+    }
+}

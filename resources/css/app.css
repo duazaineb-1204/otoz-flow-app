@@ -7,166 +7,232 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-    --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
-
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
-
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
-
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
-    --color-sidebar: var(--sidebar-background);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
-}
-
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  OTOZ Flow design tokens, from artifact/otoz-flow-Finalartifact.html.
+  The design tokens (--navy, --surface, --ink …) are the source; the
+  starter kit's component tokens (--primary, --border …) are mapped onto
+  them below, so the reka-ui components pick up the same look.
 */
-@layer base {
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
-    }
-}
-
-@layer utilities {
-    body,
-    html {
-        --font-sans:
-            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-            'Noto Color Emoji';
-    }
-}
-
 :root {
-    --background: hsl(0 0% 100%);
-    --foreground: hsl(0 0% 3.9%);
-    --card: hsl(0 0% 100%);
-    --card-foreground: hsl(0 0% 3.9%);
-    --popover: hsl(0 0% 100%);
-    --popover-foreground: hsl(0 0% 3.9%);
-    --primary: hsl(0 0% 9%);
-    --primary-foreground: hsl(0 0% 98%);
-    --secondary: hsl(0 0% 92.1%);
-    --secondary-foreground: hsl(0 0% 9%);
-    --muted: hsl(0 0% 96.1%);
-    --muted-foreground: hsl(0 0% 45.1%);
-    --accent: hsl(0 0% 96.1%);
-    --accent-foreground: hsl(0 0% 9%);
-    --destructive: hsl(0 84.2% 60.2%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 92.8%);
-    --input: hsl(0 0% 89.8%);
-    --ring: hsl(0 0% 3.9%);
-    --chart-1: hsl(12 76% 61%);
-    --chart-2: hsl(173 58% 39%);
-    --chart-3: hsl(197 37% 24%);
-    --chart-4: hsl(43 74% 66%);
-    --chart-5: hsl(27 87% 67%);
-    --radius: 0.5rem;
-    --sidebar-background: hsl(0 0% 98%);
-    --sidebar-foreground: hsl(240 5.3% 26.1%);
-    --sidebar-primary: hsl(0 0% 10%);
-    --sidebar-primary-foreground: hsl(0 0% 98%);
-    --sidebar-accent: hsl(0 0% 94%);
-    --sidebar-accent-foreground: hsl(0 0% 30%);
-    --sidebar-border: hsl(0 0% 91%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(0 0% 98%);
+    --navy: #173559;
+    --navy-2: #0f2540;
+    --navy-soft: #e8edf3;
+    --navy-mid: #c9d4e2;
+    --navy-ink: #ffffff; /* text on navy buttons and chips */
+    --rail-bg: #0f2540;
+    --accent-blue: #2563eb;
+
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #f0f3f7;
+    --line: #dfe5ec;
+    --line-2: #c9d2dd;
+
+    --ink: #14202e;
+    --ink-2: #44546a;
+    --ink-3: #576779;
+
+    --ok: #11652f;
+    --ok-bg: #e7f5ec;
+    --warn: #b45309;
+    --warn-bg: #fdf3e2;
+    --bad: #c81e1e;
+    --bad-bg: #fdecec;
+    --info: #0e7490;
+    --info-bg: #e3f4f7;
+
+    /* One colour per stage, used everywhere (0 Car Sale … 10 Completed; 2 is Inland). */
+    --st0: #173559;
+    --st1: #2563eb;
+    --st2: #0891b2;
+    --st3: #7c3aed;
+    --st4: #b45309;
+    --st5: #db2777;
+    --st6: #4d7c0f;
+    --st7: #9a3412;
+    --st8: #0f766e;
+    --st9: #78716c;
+    --st10: #15803d;
+
+    --shadow-card: 0 1px 2px rgba(16, 32, 56, 0.06), 0 0 0 1px var(--line);
+    --shadow-lg: 0 12px 40px rgba(16, 32, 56, 0.18);
+
+    /* Starter-kit component tokens, mapped onto the design. */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--navy);
+    --primary-foreground: var(--navy-ink);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--ink-2);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--ink);
+    --destructive: var(--bad);
+    --destructive-foreground: #ffffff;
+    --border: var(--line);
+    --input: var(--line-2);
+    --ring: var(--accent-blue);
+    --radius: 0.6875rem; /* 11px: buttons and inputs land on the design's 9px */
+
+    color-scheme: light;
 }
 
 .dark {
-    --background: hsl(0 0% 3.9%);
-    --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 3.9%);
-    --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 3.9%);
-    --popover-foreground: hsl(0 0% 98%);
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(0 0% 9%);
-    --secondary: hsl(0 0% 14.9%);
-    --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(0 0% 16.08%);
-    --muted-foreground: hsl(0 0% 63.9%);
-    --accent: hsl(0 0% 14.9%);
-    --accent-foreground: hsl(0 0% 98%);
-    --destructive: hsl(0 84% 60%);
-    --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 14.9%);
-    --input: hsl(0 0% 14.9%);
-    --ring: hsl(0 0% 83.1%);
-    --chart-1: hsl(220 70% 50%);
-    --chart-2: hsl(160 60% 45%);
-    --chart-3: hsl(30 80% 55%);
-    --chart-4: hsl(280 65% 60%);
-    --chart-5: hsl(340 75% 55%);
-    --sidebar-background: hsl(0 0% 7%);
-    --sidebar-foreground: hsl(0 0% 95.9%);
-    --sidebar-primary: hsl(360, 100%, 100%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(0 0% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(0 0% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
-    --sidebar: hsl(240 5.9% 10%);
+    --navy: #8fb3e6;
+    --navy-2: #b8d0f2;
+    --navy-soft: #1b2a3d;
+    --navy-mid: #2a3d55;
+    --navy-ink: #0b1119;
+    --rail-bg: #0b1119;
+    --accent-blue: #6ea0ff;
+
+    --bg: #0e141c;
+    --surface: #151d28;
+    --surface-2: #1b2532;
+    --line: #263243;
+    --line-2: #344459;
+
+    --ink: #e6edf5;
+    --ink-2: #a9b7c7;
+    --ink-3: #8494a7;
+
+    --ok: #4ade80;
+    --ok-bg: #12291c;
+    --warn: #fbbf24;
+    --warn-bg: #2d2310;
+    --bad: #f87171;
+    --bad-bg: #331717;
+    --info: #22d3ee;
+    --info-bg: #0f2a31;
+
+    --st0: #8fb3e6;
+    --st1: #6ea0ff;
+    --st2: #22d3ee;
+    --st3: #a78bfa;
+    --st4: #f59e0b;
+    --st5: #f472b6;
+    --st6: #a3e635;
+    --st7: #fb923c;
+    --st8: #2dd4bf;
+    --st9: #a8a29e;
+    --st10: #4ade80;
+
+    --shadow-card: 0 0 0 1px var(--line);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+    --destructive-foreground: #0b1119;
+
+    color-scheme: dark;
+}
+
+@theme inline {
+    --font-sans:
+        'Instrument Sans', 'Noto Sans JP', ui-sans-serif, system-ui,
+        -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:
+        'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: 16px;
+
+    --shadow-card: var(--shadow-card);
+    --shadow-lg: var(--shadow-lg);
+
+    /* Design colours as Tailwind utilities: bg-surface, text-ink-2, border-line … */
+    --color-navy: var(--navy);
+    --color-navy-2: var(--navy-2);
+    --color-navy-soft: var(--navy-soft);
+    --color-navy-mid: var(--navy-mid);
+    --color-navy-ink: var(--navy-ink);
+    --color-rail: var(--rail-bg);
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-line: var(--line);
+    --color-line-2: var(--line-2);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-ok: var(--ok);
+    --color-ok-bg: var(--ok-bg);
+    --color-warn: var(--warn);
+    --color-warn-bg: var(--warn-bg);
+    --color-bad: var(--bad);
+    --color-bad-bg: var(--bad-bg);
+    --color-info: var(--info);
+    --color-info-bg: var(--info-bg);
+    --color-hot: #e11d48;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
 }
 
 @layer base {
     * {
         @apply border-border outline-ring/50;
     }
+
+    html {
+        font-size: 14px;
+    }
+
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background font-sans text-foreground antialiased;
+        line-height: 1.45;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+        line-height: 1.2;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+    }
+}
+
+@layer utilities {
+    .text-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--ink-3);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { Preferences } from '@/types/ui';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -18,7 +19,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
-            sidebarOpen: boolean;
+            preferences: Preferences;
+            railCollapsed: boolean;
             [key: string]: unknown;
         };
     }

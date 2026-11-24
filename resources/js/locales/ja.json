@@ -1,0 +1,76 @@
+{
+    "nav": {
+        "work": "業務",
+        "insight": "分析",
+        "support": "サポート",
+        "today": "今日",
+        "board": "ボード",
+        "cars": "車両",
+        "scan": "スキャン入力",
+        "intercom": "インターコム",
+        "finance": "入金フォロー",
+        "shipments": "船積一覧",
+        "outcomes": "結果",
+        "alerts": "アラート",
+        "analytics": "分析",
+        "copilot": "コパイロット",
+        "team": "チーム",
+        "help": "ヘルプと用語",
+        "account": "アカウント"
+    },
+    "shell": {
+        "mainNav": "メイン",
+        "quickNav": "クイック",
+        "menu": "メニュー",
+        "closeMenu": "メニューを閉じる",
+        "expandMenu": "メニューを展開",
+        "collapseMenu": "メニューを折りたたむ",
+        "search": "フォルダー・車台番号・車種・操作を検索",
+        "new": "新規",
+        "language": "言語",
+        "notifications": "通知",
+        "switchToDark": "ダークモードに切り替え",
+        "switchToLight": "ライトモードに切り替え",
+        "comingSoon": "今後のステップで追加されます",
+        "more": "その他",
+        "scan": "スキャン",
+        "alerts": "アラート",
+        "settings": "設定",
+        "logOut": "ログアウト",
+        "yourAccount": "あなたのアカウント",
+        "admin": "管理者",
+        "member": "メンバー"
+    },
+    "auth": {
+        "tagline": "すべての車両、すべてのステージを一か所で。",
+        "intro": "オークション購入から最終書類の配達まで、日本からパキスタンへの輸出を管理します。"
+    },
+    "preferences": {
+        "title": "言語と表示",
+        "description": "アカウントに保存されるため、どの端末でも同じ設定になります。",
+        "language": "言語",
+        "theme": "テーマ",
+        "mode": "モード",
+        "light": "ライト",
+        "dark": "ダーク",
+        "system": "システム",
+        "basic": "ベーシック",
+        "advanced": "アドバンス",
+        "basicHelp": "わかりやすい言葉、各項目の説明、未入力の項目だけを表示します。",
+        "advancedHelp": "項目キー、ルール、すべての項目を表示します。",
+        "saved": "保存しました。"
+    },
+    "today": {
+        "morning": "おはようございます、{name}さん",
+        "afternoon": "こんにちは、{name}さん",
+        "evening": "こんばんは、{name}さん",
+        "empty": "ボードに車両が追加されると、ここに作業一覧が表示されます。"
+    },
+    "settings": {
+        "profile": "プロフィール",
+        "security": "ログインとセキュリティ",
+        "look": "言語と表示",
+        "team": "チームアクセス",
+        "description": "プロフィール、ログイン方法、表示設定を管理します。"
+    }
+}
