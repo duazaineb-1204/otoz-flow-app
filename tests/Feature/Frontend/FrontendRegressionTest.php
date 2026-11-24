@@ -20,4 +20,5 @@ it('passes the frontend regression script', function (string $script) {
 })->with([
     'localeParityRegression',
     'toastRegression',
+    'addCarSectionsRegression',
 ]);

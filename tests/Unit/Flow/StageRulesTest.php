@@ -19,7 +19,7 @@ function fullCar(array $completed = [], array $overrides = []): CarState
             'folder_no' => '26-901', 'purchase_date' => '2026-11-01', 'auction_site_id' => 1,
             'destination_port_id' => 1, 'make_id' => 1, 'chassis_no' => 'NHP10-1234567',
             'purchase_price' => 850000, 'shipping_agent_id' => 1, 'purchase_source' => 'auction_site',
-            'has_shaken' => false,
+            'has_shaken' => false, 'yard_id' => 1,
         ],
         'stages' => [
             'car_sale' => [
@@ -28,7 +28,7 @@ function fullCar(array $completed = [], array $overrides = []): CarState
                 'car_purchased' => true,
             ],
             'export_cert' => [
-                'yard_id' => 1, 'ad_received_date' => '2026-11-05', 'issue_ec_date' => '2026-11-08',
+                'ad_received_date' => '2026-11-05', 'issue_ec_date' => '2026-11-08',
                 'ec_expiry_date' => '2027-02-08', 'share_ec' => 'shared', 'english_ec' => 'done',
                 'in_land_transport' => 'done',
             ],
@@ -222,10 +222,10 @@ describe('what each stage needs', function () {
     it('needs the yard and the arrival time before Inland is done', function () {
         $rules = R::for(fullCar(['car_sale', 'data_entry'], [
             'inland' => ['receiver_at' => null],
-            'stages' => ['export_cert' => ['yard_id' => null]],
+            'car' => ['yard_id' => null],
         ]));
 
-        expect($rules->missing('inland'))->toBe(['inland.receiver_at', 'export_cert.yard_id']);
+        expect($rules->missing('inland'))->toBe(['inland.receiver_at', 'car.yard_id']);
     });
 
     it('opens the Pakistan side of Export Cert only after the Japan side, AD and EC files included', function () {

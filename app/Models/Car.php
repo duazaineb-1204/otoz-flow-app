@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\CarFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+/**
+ * A car (folder) moving through the stages (PLAN.md 3.3). Workflow and
+ * lifecycle columns are not fillable: only the stage and lifecycle actions
+ * change them.
+ */
+#[Fillable([
+    'folder_no', 'reference_no', 'chassis_no', 'lot_no', 'pos_no',
+    'make_id', 'car_model_id', 'model_code', 'registration_year', 'manufacture_month', 'mileage_km',
+    'engine_cc', 'fuel_type', 'transmission', 'steering', 'drive', 'exterior_colour', 'interior_colour',
+    'doors', 'seats',
+    'dealer_id', 'destination_country_id', 'destination_port_id', 'load_port_id', 'auction_site_id',
+    'shipping_agent_id', 'yard_id', 'purchase_source', 'purchase_date',
+    'purchase_price', 'purchase_currency', 'sale_price', 'sale_currency',
+    'inspection_override', 'has_shaken',
+])]
+class Car extends Model
+{
+    /** @use HasFactory<CarFactory> */
+    use HasFactory;
+
+    public const LIFECYCLE_ACTIVE = 'active';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'purchase_date' => 'date',
+            'purchase_price' => 'decimal:2',
+            'sale_price' => 'decimal:2',
+            'stage_entered_at' => 'datetime',
+            'inspection_override' => 'boolean',
+            'has_shaken' => 'boolean',
+            'cancelled_at' => 'datetime',
+            'archived_at' => 'datetime',
+        ];
+    }
+
+    /** @return BelongsTo<Make, $this> */
+    public function make(): BelongsTo
+    {
+        return $this->belongsTo(Make::class);
+    }
+
+    /** @return BelongsTo<CarModel, $this> */
+    public function carModel(): BelongsTo
+    {
+        return $this->belongsTo(CarModel::class);
+    }
+
+    /** @return BelongsTo<Dealer, $this> */
+    public function dealer(): BelongsTo
+    {
+        return $this->belongsTo(Dealer::class);
+    }
+
+    /** @return BelongsTo<Country, $this> */
+    public function destinationCountry(): BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'destination_country_id');
+    }
+
+    /** @return BelongsTo<Port, $this> */
+    public function destinationPort(): BelongsTo
+    {
+        return $this->belongsTo(Port::class, 'destination_port_id');
+    }
+
+    /** @return BelongsTo<Port, $this> */
+    public function loadPort(): BelongsTo
+    {
+        return $this->belongsTo(Port::class, 'load_port_id');
+    }
+
+    /** @return BelongsTo<AuctionSite, $this> */
+    public function auctionSite(): BelongsTo
+    {
+        return $this->belongsTo(AuctionSite::class);
+    }
+
+    /** @return BelongsTo<ShippingAgent, $this> */
+    public function shippingAgent(): BelongsTo
+    {
+        return $this->belongsTo(ShippingAgent::class);
+    }
+
+    /** @return BelongsTo<Yard, $this> */
+    public function yard(): BelongsTo
+    {
+        return $this->belongsTo(Yard::class);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** @return HasMany<CarAccessory, $this> */
+    public function accessories(): HasMany
+    {
+        return $this->hasMany(CarAccessory::class);
+    }
+
+    /** @return HasOne<CarSaleStage, $this> */
+    public function carSale(): HasOne
+    {
+        return $this->hasOne(CarSaleStage::class);
+    }
+}

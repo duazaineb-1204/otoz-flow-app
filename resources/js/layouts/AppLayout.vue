@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
-import { useMediaQuery } from '@vueuse/core';
+import { useEventListener, useMediaQuery } from '@vueuse/core';
 import { computed, onUnmounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AddCarDialog from '@/components/cars/AddCarDialog.vue';
 import ToastHost from '@/components/flow/ToastHost.vue';
 import AppRail from '@/components/shell/AppRail.vue';
 import AppTabBar from '@/components/shell/AppTabBar.vue';
 import AppTopBar from '@/components/shell/AppTopBar.vue';
+import { useAddCar } from '@/composables/useAddCar';
+import { useToast } from '@/composables/useToast';
 
 /**
  * The signed-in app shell (design `.app`): rail on the left (232px, or 68px
@@ -35,6 +39,39 @@ onUnmounted(stopListening);
 watch(phone, (isPhone) => !isPhone && (railOpen.value = false));
 
 const showRail = computed(() => !phone.value || railOpen.value);
+
+// A server flash message ({key, params}) becomes a toast.
+const { t } = useI18n();
+const { show } = useToast();
+
+watch(
+    () => page.props.flash?.toast,
+    (toast) => toast && show(t(toast.key, toast.params ?? {})),
+    { immediate: true },
+);
+
+// "n" opens Add Car (design), unless typing in a field or a dialog is open.
+const { openAddCar, isOpen: addCarOpen } = useAddCar();
+
+useEventListener(document, 'keydown', (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement | null;
+    const typing = !!target?.closest(
+        'input, textarea, select, [contenteditable="true"]',
+    );
+
+    if (
+        event.key === 'n' &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !typing &&
+        !addCarOpen.value &&
+        !document.querySelector('[role="dialog"]')
+    ) {
+        event.preventDefault();
+        openAddCar();
+    }
+});
 </script>
 
 <template>
@@ -80,5 +117,6 @@ const showRail = computed(() => !phone.value || railOpen.value);
     </div>
 
     <AppTabBar @open-menu="railOpen = true" />
+    <AddCarDialog />
     <ToastHost />
 </template>

@@ -23,6 +23,12 @@ declare module '@inertiajs/core' {
             preferences: Preferences;
             railCollapsed: boolean;
             stages: Stage[];
+            flash: {
+                toast: {
+                    key: string;
+                    params?: Record<string, string | number>;
+                } | null;
+            };
             [key: string]: unknown;
         };
     }

@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { Bell, Menu, Moon, Plus, Search, Sun } from 'lucide-vue-next';
+import { Bell, Menu, Moon, Search, Sun } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SegmentedControl from '@/components/flow/SegmentedControl.vue';
-import { Button } from '@/components/ui/button';
+import NewMenu from '@/components/shell/NewMenu.vue';
 import { usePreferences } from '@/composables/usePreferences';
 import type { Locale } from '@/i18n';
 
 /**
- * Top bar (design `.top`). Search, + New and the bell arrive with the
- * command palette, Add car and notifications; until then they are shown
- * but disabled, so the layout already matches the design.
+ * Top bar (design `.top`). Search and the bell arrive with the command
+ * palette and notifications; until then they are shown but disabled, so
+ * the layout already matches the design.
  */
 const props = defineProps<{
     menuExpanded: boolean;
@@ -80,10 +80,7 @@ const iconButton =
 
         <span class="flex-1" />
 
-        <Button disabled :title="t('shell.comingSoon')">
-            <Plus class="size-4" />
-            <span class="max-[820px]:sr-only">{{ t('shell.new') }}</span>
-        </Button>
+        <NewMenu />
 
         <SegmentedControl
             v-model="language"

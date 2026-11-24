@@ -372,7 +372,7 @@ final class StageRules
         }
 
         $requirements['inland.receiver_at'] = $this->present($this->car->inland['receiver_at'] ?? null);
-        $requirements['export_cert.yard_id'] = $this->present($this->car->field(S::EXPORT_CERT, 'yard_id'));
+        $requirements['car.yard_id'] = $this->present($this->car->carField('yard_id'));
 
         return $requirements;
     }

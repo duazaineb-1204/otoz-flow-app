@@ -52,6 +52,10 @@ class HandleInertiaRequests extends Middleware
             // The 11 steps (StageCatalog is the only definition).
             'stages' => StageCatalog::toArray(),
             'railCollapsed' => $request->cookie('rail_collapsed') === 'true',
+            // A one-off message for the toast: {key, params}, translated in the browser.
+            'flash' => [
+                'toast' => fn () => $request->session()->get('toast'),
+            ],
         ];
     }
 }
