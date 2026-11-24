@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SegmentedControl from '@/components/flow/SegmentedControl.vue';
@@ -23,7 +24,9 @@ const language = computed<Locale>({
     set: (value) => setLocale(value),
 });
 
-const stageCount = 11;
+// The stage bar: one colour per step, from the server's StageCatalog.
+const page = usePage();
+const stages = computed(() => page.props.stages);
 </script>
 
 <template>
@@ -45,12 +48,13 @@ const stageCount = 11;
                 </h1>
                 <p class="max-w-[40ch] text-[#c9d4e2]">{{ t('auth.intro') }}</p>
             </div>
-            <div class="flex gap-1" aria-hidden="true">
+            <div class="flex gap-1" aria-hidden="true" data-test="stage-bar">
                 <i
-                    v-for="stage in stageCount"
-                    :key="stage"
+                    v-for="stage in stages"
+                    :key="stage.key"
+                    :title="stage.label"
                     class="h-[5px] flex-1 rounded-[9px]"
-                    :style="{ background: `var(--st${stage - 1})` }"
+                    :style="{ background: `var(--st${stage.position})` }"
                 />
             </div>
         </aside>

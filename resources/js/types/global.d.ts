@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { Stage } from '@/types/stage';
 import type { Preferences } from '@/types/ui';
 
 // Extend ImportMeta interface for Vite...
@@ -21,6 +22,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             preferences: Preferences;
             railCollapsed: boolean;
+            stages: Stage[];
             [key: string]: unknown;
         };
     }

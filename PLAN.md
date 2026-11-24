@@ -553,6 +553,7 @@ Each conflict has a default, which is what the plan does unless you say otherwis
 | C8 | Owner per stage | No owner | One owner per stage (`OWNER_BY_STAGE`) | `owner_id` on the car, set from a per-stage default owner in settings |
 | C9 | Team chat channels | Not in reference | Team → Messages | Build in Phase 4, after the core |
 | C11 | Accessories list on Add Car | 25 vehicle features (air bags, sun roof …) in `vehicleAccessories.js` | 6 extras to send (spare key, floor mats …) | Reference list in `config/flow.php`; switch to the design's if the Accessories stage is about extras shipped separately |
+| C12 | Port required at Data Entry | Destination port (`port_id`); port of loading is optional, set at Forwarder | "Port of loading" field at Data Entry | Destination port required at Data Entry (rule engine); port of loading optional |
 | C10 | Email for profile | Locked; otoz.ai admin changes it | Same | Admin can change it in this app |
 
 ---

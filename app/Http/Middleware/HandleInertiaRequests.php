@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\Invitation;
 use App\Support\Preferences;
+use App\Support\StageCatalog;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -48,6 +49,8 @@ class HandleInertiaRequests extends Middleware
                 ],
             ],
             'preferences' => Preferences::for($request),
+            // The 11 steps (StageCatalog is the only definition).
+            'stages' => StageCatalog::toArray(),
             'railCollapsed' => $request->cookie('rail_collapsed') === 'true',
         ];
     }
