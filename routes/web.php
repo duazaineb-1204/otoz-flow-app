@@ -14,6 +14,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReopenController;
 use App\Http\Controllers\StageFieldController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TodayController;
 use App\Services\Flow\StageFields;
 use App\Support\StageCatalog;
 use Illuminate\Support\Facades\Route;
@@ -30,7 +31,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+    Route::get('dashboard', [TodayController::class, 'index'])->name('dashboard');
 
     Route::get('board', [BoardController::class, 'index'])->name('board');
 

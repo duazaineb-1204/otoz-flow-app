@@ -64,8 +64,21 @@
         "morning": "おはようございます、{name}さん",
         "afternoon": "こんにちは、{name}さん",
         "evening": "こんばんは、{name}さん",
-        "empty": "ボードに車両が追加されると、ここに作業一覧が表示されます。",
-        "addCar": "車両を追加"
+        "addCar": "車両を追加",
+        "summary": "ボード上の車両{cars}台 · 遅延{late}台 · ブロック{blocked}台。",
+        "tiles": {
+            "late": "遅延車両",
+            "waiting": "相手の対応待ち",
+            "intercom": "自分のインターコム",
+            "financeChase": "入金フォロー"
+        },
+        "needsYou": "今日の対応",
+        "allClear": "遅延やブロックはありません。",
+        "myIntercom": "自分のインターコム",
+        "waitingOn": "相手の対応待ち",
+        "leaving": "今週出港",
+        "noneLeaving": "今後7日間に出港する車両はありません。",
+        "etd": "ETD {date}"
     },
     "settings": {
         "profile": "プロフィール",

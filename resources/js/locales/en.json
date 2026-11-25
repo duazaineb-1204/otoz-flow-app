@@ -64,8 +64,21 @@
         "morning": "Good morning, {name}",
         "afternoon": "Good afternoon, {name}",
         "evening": "Good evening, {name}",
-        "empty": "Your work queue appears here once cars are on the board.",
-        "addCar": "Add car"
+        "addCar": "Add car",
+        "summary": "{cars} cars on the board · {late} late · {blocked} blocked.",
+        "tiles": {
+            "late": "Late cars",
+            "waiting": "Waiting on others",
+            "intercom": "Your Intercom",
+            "financeChase": "Finance chase"
+        },
+        "needsYou": "Needs you today",
+        "allClear": "Nothing late or blocked. Nice.",
+        "myIntercom": "Your Intercom",
+        "waitingOn": "Waiting on others",
+        "leaving": "Leaving port this week",
+        "noneLeaving": "No car sails in the next 7 days.",
+        "etd": "ETD {date}"
     },
     "settings": {
         "profile": "Profile",

@@ -42,7 +42,8 @@ const tab = ref<TaskTab>('todo');
 const openId = ref<number | null>(null);
 const completing = ref<TaskRow | null>(null);
 const remark = ref('');
-const briefOpen = ref(false);
+// Today's Daily brief link opens it here (?brief=1).
+const briefOpen = ref(new URLSearchParams(window.location.search).has('brief'));
 
 const tabs: TaskTab[] = ['todo', 'mine', 'all', 'done'];
 const list = computed(() => tasksFor(props.tasks, tab.value, me.value));
