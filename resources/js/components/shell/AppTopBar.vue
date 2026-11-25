@@ -5,6 +5,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SegmentedControl from '@/components/flow/SegmentedControl.vue';
 import NewMenu from '@/components/shell/NewMenu.vue';
+import { useCommandPalette } from '@/composables/useCommandPalette';
 import { usePreferences } from '@/composables/usePreferences';
 import type { Locale } from '@/i18n';
 import { alerts } from '@/routes';
@@ -24,6 +25,7 @@ const emit = defineEmits<{ toggleMenu: [] }>();
 
 const { t } = useI18n();
 const page = usePage();
+const { open: palette } = useCommandPalette();
 const unread = computed(
     () => (page.props.auth.unreadAlerts as number | undefined) ?? 0,
 );
@@ -70,9 +72,9 @@ const iconButton =
 
         <button
             type="button"
-            disabled
-            :title="t('shell.comingSoon')"
-            class="flex max-w-[520px] flex-1 cursor-not-allowed items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-[7px] text-left text-ink-3 max-[820px]:flex-none max-[820px]:px-[9px]"
+            data-test="open-palette"
+            @click="palette = true"
+            class="flex max-w-[520px] flex-1 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface-2 px-3 py-[7px] text-left text-ink-3 max-[820px]:flex-none max-[820px]:px-[9px]"
         >
             <Search class="size-4 shrink-0" />
             <span class="truncate max-[820px]:sr-only">{{

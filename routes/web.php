@@ -16,6 +16,7 @@ use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\OutcomesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReopenController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ShipmentsController;
 use App\Http\Controllers\StageFieldController;
 use App\Http\Controllers\TaskController;
@@ -44,6 +45,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('shipments', [ShipmentsController::class, 'index'])->name('shipments');
     Route::get('outcomes', [OutcomesController::class, 'index'])->name('outcomes');
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
+    Route::get('search', SearchController::class)->middleware('throttle:120,1')->name('search');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.
     Route::get('cars/create', [CarController::class, 'create'])->name('cars.create');

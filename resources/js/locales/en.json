@@ -1322,5 +1322,10 @@
         "toCollectIn": "Money left on the table ({currency})",
         "noSales": "No sale prices yet.",
         "salesNote": "Per currency, never converted. \"Left on the table\" is the unpaid part of known sale prices."
+    },
+    "palette": {
+        "title": "Command palette",
+        "addCar": "Add car",
+        "nothing": "Nothing found."
     }
 }
