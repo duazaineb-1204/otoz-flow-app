@@ -689,6 +689,11 @@
         "comment": {
             "posted": "{user} commented: {text}",
             "replied": "{user} replied: {text}"
+        },
+        "reopen": {
+            "requested": "{user} asked to reopen {stage}: {reason}",
+            "approved": "{user} reopened {stage}",
+            "refused": "{user} refused reopening {stage}: {reason}"
         }
     },
     "inland": {
@@ -1138,7 +1143,10 @@
             "task_deadline": "Task deadline",
             "task_assigned": "New task",
             "mention": "Mentioned you",
-            "stage_completed": "Stage completed"
+            "stage_completed": "Stage completed",
+            "reopen_requested": "Reopen request",
+            "reopen_approved": "Reopen approved",
+            "reopen_refused": "Reopen refused"
         },
         "types": {
             "auction_sheet_missing": "The auction sheet is still missing (12 h after purchase).",
@@ -1155,7 +1163,10 @@
             "task_deadline": "{number} · {title}: due in {days} day(s).",
             "task_assigned": "{user} assigned you {number}: {title}",
             "mention": "{user}: {text}",
-            "stage_completed": "{user} completed {stage}."
+            "stage_completed": "{user} completed {stage}.",
+            "reopen_requested": "{user} asked to reopen {stage}: {reason}",
+            "reopen_approved": "Your request to reopen {stage} was approved.",
+            "reopen_refused": "Your request to reopen {stage} was refused: {reason}"
         },
         "settingsNote": "Choose which alerts reach you.",
         "emailNote": "Email follows the same choices: critical alerts are also emailed. Alarm rules are the same for everyone.",
@@ -1172,6 +1183,30 @@
                 "title": "Success messages",
                 "description": "Stage completed, fully paid, approvals."
             }
+        }
+    },
+    "reopen": {
+        "ask": "Ask to reopen",
+        "askHint": "Read only. Need to fix something? Ask an admin to reopen it.",
+        "latestHint": "Read only. Only the latest completed stage can be reopened.",
+        "title": "Ask to reopen {stage}",
+        "note": "An admin reviews your request. Only the latest completed stage can be reopened, and not after later stages are done.",
+        "reason": "What needs fixing? (required)",
+        "reasonHint": "e.g. Wrong chassis number entered at Data Entry",
+        "send": "Send request",
+        "steps": {
+            "send": "You send it: your reason goes to the admins.",
+            "decide": "An admin decides: you get an alert either way.",
+            "reopen": "The stage reopens: complete it again with all checks."
+        },
+        "pending": "Reopen of {stage} requested by {user}:",
+        "approve": "Approve",
+        "refuse": "Refuse",
+        "refusalHint": "Why is it refused?",
+        "toast": {
+            "sent": "Reopen request sent for {folder}.",
+            "approved": "Stage reopened for {folder}.",
+            "refused": "Reopen request refused for {folder}."
         }
     }
 }

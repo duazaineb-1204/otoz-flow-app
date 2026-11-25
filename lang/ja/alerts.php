@@ -18,4 +18,7 @@ return [
     'task_assigned' => ':userが:numberを割り当てました: :title',
     'mention' => ':userがメンションしました: :text',
     'stage_completed' => ':userがステージを完了しました。',
+    'reopen_requested' => ':userがステージの再オープンを依頼: :reason',
+    'reopen_approved' => '再オープン依頼が承認されました。',
+    'reopen_refused' => '再オープン依頼が却下されました: :reason',
 ];

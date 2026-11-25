@@ -689,6 +689,11 @@
         "comment": {
             "posted": "{user}がコメント: {text}",
             "replied": "{user}が返信: {text}"
+        },
+        "reopen": {
+            "requested": "{user}が{stage}の再オープンを依頼: {reason}",
+            "approved": "{user}が{stage}を再オープン",
+            "refused": "{user}が{stage}の再オープンを却下: {reason}"
         }
     },
     "inland": {
@@ -1138,7 +1143,10 @@
             "task_deadline": "タスク期限",
             "task_assigned": "新しいタスク",
             "mention": "メンション",
-            "stage_completed": "ステージ完了"
+            "stage_completed": "ステージ完了",
+            "reopen_requested": "再オープン依頼",
+            "reopen_approved": "再オープン承認",
+            "reopen_refused": "再オープン却下"
         },
         "types": {
             "auction_sheet_missing": "オークションシートがまだありません（購入から12時間）。",
@@ -1155,7 +1163,10 @@
             "task_deadline": "{number} · {title}: 期限まで{days}日。",
             "task_assigned": "{user}が{number}を割り当てました: {title}",
             "mention": "{user}: {text}",
-            "stage_completed": "{user}が{stage}を完了しました。"
+            "stage_completed": "{user}が{stage}を完了しました。",
+            "reopen_requested": "{user}が{stage}の再オープンを依頼: {reason}",
+            "reopen_approved": "{stage}の再オープン依頼が承認されました。",
+            "reopen_refused": "{stage}の再オープン依頼が却下されました: {reason}"
         },
         "settingsNote": "受け取るアラートを選んでください。",
         "emailNote": "メールも同じ設定に従い、重大なアラートはメールでも届きます。アラームのルールは全員共通です。",
@@ -1172,6 +1183,30 @@
                 "title": "成功メッセージ",
                 "description": "ステージ完了、全額入金、承認。"
             }
+        }
+    },
+    "reopen": {
+        "ask": "再オープンを依頼",
+        "askHint": "閲覧のみ。修正が必要なら管理者に再オープンを依頼してください。",
+        "latestHint": "閲覧のみ。再オープンできるのは最後に完了したステージだけです。",
+        "title": "{stage}の再オープンを依頼",
+        "note": "管理者が依頼を確認します。再オープンできるのは最後に完了したステージだけで、後のステージが完了した後はできません。",
+        "reason": "修正が必要な点（必須）",
+        "reasonHint": "例: データ入力で車台番号を誤入力",
+        "send": "依頼を送信",
+        "steps": {
+            "send": "送信: 理由が管理者に届きます。",
+            "decide": "管理者が判断: どちらの場合も通知が届きます。",
+            "reopen": "ステージが再オープン: すべての確認を経て再度完了してください。"
+        },
+        "pending": "{user}が{stage}の再オープンを依頼:",
+        "approve": "承認",
+        "refuse": "却下",
+        "refusalHint": "却下の理由は？",
+        "toast": {
+            "sent": "{folder}の再オープン依頼を送信しました。",
+            "approved": "{folder}のステージを再オープンしました。",
+            "refused": "{folder}の再オープン依頼を却下しました。"
         }
     }
 }

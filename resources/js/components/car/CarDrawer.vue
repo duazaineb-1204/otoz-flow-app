@@ -40,6 +40,8 @@ import InspectionFailurePanel from '@/components/car/InspectionFailurePanel.vue'
 import PaymentDialog from '@/components/car/PaymentDialog.vue';
 import ReauctionSaleDialog from '@/components/car/ReauctionSaleDialog.vue';
 import RecordDispatchDialog from '@/components/car/RecordDispatchDialog.vue';
+import ReopenBanner from '@/components/car/ReopenBanner.vue';
+import ReopenDialog from '@/components/car/ReopenDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
@@ -71,6 +73,7 @@ const anotherOpen = ref(false);
 const saleOpen = ref(false);
 const dispatchOpen = ref(false);
 const cancelOpen = ref(false);
+const reopenOpen = ref(false);
 const documentDialogs = useDocumentDialogs();
 const newTask = useNewTask();
 const releasing = ref(false);
@@ -135,6 +138,7 @@ const open = computed({
             !saleOpen.value &&
             !dispatchOpen.value &&
             !cancelOpen.value &&
+            !reopenOpen.value &&
             !documentDialogs.anyOpen.value &&
             newTask.draft.value === null &&
             !paymentOpen.value
@@ -414,6 +418,11 @@ const iconButton =
                             :editable="car.lifecycle === 'active'"
                             :lifecycle="car.lifecycle"
                             :cancellable="car.closing.cancellable"
+                            :reopenable="
+                                car.closing.reopen.stage === selected &&
+                                car.closing.reopen.pending === null
+                            "
+                            @reopen="reopenOpen = true"
                             @cancel="cancelOpen = true"
                             @complete="completeOpen = true"
                         />
@@ -432,6 +441,7 @@ const iconButton =
                             />
                             <span>{{ t('stageWork.surrender') }}</span>
                         </div>
+                        <ReopenBanner :reopen="car.closing.reopen" />
                         <div
                             v-if="car.closing.cancel"
                             class="flex items-start gap-2.5 rounded-xl bg-bad-bg px-3.5 py-2.5 text-[12.5px]"
@@ -542,6 +552,12 @@ const iconButton =
         :folder-no="car.folderNo"
         :documents="car.documents"
         :editable="car.lifecycle === 'active'"
+    />
+    <ReopenDialog
+        v-if="car?.closing.reopen.stage"
+        v-model:open="reopenOpen"
+        :car-id="car.id"
+        :stage="car.closing.reopen.stage"
     />
     <CancelCarDialog
         v-if="car"

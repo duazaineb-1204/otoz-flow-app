@@ -11,6 +11,7 @@ use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReopenController;
 use App\Http\Controllers\StageFieldController;
 use App\Http\Controllers\TaskController;
 use App\Services\Flow\StageFields;
@@ -51,6 +52,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Ask to reopen the latest completed stage; an admin decides.
+    Route::post('cars/{car}/reopen', [ReopenController::class, 'store'])->middleware('throttle:20,1')->name('cars.reopen');
+    Route::post('reopen-requests/{reopenRequest}/decide', [ReopenController::class, 'decide'])->name('reopen.decide');
 
     // Alerts: the page, mark read, and each person's alert settings.
     Route::get('alerts', [AlertController::class, 'index'])->name('alerts');

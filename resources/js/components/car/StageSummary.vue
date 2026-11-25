@@ -19,9 +19,11 @@ const props = defineProps<{
     lifecycle: string;
     /** Car Sale to Forwarder: the car can be cancelled from here. */
     cancellable?: boolean;
+    /** This is the latest completed stage and no request is waiting. */
+    reopenable?: boolean;
 }>();
 
-const emit = defineEmits<{ complete: []; cancel: [] }>();
+const emit = defineEmits<{ complete: []; cancel: []; reopen: [] }>();
 
 const { t } = useI18n();
 
@@ -50,12 +52,25 @@ const label = (key: string) => {
             {{ t('drawer.work.todo', { stage: name }) }}
         </h2>
 
-        <p
+        <div
             v-if="report.status === 'done'"
-            class="rounded-xl bg-ok-bg px-3.5 py-2.5 text-ok"
+            class="flex flex-wrap items-center gap-2 rounded-xl bg-ok-bg px-3.5 py-2.5 text-ok"
         >
-            {{ t('drawer.work.done', { stage: name }) }}
-        </p>
+            <span class="flex-1">
+                {{ t('drawer.work.done', { stage: name }) }}
+                <span class="text-ink-2">{{
+                    reopenable ? t('reopen.askHint') : t('reopen.latestHint')
+                }}</span>
+            </span>
+            <Button
+                v-if="reopenable"
+                size="sm"
+                variant="secondary"
+                data-test="ask-reopen"
+                @click="emit('reopen')"
+                >{{ t('reopen.ask') }}</Button
+            >
+        </div>
         <p
             v-else-if="report.status === 'skipped'"
             class="rounded-xl bg-surface-2 px-3.5 py-2.5 text-ink-2"

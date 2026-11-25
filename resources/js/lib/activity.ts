@@ -78,6 +78,14 @@ export function activityText(
         return t('activity.created', { user });
     }
 
+    if (entry.type === 'stage' && entry.field?.startsWith('reopen.')) {
+        return t(`activity.${entry.field}`, {
+            user,
+            stage: t(`stages.${entry.stage}`),
+            reason: entry.message ?? '',
+        });
+    }
+
     if (entry.type === 'stage') {
         const stage = t(`stages.${entry.stage}`);
 

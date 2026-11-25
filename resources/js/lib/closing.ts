@@ -20,6 +20,18 @@ export type ClaimsSummary = {
     editable: boolean;
 };
 
+export type ReopenInfo = {
+    stage: string | null;
+    pending: {
+        id: number;
+        stage: string;
+        reason: string;
+        by: string | null;
+        at: string;
+    } | null;
+    canDecide: boolean;
+};
+
 export type ClosingData = {
     cancellable: boolean;
     releasable: boolean;
@@ -31,6 +43,7 @@ export type ClosingData = {
     } | null;
     cancelReasons: string[];
     claims: ClaimsSummary | null;
+    reopen: ReopenInfo;
 };
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;

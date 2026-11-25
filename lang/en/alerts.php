@@ -18,4 +18,7 @@ return [
     'task_assigned' => ':user assigned you :number: :title',
     'mention' => ':user mentioned you: :text',
     'stage_completed' => ':user completed a stage.',
+    'reopen_requested' => ':user asked to reopen a stage: :reason',
+    'reopen_approved' => 'Your reopen request was approved.',
+    'reopen_refused' => 'Your reopen request was refused: :reason',
 ];

@@ -2,6 +2,7 @@
 
 namespace App\Services\Flow\Query;
 
+use App\Actions\Cars\Reopen;
 use App\Actions\Cars\UpdateClaim;
 use App\Models\ActivityLog;
 use App\Models\AuctionSite;
@@ -13,6 +14,7 @@ use App\Models\DocumentDispatch;
 use App\Models\InlandCompany;
 use App\Models\InlandRequest;
 use App\Models\ReauctionRecord;
+use App\Models\ReopenRequest;
 use App\Models\RepairCycle;
 use App\Models\StageHistory;
 use App\Models\User;
@@ -299,6 +301,18 @@ final class CarDetailsQuery
                 'stage' => $car->cancelled_at_stage === null ? null : StageCatalog::forNumber((int) $car->cancelled_at_stage)->key,
             ],
             'cancelReasons' => array_keys(config('flow.cancel_reasons')),
+            // Ask to reopen: the latest completed stage, a request waiting, and who may decide.
+            'reopen' => [
+                'stage' => Reopen::latestCompleted($car),
+                'pending' => ($pending = $car->reopenRequests()->where('status', ReopenRequest::PENDING)->with('requester:id,name')->first()) === null ? null : [
+                    'id' => $pending->id,
+                    'stage' => $pending->stage,
+                    'reason' => $pending->reason,
+                    'by' => $pending->requester?->name,
+                    'at' => $pending->created_at->toIso8601String(),
+                ],
+                'canDecide' => (bool) auth()->user()?->isActiveAdmin(),
+            ],
             'claims' => $atCompleted && $car->lifecycle_status !== Car::LIFECYCLE_CANCELLED
                 ? [...InternalClaims::for($car)->summary(), 'editable' => UpdateClaim::open($car)]
                 : null,
