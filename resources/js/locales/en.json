@@ -598,7 +598,7 @@
         "identityHint": "Change with Edit identity",
         "saving": "Saving…",
         "noFields": {
-            "docs_dispatch": "Docs Dispatch is filled from dispatch records, which come in a later step."
+            "docs_dispatch": "Docs Dispatch is worked from the dispatch records above."
         },
         "locks": {
             "car_closed": "This car is closed, so its stages can no longer change.",
@@ -663,7 +663,12 @@
             "sold": "{user} recorded the re-auction sale",
             "soldProfitLoss": "{user} recorded the re-auction sale · profit / loss {value}"
         },
-        "payment": "{user} set payment to {value} by hand: {reason}"
+        "payment": "{user} set payment to {value} by hand: {reason}",
+        "dispatch": {
+            "sent": "{user} dispatched {documents} by {method}",
+            "received": "{user} recorded that {documents} arrived",
+            "not_received": "{user} recorded that {documents} did not arrive"
+        }
     },
     "inland": {
         "title": "Inland request",
@@ -817,5 +822,46 @@
             "saved": "Payment saved as set by hand for {folder}."
         },
         "status": "Payment status"
+    },
+    "dispatch": {
+        "title": "Dispatch records",
+        "record": "Record dispatch",
+        "dialogTitle": "Record a dispatch",
+        "inThis": "Documents in this dispatch",
+        "tracking": "Tracking no. (courier)",
+        "sentTo": "Sent to",
+        "save": "Save dispatch",
+        "empty": "No dispatch recorded yet.",
+        "receiptNote": "DHL is not connected: 5 days after a courier dispatch, Flow asks whether the customer received it.",
+        "delivered": "Every dispatch has arrived.",
+        "askOn": "Ask on {date}",
+        "documents": {
+            "export_certificate": "Export Certificate",
+            "english_ec": "English EC",
+            "original_bl": "Original BL",
+            "inspection_certificate": "Inspection Certificate"
+        },
+        "methods": {
+            "courier": "Courier",
+            "email_whatsapp": "Email / WhatsApp"
+        },
+        "col": {
+            "documents": "Documents",
+            "method": "Method",
+            "tracking": "Tracking",
+            "date": "Date",
+            "receipt": "Receipt"
+        },
+        "receipt": {
+            "pending": "Waiting",
+            "received": "Received",
+            "not_received": "Not received"
+        },
+        "toast": {
+            "sent": "Dispatch recorded for {folder}.",
+            "received": "Marked as received for {folder}.",
+            "not_received": "Marked as not received for {folder}. Flow asks again in 5 days."
+        },
+        "separator": ", "
     }
 }

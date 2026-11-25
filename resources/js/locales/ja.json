@@ -598,7 +598,7 @@
         "identityHint": "「識別情報を編集」から変更",
         "saving": "保存中…",
         "noFields": {
-            "docs_dispatch": "書類発送は発送記録から入力されます。今後のステップで追加されます。"
+            "docs_dispatch": "書類発送は上の発送記録で管理します。"
         },
         "locks": {
             "car_closed": "この車両は終了しているため、ステージは変更できません。",
@@ -663,7 +663,12 @@
             "sold": "{user}が再オークションの売却を記録",
             "soldProfitLoss": "{user}が再オークションの売却を記録 · 損益 {value}"
         },
-        "payment": "{user}が入金状況を手動で「{value}」に設定: {reason}"
+        "payment": "{user}が入金状況を手動で「{value}」に設定: {reason}",
+        "dispatch": {
+            "sent": "{user}が{documents}を{method}で発送",
+            "received": "{user}が{documents}の到着を記録",
+            "not_received": "{user}が{documents}の未着を記録"
+        }
     },
     "inland": {
         "title": "陸送依頼",
@@ -817,5 +822,46 @@
             "saved": "{folder}の入金状況を手動設定として保存しました。"
         },
         "status": "入金状況"
+    },
+    "dispatch": {
+        "title": "発送記録",
+        "record": "発送を記録",
+        "dialogTitle": "発送を記録",
+        "inThis": "この発送に含める書類",
+        "tracking": "追跡番号（クーリエ）",
+        "sentTo": "送付先",
+        "save": "発送を保存",
+        "empty": "まだ発送の記録はありません。",
+        "receiptNote": "DHLとは連携していません。クーリエ発送の5日後に、顧客が受け取ったかをFlowが確認します。",
+        "delivered": "すべての発送が到着しました。",
+        "askOn": "{date}に確認",
+        "documents": {
+            "export_certificate": "輸出抹消仮登録証明書",
+            "english_ec": "英文EC",
+            "original_bl": "オリジナルBL",
+            "inspection_certificate": "検査証明書"
+        },
+        "methods": {
+            "courier": "クーリエ",
+            "email_whatsapp": "メール / WhatsApp"
+        },
+        "col": {
+            "documents": "書類",
+            "method": "方法",
+            "tracking": "追跡番号",
+            "date": "日付",
+            "receipt": "受領"
+        },
+        "receipt": {
+            "pending": "確認待ち",
+            "received": "受領済み",
+            "not_received": "未着"
+        },
+        "toast": {
+            "sent": "{folder}の発送を記録しました。",
+            "received": "{folder}を受領済みにしました。",
+            "not_received": "{folder}を未着にしました。5日後にもう一度確認します。"
+        },
+        "separator": "、"
     }
 }

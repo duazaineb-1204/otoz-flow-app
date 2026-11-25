@@ -31,7 +31,8 @@ export function filterActivity(
                 e.type === 'stage' ||
                 e.type === 'created' ||
                 e.type === 'inland' ||
-                e.type === 'inspection',
+                e.type === 'inspection' ||
+                e.type === 'dispatch',
         );
     }
 
@@ -86,6 +87,26 @@ export function activityText(
             old: entry.old,
             yard: entry.new,
         });
+    }
+
+    // Docs Dispatch: papers sent (value: method) or their receipt (value: status).
+    if (entry.type === 'dispatch') {
+        const documents = (entry.message ?? '')
+            .split(', ')
+            .filter(Boolean)
+            .map((doc) => t(`dispatch.documents.${doc}`))
+            .join(t('dispatch.separator'));
+
+        return t(
+            entry.field === 'dispatch.sent'
+                ? 'activity.dispatch.sent'
+                : `activity.dispatch.${entry.new}`,
+            {
+                user,
+                documents,
+                method: t(`dispatch.methods.${entry.new}`),
+            },
+        );
     }
 
     // Payment set by hand, with the reason.

@@ -3,6 +3,7 @@
 namespace App\Services\Flow;
 
 use App\Models\Car;
+use App\Models\DocumentDispatch;
 use App\Models\ReauctionRecord;
 use App\Support\StageCatalog;
 use DateTimeInterface;
@@ -21,7 +22,7 @@ final class CarStateBuilder
     /** Relations a list of cars should eager-load before building states. */
     public const RELATIONS = [
         'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
-        'completions', 'inlandRequest', 'repairCycle', 'reauction',
+        'completions', 'inlandRequest', 'repairCycle', 'reauction', 'dispatches',
     ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
@@ -45,6 +46,11 @@ final class CarStateBuilder
             'stages' => $stages,
             'completed' => $car->completions->pluck('stage')->all(),
             'inland' => self::inland($car),
+            'dispatches' => $car->dispatches->map(fn (DocumentDispatch $dispatch) => [
+                'documents' => $dispatch->documents,
+                'method' => $dispatch->method,
+                'tracking_no' => $dispatch->tracking_no,
+            ])->all(),
             'reauction' => match ($car->reauction?->status) {
                 ReauctionRecord::STATUS_REQUESTED => CarState::REAUCTION_IN_PROGRESS,
                 ReauctionRecord::STATUS_COMPLETED => CarState::REAUCTION_SOLD,

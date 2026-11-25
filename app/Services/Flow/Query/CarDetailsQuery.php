@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\AuctionSite;
 use App\Models\Car;
 use App\Models\Dealer;
+use App\Models\DocumentDispatch;
 use App\Models\InlandCompany;
 use App\Models\InlandRequest;
 use App\Models\ReauctionRecord;
@@ -113,6 +114,7 @@ final class CarDetailsQuery
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
             'inspectionFailure' => self::inspectionFailure($car),
+            'dispatch' => self::dispatch($car, $rules),
             // Export Certificate expiry (design banner on Export Cert).
             'ecExpiry' => CertificateExpiry::summary($car->exportCert?->ec_expiry_date),
             'inland' => $stage->key === StageCatalog::INLAND || $car->inlandRequest !== null ? self::inland($car) : null,
@@ -186,6 +188,56 @@ final class CarDetailsQuery
                 ? Dealer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
             'auctionSites' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
                 ? AuctionSite::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
+        ];
+    }
+
+    /**
+     * Dispatch records (design `dispatchPanel()`): each dispatch, the
+     * papers this car must send and whether they went, and what the
+     * records add up to (sent to, last date, delivered). Null when Docs
+     * Dispatch does not apply and nothing was sent.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function dispatch(Car $car, StageRules $rules): ?array
+    {
+        $records = $car->dispatches()->orderBy('dispatched_on')->orderBy('id')->get();
+
+        if (! $rules->applies(StageCatalog::DOCS_DISPATCH) && $records->isEmpty()) {
+            return null;
+        }
+
+        // The papers the rules ask for (IC only when the car was inspected).
+        $required = [];
+        foreach ($rules->requirements(StageCatalog::DOCS_DISPATCH) as $key => $met) {
+            if (str_starts_with($key, 'dispatch.') && $key !== 'dispatch.tracking_no') {
+                $required[substr($key, strlen('dispatch.'))] = $met;
+            }
+        }
+
+        $latest = $records->last();
+
+        return [
+            'records' => $records->map(fn (DocumentDispatch $dispatch) => [
+                'id' => $dispatch->id,
+                'documents' => $dispatch->documents,
+                'method' => $dispatch->method,
+                'trackingNo' => $dispatch->tracking_no,
+                'sentTo' => $dispatch->sent_to,
+                'dispatchedOn' => $dispatch->dispatched_on->format('Y-m-d'),
+                'expectedBy' => $dispatch->expected_by?->format('Y-m-d'),
+                'receipt' => $dispatch->receipt_status,
+            ])->values(),
+            'required' => $required,
+            // Offered in "Record a dispatch": the required papers, plus the English EC.
+            'choices' => array_values(array_filter(
+                DocumentDispatch::DOCUMENTS,
+                fn (string $doc) => array_key_exists($doc, $required) || $doc === 'english_ec',
+            )),
+            'sentTo' => $latest?->sent_to,
+            'lastDate' => $latest?->dispatched_on->format('Y-m-d'),
+            'delivered' => $records->isNotEmpty() && $records->every(fn (DocumentDispatch $d) => $d->isReceived()),
+            'defaultSentTo' => $car->dealer?->name,
         ];
     }
 

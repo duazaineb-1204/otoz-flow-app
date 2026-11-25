@@ -28,4 +28,5 @@ it('passes the frontend regression script', function (string $script) {
     'inlandRegression',
     'certificateExpiryRegression',
     'inspectionRegression',
+    'dispatchRegression',
 ]);

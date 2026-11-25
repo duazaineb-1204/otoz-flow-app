@@ -1,6 +1,7 @@
 import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
 import type { CertificateExpirySummary } from '@/lib/certificateExpiry';
+import type { DispatchData } from '@/lib/dispatch';
 import type { InlandPanelData } from '@/lib/inland';
 import type { InspectionFailureData } from '@/lib/inspection';
 import type { StageField } from '@/lib/stageWork';
@@ -79,6 +80,8 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+    /** Docs Dispatch records (null when it does not apply and nothing was sent). */
+    dispatch: DispatchData | null;
     /** Inspection failed · next action (null if the inspection never failed). */
     inspectionFailure: InspectionFailureData | null;
     /** Export Certificate expiry (null until the expiry date is set). */

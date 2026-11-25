@@ -25,12 +25,14 @@ import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
 import CertificateExpiryBanner from '@/components/car/CertificateExpiryBanner.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
+import DispatchPanel from '@/components/car/DispatchPanel.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
 import InlandPanel from '@/components/car/InlandPanel.vue';
 import InspectionFailurePanel from '@/components/car/InspectionFailurePanel.vue';
 import PaymentDialog from '@/components/car/PaymentDialog.vue';
 import ReauctionSaleDialog from '@/components/car/ReauctionSaleDialog.vue';
+import RecordDispatchDialog from '@/components/car/RecordDispatchDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
@@ -58,6 +60,7 @@ const editOpen = ref(false);
 const completeOpen = ref(false);
 const anotherOpen = ref(false);
 const saleOpen = ref(false);
+const dispatchOpen = ref(false);
 const { paymentOpen } = usePaymentDialog();
 
 /** A stage field's value from the drawer payload. */
@@ -100,6 +103,7 @@ const open = computed({
             !completeOpen.value &&
             !anotherOpen.value &&
             !saleOpen.value &&
+            !dispatchOpen.value &&
             !paymentOpen.value
         ) {
             closeCar();
@@ -375,6 +379,17 @@ const iconButton =
                             />
                             <span>{{ t('stageWork.surrender') }}</span>
                         </div>
+                        <DispatchPanel
+                            v-if="selected === 'docs_dispatch' && car.dispatch"
+                            :car-id="car.id"
+                            :dispatch="car.dispatch"
+                            :editable="
+                                car.lifecycle === 'active' &&
+                                car.stage === 'docs_dispatch'
+                            "
+                            :active="car.lifecycle === 'active'"
+                            @record="dispatchOpen = true"
+                        />
                         <InspectionFailurePanel
                             v-if="
                                 selected === 'insp_ship' &&
@@ -419,6 +434,12 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <RecordDispatchDialog
+        v-if="car?.dispatch"
+        v-model:open="dispatchOpen"
+        :car-id="car.id"
+        :dispatch="car.dispatch"
+    />
     <PaymentDialog
         v-if="car"
         v-model:open="paymentOpen"

@@ -343,13 +343,13 @@ final class StageFields
             ],
             S::ACCESSORIES => [
                 $type('accessories.acc_required', 'bool'),
-                $type('accessories.dispatch_date', 'date', ['when' => $sendingAccessories]),
+                $type('accessories.dispatch_date', 'date', ['when' => $sendingAccessories, 'notFuture' => true]),
                 $type('accessories.tracking_no', 'text', ['max' => 60, 'when' => $sendingAccessories]),
                 $type('accessories.cost', 'money', ['when' => $sendingAccessories]),
             ],
             S::COMPLETED => [
                 $type('completed.recycle_fee', 'money'),
-                $type('completed.recycle_app_date', 'date'),
+                $type('completed.recycle_app_date', 'date', ['notFuture' => true]),
                 $select('completed.recycle_app_status', ['not_started', 'in_progress', 'submitted', 'completed']),
                 $select('completed.recycle_payment_received', ['pending', 'received']),
             ],

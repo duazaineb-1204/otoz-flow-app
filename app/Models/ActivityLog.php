@@ -31,6 +31,9 @@ class ActivityLog extends Model
     /** Payment set by hand; `message` holds the reason. */
     public const TYPE_PAYMENT = 'payment';
 
+    /** Docs Dispatch: sent (value: method) or receipt (value: status); `message` lists the documents. */
+    public const TYPE_DISPATCH = 'dispatch';
+
     /**
      * @return array<string, string>
      */

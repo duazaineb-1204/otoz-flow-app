@@ -29,6 +29,8 @@ final class StageRules
 
     public const FULLY_PAID = 'fully_paid';
 
+    public const RECEIVED = 'received';
+
     public const RESULT_PASS = 'pass';
 
     public const RESULT_FAILED = 'failed';
@@ -542,7 +544,11 @@ final class StageRules
     /** @return array<string, bool> */
     private function completed(): array
     {
-        return $this->filled(S::COMPLETED, ['recycle_fee', 'recycle_app_date', 'recycle_payment_received']);
+        return [
+            ...$this->filled(S::COMPLETED, ['recycle_fee', 'recycle_app_date']),
+            // Received, not just answered (reference recycleClaimFieldsComplete).
+            'completed.recycle_payment_received' => $this->car->field(S::COMPLETED, 'recycle_payment_received') === self::RECEIVED,
+        ];
     }
 
     // --- Helpers ------------------------------------------------------------

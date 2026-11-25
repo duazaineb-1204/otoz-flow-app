@@ -240,6 +240,12 @@ class Car extends Model
         );
     }
 
+    /** @return HasMany<DocumentDispatch, $this> */
+    public function dispatches(): HasMany
+    {
+        return $this->hasMany(DocumentDispatch::class);
+    }
+
     /** @return HasMany<StageCompletion, $this> */
     public function completions(): HasMany
     {

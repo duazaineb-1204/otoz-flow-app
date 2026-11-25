@@ -83,4 +83,13 @@ assert.equal(
 assert.equal(filterActivity([paid], 'fields').length, 1);
 assert.equal(filterActivity([paid], 'stages').length, 0);
 
+// Docs Dispatch: the documents named, the method or the receipt.
+const sent = entry('dispatch', { stage: 'docs_dispatch', field: 'dispatch.sent', new: 'courier', message: 'export_certificate, original_bl' });
+assert.equal(
+    activityText(sent, t, te),
+    'activity.dispatch.sent{"user":"Aiko Sato","documents":"dispatch.documents.export_certificatedispatch.separatordispatch.documents.original_bl","method":"dispatch.methods.courier"}',
+);
+assert.ok(activityText({ ...sent, field: 'dispatch.receipt', new: 'not_received' }, t, te).startsWith('activity.dispatch.not_received'));
+assert.equal(filterActivity([sent], 'stages').length, 1);
+
 console.log('activityRegression: ok');

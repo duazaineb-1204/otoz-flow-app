@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\PaymentController;
@@ -45,6 +46,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Docs Dispatch: record a dispatch, then whether it arrived.
+    Route::middleware('throttle:30,1')->scopeBindings()->group(function () {
+        Route::post('cars/{car}/dispatches', [DispatchController::class, 'store'])->name('cars.dispatches.store');
+        Route::post('cars/{car}/dispatches/{dispatch}/receipt', [DispatchController::class, 'receipt'])->name('cars.dispatches.receipt');
+    });
 
     // Finance: payment set by hand, with the reason.
     Route::post('cars/{car}/finance/payment', [PaymentController::class, 'store'])
