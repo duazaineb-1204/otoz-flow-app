@@ -23,6 +23,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import LifecycleController from '@/actions/App/Http/Controllers/LifecycleController';
 import ActivityTab from '@/components/car/ActivityTab.vue';
+import BlueprintDialog from '@/components/car/BlueprintDialog.vue';
 import CancelCarDialog from '@/components/car/CancelCarDialog.vue';
 import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
@@ -74,6 +75,7 @@ const saleOpen = ref(false);
 const dispatchOpen = ref(false);
 const cancelOpen = ref(false);
 const reopenOpen = ref(false);
+const blueprintOpen = ref(false);
 const documentDialogs = useDocumentDialogs();
 const newTask = useNewTask();
 const releasing = ref(false);
@@ -139,6 +141,7 @@ const open = computed({
             !dispatchOpen.value &&
             !cancelOpen.value &&
             !reopenOpen.value &&
+            !blueprintOpen.value &&
             !documentDialogs.anyOpen.value &&
             newTask.draft.value === null &&
             !paymentOpen.value
@@ -302,10 +305,11 @@ const iconButton =
                         </button>
                         <button
                             type="button"
-                            disabled
                             :class="[iconButton, 'max-[820px]:hidden']"
                             :aria-label="t('drawer.blueprint')"
-                            :title="t('drawer.comingSoon')"
+                            :title="t('drawer.blueprint')"
+                            data-test="open-blueprint"
+                            @click="blueprintOpen = true"
                         >
                             <LayoutGrid class="size-[17px]" />
                         </button>
@@ -553,6 +557,7 @@ const iconButton =
         :documents="car.documents"
         :editable="car.lifecycle === 'active'"
     />
+    <BlueprintDialog v-if="car" v-model:open="blueprintOpen" :car="car" />
     <ReopenDialog
         v-if="car?.closing.reopen.stage"
         v-model:open="reopenOpen"

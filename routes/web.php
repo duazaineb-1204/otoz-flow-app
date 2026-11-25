@@ -47,6 +47,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('outcomes', [OutcomesController::class, 'index'])->name('outcomes');
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('team', [TeamPageController::class, 'index'])->name('team');
+    Route::inertia('help', 'help/Index')->name('help');
     Route::get('search', SearchController::class)->middleware('throttle:120,1')->name('search');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.

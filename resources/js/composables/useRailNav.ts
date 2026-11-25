@@ -19,6 +19,7 @@ import {
     analytics,
     board,
     dashboard,
+    help,
     intercom,
     outcomes,
     shipments,
@@ -124,7 +125,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'help',
                     labelKey: 'nav.help',
                     icon: CircleHelp,
-                    href: null,
+                    href: help(),
                 },
                 {
                     key: 'account',

@@ -1344,5 +1344,115 @@
         "work": "{cars} cars · {tasks} open tasks",
         "assign": "Assign task",
         "note": "Set your office and role in Account → Profile. Team messages come in a later step."
+    },
+    "help": {
+        "subtitle": "How a car moves through Flow, the rules it checks, and the words we use.",
+        "tour": "Take the tour",
+        "done": "Done",
+        "howTitle": "How a car moves",
+        "ifNeeded": "only if needed",
+        "target": "target {days} working days",
+        "stages": {
+            "car_sale": "The car is bought for a buyer: checks, customer approval, auction payment, proforma.",
+            "data_entry": "The car is entered: folder, purchase, make, chassis, price, ports, auction papers.",
+            "inland": "The car moves from the auction to the yard: an inland company, its reply, arrival.",
+            "export_cert": "Japan deregisters the car and issues the Export Certificate; Pakistan shares and translates it.",
+            "insp_ship": "Pre-shipment inspection for countries that need it; a failure means repair or re-auction.",
+            "forwarder": "Consignee, booking and boarding: vessel, ETD, ETA, Copy BL, shipping invoice, ED.",
+            "finance": "Final invoice and payment. BL Release waits for Fully Paid.",
+            "bl_release": "The original BL goes out by courier or email, or is surrendered.",
+            "docs_dispatch": "The papers are couriered to the customer. Skipped when the BL is surrendered.",
+            "accessories": "Extras (spare key, mats …) are sent, when they were ordered.",
+            "completed": "Recycle fee and internal claims. When every claim is closed the car is Fully Completed."
+        },
+        "rulesTitle": "Rules Flow checks",
+        "rules": {
+            "complete": "A stage completes only when it is the current one, nothing required is missing and nothing blocks it. Cars move only by completing stages.",
+            "documents": "Missing documents never block completion (except the Japan side of Export Cert); they start reminders instead.",
+            "inland": "An inland company has 24 hours to reply; Flow never picks another company on its own.",
+            "pakistan": "The Pakistan side of Export Cert opens once the Japan side is done.",
+            "inspection": "A failed inspection needs a reason and a decision (repair or re-auction) that cannot be changed.",
+            "blRelease": "BL Release opens only when Finance is Fully Paid; a courier dispatch needs a tracking number.",
+            "cancel": "A car can be cancelled from Car Sale to Forwarder, with a reason, and released later.",
+            "claims": "A car is Fully Completed when the recycle claim and every internal claim are done."
+        },
+        "wordsTitle": "Words",
+        "words": {
+            "ad": {
+                "term": "AD",
+                "meaning": "Auction Document: the auction house paper needed to deregister the car."
+            },
+            "ec": {
+                "term": "EC",
+                "meaning": "Export Certificate (deregistration for export), with an expiry date."
+            },
+            "ic": {
+                "term": "IC",
+                "meaning": "Inspection Certificate from the pre-shipment inspection."
+            },
+            "ed": {
+                "term": "ED",
+                "meaning": "Export Declaration document from customs."
+            },
+            "bl": {
+                "term": "BL",
+                "meaning": "Bill of Lading: the shipping line’s receipt and title for the car."
+            },
+            "copyBl": {
+                "term": "Copy BL",
+                "meaning": "Draft BL; every version is kept."
+            },
+            "surrender": {
+                "term": "Surrender",
+                "meaning": "The BL is released electronically, so no papers are couriered."
+            },
+            "shaken": {
+                "term": "Shaken",
+                "meaning": "Japanese road-worthiness inspection; a refund can be claimed."
+            },
+            "recycle": {
+                "term": "Recycle fee",
+                "meaning": "Recycling deposit claimed back after export."
+            },
+            "consignee": {
+                "term": "Consignee",
+                "meaning": "Who receives the car at the destination."
+            },
+            "inland": {
+                "term": "Inland",
+                "meaning": "Moving the car from the auction to the yard."
+            },
+            "workingDays": {
+                "term": "Working days",
+                "meaning": "Japan working days: weekends and Japanese holidays don’t count."
+            }
+        },
+        "tourCount": "Step {step} of {total}",
+        "tourSteps": {
+            "board": {
+                "title": "The Board",
+                "text": "Every active car sits in the column of its stage. Filter by late, blocked, mine or office."
+            },
+            "drawer": {
+                "title": "The car record",
+                "text": "Click a car to open its record: the stepper, what to do now, the fields, documents, chat and activity."
+            },
+            "complete": {
+                "title": "Completing a stage",
+                "text": "Fill what is required, then Mark stage as completed. Flow moves the car on and skips what does not apply."
+            },
+            "documents": {
+                "title": "Documents",
+                "text": "Upload papers in the Documents tab. Important ones raise alarms when missing."
+            },
+            "alerts": {
+                "title": "Alerts and Intercom",
+                "text": "The bell shows alerts; Intercom holds tasks between Japan and Pakistan."
+            }
+        },
+        "blueprint": "Blueprint · {folder}",
+        "blueprintNote": "Every step of this car: done, current, still to come or skipped, and what is left.",
+        "left": "Left:",
+        "skipped": "Does not apply to this car."
     }
 }
