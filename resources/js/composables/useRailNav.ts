@@ -16,6 +16,7 @@ import {
 } from 'lucide-vue-next';
 import {
     alerts,
+    analytics,
     board,
     dashboard,
     intercom,
@@ -99,7 +100,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'analytics',
                     labelKey: 'nav.analytics',
                     icon: ChartColumn,
-                    href: null,
+                    href: analytics(),
                 },
                 {
                     key: 'copilot',

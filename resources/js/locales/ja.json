@@ -1297,5 +1297,30 @@
         "missingDocs": "{docs}なし",
         "bought": "購入日 {date}（{days}日）",
         "archiveNote": "過去{months}か月にアーカイブされた車両。データは削除されません。"
+    },
+    "analytics": {
+        "subtitle": "稼働中の車両: 現在の位置、目標に対する所要日数、金額。",
+        "dealer": "ディーラー",
+        "destination": "仕向地",
+        "stage": "ステージ",
+        "make": "メーカー",
+        "allDealers": "すべてのディーラー",
+        "allDestinations": "すべての仕向地",
+        "allStages": "すべてのステージ",
+        "allMakes": "すべてのメーカー",
+        "tiles": {
+            "cars": "稼働中の車両",
+            "late": "遅延",
+            "avgDays": "ステージ平均日数",
+            "fullyPaid": "全額入金"
+        },
+        "chartTitle": "ステージ別の台数と平均日数",
+        "chartNote": "棒: ステージでの平均営業日数（目標超過は赤）。点線: 目標。数字: 台数。",
+        "aging": "車両の経過日数（購入から）",
+        "sales": "売上と未回収金",
+        "fullyPaidIn": "全額入金済みの売上（{currency}）",
+        "toCollectIn": "未回収の金額（{currency}）",
+        "noSales": "まだ販売価格がありません。",
+        "salesNote": "通貨ごと、換算なし。未回収は判明している販売価格のうち未入金の部分です。"
     }
 }

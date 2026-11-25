@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AlertController;
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
@@ -42,6 +43,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('finance-chase', [FinanceChaseController::class, 'index'])->name('finance.chase');
     Route::get('shipments', [ShipmentsController::class, 'index'])->name('shipments');
     Route::get('outcomes', [OutcomesController::class, 'index'])->name('outcomes');
+    Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.
     Route::get('cars/create', [CarController::class, 'create'])->name('cars.create');

@@ -1297,5 +1297,30 @@
         "missingDocs": "Missing {docs}",
         "bought": "bought {date} ({days} days)",
         "archiveNote": "Archived cars of the last {months} months. Rows are never deleted."
+    },
+    "analytics": {
+        "subtitle": "Active cars: where they are, how long they take against each target, and the money.",
+        "dealer": "Dealer",
+        "destination": "Destination",
+        "stage": "Stage",
+        "make": "Make",
+        "allDealers": "All dealers",
+        "allDestinations": "All destinations",
+        "allStages": "All stages",
+        "allMakes": "All makes",
+        "tiles": {
+            "cars": "Active cars",
+            "late": "Late",
+            "avgDays": "Avg days in stage",
+            "fullyPaid": "Fully paid"
+        },
+        "chartTitle": "Cars and average days per stage",
+        "chartNote": "Bar: average Japan working days in the stage (red when over target); dashed line: the target; number: how many cars.",
+        "aging": "Vehicle aging (days since purchase)",
+        "sales": "Sales and money to collect",
+        "fullyPaidIn": "Fully paid sales ({currency})",
+        "toCollectIn": "Money left on the table ({currency})",
+        "noSales": "No sale prices yet.",
+        "salesNote": "Per currency, never converted. \"Left on the table\" is the unpaid part of known sale prices."
     }
 }
