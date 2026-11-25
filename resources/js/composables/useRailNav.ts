@@ -14,7 +14,7 @@ import {
     Sparkles,
     Users,
 } from 'lucide-vue-next';
-import { board, dashboard } from '@/routes';
+import { board, dashboard, intercom } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
 import type { RailGroup } from '@/types';
 
@@ -50,7 +50,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'intercom',
                     labelKey: 'nav.intercom',
                     icon: MessagesSquare,
-                    href: null,
+                    href: intercom(),
                 },
                 {
                     key: 'finance',

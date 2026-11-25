@@ -46,6 +46,7 @@ import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { useCarDrawer } from '@/composables/useCarDrawer';
 import { useDocumentDialogs } from '@/composables/useDocumentDialogs';
+import { useNewTask } from '@/composables/useNewTask';
 import { usePaymentDialog } from '@/composables/usePaymentDialog';
 import type { PaymentValue } from '@/lib/stageWork';
 
@@ -71,6 +72,7 @@ const saleOpen = ref(false);
 const dispatchOpen = ref(false);
 const cancelOpen = ref(false);
 const documentDialogs = useDocumentDialogs();
+const newTask = useNewTask();
 const releasing = ref(false);
 
 function release(): void {
@@ -134,6 +136,7 @@ const open = computed({
             !dispatchOpen.value &&
             !cancelOpen.value &&
             !documentDialogs.anyOpen.value &&
+            newTask.draft.value === null &&
             !paymentOpen.value
         ) {
             closeCar();

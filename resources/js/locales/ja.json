@@ -1017,5 +1017,83 @@
                 "text": "入金は確認できましたか？"
             }
         }
+    },
+    "tasks": {
+        "new": "新しいタスク",
+        "newNote": "タスクはインターコムに入り、担当者には期限前にリマインドが届きます。",
+        "subtitle": "日本とパキスタンの間のタスク。通常は車両に紐づきます。期限の4・2・1日前、当日、翌日にリマインドします。",
+        "title": "タイトル",
+        "titleHint": "例: 入金について顧客に電話",
+        "car": "車両",
+        "noCar": "車両なし",
+        "type": "種別",
+        "document": "完了となる書類",
+        "deadline": "期限",
+        "due": {
+            "0": "今日",
+            "1": "明日",
+            "3": "3日後",
+            "7": "1週間後"
+        },
+        "assignTo": "担当者",
+        "doneWhen": "完了条件",
+        "rule": {
+            "any": "誰か1人が完了したら",
+            "every": "全員が完了したら"
+        },
+        "details": "詳細",
+        "send": "タスクを送信",
+        "types": {
+            "call": "電話",
+            "document": "書類",
+            "visit": "訪問",
+            "whatsapp": "WhatsApp",
+            "email": "メール",
+            "follow_up": "フォローアップ",
+            "other": "その他"
+        },
+        "tabs": {
+            "todo": "やること",
+            "mine": "自分が依頼",
+            "all": "未完了すべて",
+            "done": "完了"
+        },
+        "empty": "この一覧には何もありません。",
+        "completed": "完了",
+        "overdue": "{days}日超過",
+        "dueToday": "本日期限",
+        "inDays": "あと{days}日",
+        "received": "受領済み",
+        "collapse": "閉じる",
+        "expand": "開く",
+        "dueOn": "期限 {date}",
+        "completesWith": "{document}のアップロードで完了",
+        "part": {
+            "pending": "未受領",
+            "received": "受領済み",
+            "completed": "完了"
+        },
+        "markReceived": "受領済みにする",
+        "complete": "完了…",
+        "openCar": "車両を開く",
+        "delete": "削除",
+        "completeTitle": "タスクを完了",
+        "remark": "完了コメント",
+        "remarkHint": "完了コメントを追加…",
+        "brief": "デイリーブリーフ",
+        "briefTitle": "今日の作業ブリーフ",
+        "briefDone": "{total}件中{done}件完了（{percent}%）。",
+        "briefEmpty": "まだタスクはありません。",
+        "briefSection": {
+            "overdue": "期限超過",
+            "today": "本日期限",
+            "fresh": "新着",
+            "upcoming": "今後"
+        },
+        "toast": {
+            "created": "タスク{number}を送信しました。",
+            "completed": "タスク{number}を完了しました。",
+            "deleted": "タスク{number}を削除しました。"
+        }
     }
 }

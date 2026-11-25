@@ -11,6 +11,7 @@ use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\StageFieldController;
+use App\Http\Controllers\TaskController;
 use App\Services\Flow\StageFields;
 use App\Support\StageCatalog;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +50,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Intercom tasks.
+    Route::get('intercom', [TaskController::class, 'index'])->name('intercom');
+    Route::get('tasks/options', [TaskController::class, 'options'])->name('tasks.options');
+    Route::middleware('throttle:60,1')->group(function () {
+        Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
+        Route::post('tasks/{task}/receive', [TaskController::class, 'receive'])->name('tasks.receive');
+        Route::post('tasks/{task}/complete', [TaskController::class, 'complete'])->name('tasks.complete');
+        Route::patch('tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+        Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+    });
 
     // Chat: comments and replies with @mentions.
     Route::post('cars/{car}/comments', [CommentController::class, 'store'])

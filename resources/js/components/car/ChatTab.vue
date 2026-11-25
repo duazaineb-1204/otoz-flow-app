@@ -6,6 +6,7 @@ import { useI18n } from 'vue-i18n';
 import CommentController from '@/actions/App/Http/Controllers/CommentController';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useNewTask } from '@/composables/useNewTask';
 import type { ChatData } from '@/lib/chat';
 import { mentionParts, QUICK_QUESTIONS } from '@/lib/chat';
 
@@ -16,6 +17,7 @@ import { mentionParts, QUICK_QUESTIONS } from '@/lib/chat';
 const props = defineProps<{ carId: number; chat: ChatData }>();
 
 const { t, locale } = useI18n();
+const { openNewTask } = useNewTask();
 const page = usePage();
 const body = ref('');
 const replyTo = ref<number | null>(null);
@@ -137,6 +139,20 @@ function send(): void {
                             )
                         }}
                     </template>
+                </button>
+                <button
+                    type="button"
+                    class="font-semibold text-navy hover:underline"
+                    :data-test="`task-from-${thread.id}`"
+                    @click="
+                        openNewTask({
+                            carId,
+                            title: thread.body.slice(0, 200),
+                            description: thread.body,
+                        })
+                    "
+                >
+                    {{ t('chat.assignTask') }}
                 </button>
             </div>
         </div>

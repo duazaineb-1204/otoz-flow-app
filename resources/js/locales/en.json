@@ -1017,5 +1017,83 @@
                 "text": "Is payment confirmed?"
             }
         }
+    },
+    "tasks": {
+        "new": "New task",
+        "newNote": "Tasks go to Intercom and the assignees get reminders before the deadline.",
+        "subtitle": "Tasks between Japan and Pakistan, each tied to a car. Reminders go 4, 2 and 1 day before the deadline, on the day, and the day after.",
+        "title": "Title",
+        "titleHint": "e.g. Call customer about payment",
+        "car": "Car",
+        "noCar": "No car",
+        "type": "Type",
+        "document": "Document that completes it",
+        "deadline": "Deadline",
+        "due": {
+            "0": "Today",
+            "1": "Tomorrow",
+            "3": "In 3 days",
+            "7": "In a week"
+        },
+        "assignTo": "Assign to",
+        "doneWhen": "Done when",
+        "rule": {
+            "any": "Any assignee completes it",
+            "every": "Every assignee completes it"
+        },
+        "details": "Details",
+        "send": "Send task",
+        "types": {
+            "call": "Call",
+            "document": "Document",
+            "visit": "Visit",
+            "whatsapp": "WhatsApp",
+            "email": "Email",
+            "follow_up": "Follow-up",
+            "other": "Other"
+        },
+        "tabs": {
+            "todo": "To-do",
+            "mine": "Assigned by me",
+            "all": "All open",
+            "done": "Completed"
+        },
+        "empty": "Nothing in this list.",
+        "completed": "Completed",
+        "overdue": "{days}d overdue",
+        "dueToday": "Due today",
+        "inDays": "In {days}d",
+        "received": "Received",
+        "collapse": "Collapse",
+        "expand": "Expand",
+        "dueOn": "due {date}",
+        "completesWith": "completes when {document} is uploaded",
+        "part": {
+            "pending": "not received yet",
+            "received": "received",
+            "completed": "completed"
+        },
+        "markReceived": "Mark received",
+        "complete": "Complete…",
+        "openCar": "Open car",
+        "delete": "Delete",
+        "completeTitle": "Complete task",
+        "remark": "Completion remark",
+        "remarkHint": "Add a completion comment…",
+        "brief": "Daily brief",
+        "briefTitle": "Daily work brief",
+        "briefDone": "{done} of {total} tasks done ({percent}%).",
+        "briefEmpty": "No tasks for you yet.",
+        "briefSection": {
+            "overdue": "Overdue",
+            "today": "Due today",
+            "fresh": "New for you",
+            "upcoming": "Upcoming"
+        },
+        "toast": {
+            "created": "Task {number} sent.",
+            "completed": "Task {number} completed.",
+            "deleted": "Task {number} deleted."
+        }
     }
 }

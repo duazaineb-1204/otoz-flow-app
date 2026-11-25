@@ -2,6 +2,7 @@
 
 namespace App\Actions\Documents;
 
+use App\Actions\Tasks\Tasks;
 use App\Models\ActivityLog;
 use App\Models\Car;
 use App\Models\Document;
@@ -26,6 +27,8 @@ use Illuminate\Validation\ValidationException;
  */
 class Documents
 {
+    public function __construct(private Tasks $tasks) {}
+
     /**
      * @param  list<UploadedFile>  $files
      * @return list<Document>
@@ -88,6 +91,9 @@ class Documents
                 if (in_array($type, ['auction_sheet', 'auction_invoice'], true) && $car->purchase_source !== 'auction_site') {
                     $car->forceFill(['purchase_source' => 'auction_site'])->save();
                 }
+
+                // The document a task asked for completes it (PLAN.md 4.6).
+                $this->tasks->completeDocumentTasks($car->id, $type, $user);
 
                 $car->activityLogs()->create([
                     'user_id' => $user->id,

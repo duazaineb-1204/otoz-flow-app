@@ -9,6 +9,7 @@ import ToastHost from '@/components/flow/ToastHost.vue';
 import AppRail from '@/components/shell/AppRail.vue';
 import AppTabBar from '@/components/shell/AppTabBar.vue';
 import AppTopBar from '@/components/shell/AppTopBar.vue';
+import NewTaskDialog from '@/components/tasks/NewTaskDialog.vue';
 import { useAddCar } from '@/composables/useAddCar';
 import { useToast } from '@/composables/useToast';
 
@@ -132,6 +133,7 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
 
     <AppTabBar @open-menu="railOpen = true" />
     <AddCarDialog />
+    <NewTaskDialog />
     <CarDrawer />
     <ToastHost />
 </template>

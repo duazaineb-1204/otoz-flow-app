@@ -68,9 +68,12 @@ class PostComment
             ->filter(function (User $u) use ($text) {
                 $full = mb_strtolower($u->name);
                 $first = strtok($full, ' ');
+                // PLAN.md 4.7 handle: the name lowercased, letters and digits only.
+                $handle = preg_replace('/[^\p{L}\p{N}]/u', '', $full);
 
-                return preg_match('/@'.preg_quote($full, '/').'(?![\p{L}])/u', $text)
-                    || preg_match('/@'.preg_quote((string) $first, '/').'(?![\p{L}])/u', $text);
+                return collect([$full, $first, $handle])->filter()->contains(
+                    fn (string $name) => (bool) preg_match('/@'.preg_quote($name, '/').'(?![\p{L}\p{N}])/u', $text),
+                );
             })
             ->values();
     }
