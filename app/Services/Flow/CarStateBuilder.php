@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  * Builds the rules' snapshot (CarState) from a car and its stage rows.
  *
  * Stage rows come from StageFields::RELATIONS, completed stages from the
- * completion records. Documents, inland requests and dispatches join here as their steps land
+ * completion records, Inland from the open request. Documents and
+ * dispatches join here as their steps land
  * (PLAN.md section 6). Eager-load RELATIONS for lists of cars.
  */
 final class CarStateBuilder
@@ -18,7 +19,7 @@ final class CarStateBuilder
     /** Relations a list of cars should eager-load before building states. */
     public const RELATIONS = [
         'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
-        'completions',
+        'completions', 'inlandRequest',
     ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
@@ -39,7 +40,27 @@ final class CarStateBuilder
             'car' => self::values($car, self::CAR_FIELDS),
             'stages' => $stages,
             'completed' => $car->completions->pluck('stage')->all(),
+            'inland' => self::inland($car),
         ]);
+    }
+
+    /**
+     * The open inland request, under the names the rules use.
+     *
+     * @return array<string, mixed>
+     */
+    private static function inland(Car $car): array
+    {
+        $request = $car->inlandRequest;
+
+        return $request === null ? [] : [
+            'company_id' => $request->inland_company_id,
+            'party_mode' => $request->party_mode,
+            'sender_name' => $request->sender_name,
+            'receiver_name' => $request->receiver_name,
+            'requested_at' => $request->requested_at?->toIso8601String(),
+            'receiver_at' => $request->receiver_at?->toIso8601String(),
+        ];
     }
 
     /**

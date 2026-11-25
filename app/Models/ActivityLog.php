@@ -22,6 +22,9 @@ class ActivityLog extends Model
     /** A stage completed; `new_value` is the stage the car moved to. */
     public const TYPE_STAGE = 'stage';
 
+    /** Inland request events; `field` says which (inland.request, inland.reply …). */
+    public const TYPE_INLAND = 'inland';
+
     /**
      * @return array<string, string>
      */

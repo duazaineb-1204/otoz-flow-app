@@ -574,7 +574,9 @@
         "surrendered": "Surrendered",
         "not_started": "Not started",
         "submitted": "Submitted",
-        "completed": "Completed"
+        "completed": "Completed",
+        "auction_site": "Auction Site",
+        "local_dealer": "Local Company"
     },
     "stageWork": {
         "groups": {
@@ -595,7 +597,6 @@
         "identityHint": "Change with Edit identity",
         "saving": "Saving…",
         "noFields": {
-            "inland": "Inland is worked from its request panel (inland company, arrival at the yard), which comes in a later step.",
             "docs_dispatch": "Docs Dispatch is filled from dispatch records, which come in a later step."
         },
         "locks": {
@@ -640,6 +641,55 @@
         "movedTo": "{user} completed {stage} · moved to {next}",
         "set": "{user} set {field} to {value}",
         "cleared": "{user} cleared {field}",
-        "changed": "{user} changed {field} from {old} to {value}"
+        "changed": "{user} changed {field} from {old} to {value}",
+        "inland": {
+            "request": "{user} sent the inland request to {company}",
+            "requestOther": "{user} chose another inland company: {old} → {company}",
+            "reply": "{user} recorded the reply from {company}: approved",
+            "arrival": "{user} recorded the car received at {yard}",
+            "timeout": "No reply from {company} within 24 hours"
+        }
+    },
+    "inland": {
+        "title": "Inland request",
+        "panelStatus": {
+            "not_sent": "Not sent",
+            "requested": "Requested · reply due",
+            "approved": "Approved",
+            "received": "Car received at yard"
+        },
+        "status": {
+            "not_sent": "Not sent",
+            "requested": "Requested",
+            "approved": "Approved",
+            "received": "Received"
+        },
+        "hours": "{hours}h",
+        "overdue": "No reply from {company} for {hours} hours",
+        "overdueHint": "(due within 24). Record the reply or choose another company.",
+        "whoMoves": "Who moves the car",
+        "mode": {
+            "same_company": "One inland company",
+            "separate_parties": "Separate sender and receiver"
+        },
+        "modeHint": {
+            "same_company": "The inland company is enough; no sender or receiver records needed.",
+            "separate_parties": "Record the sender at the auction and the receiver at the yard."
+        },
+        "send": "Send request",
+        "sendTo": "Send request to {company}",
+        "replyDue": "reply due {due}",
+        "recordReply": "Record reply: approved",
+        "another": "Choose another company",
+        "anotherTitle": "Choose another inland company",
+        "anotherNote": "The 24-hour reply clock starts again when the new request is sent.",
+        "arrived": "Car arrived at yard",
+        "cancel": "Cancel",
+        "noCompany": "No company yet",
+        "toast": {
+            "sent": "Request sent for {folder}. Reply due within 24 hours.",
+            "replied": "Inland company approved {folder}.",
+            "arrived": "{folder} received at the yard. Upload yard photos within 5 working days."
+        }
     }
 }

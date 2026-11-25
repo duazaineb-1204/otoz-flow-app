@@ -298,7 +298,7 @@
         "inland": {
             "company_id": "陸送会社",
             "requested_at": "依頼送信日",
-            "sender_name": "送り主",
+            "sender_name": "差出人",
             "receiver_name": "受取人",
             "receiver_at": "ヤード到着"
         },
@@ -574,7 +574,9 @@
         "surrendered": "サレンダー済み",
         "not_started": "未開始",
         "submitted": "提出済み",
-        "completed": "完了"
+        "completed": "完了",
+        "auction_site": "オークション会場",
+        "local_dealer": "国内会社"
     },
     "stageWork": {
         "groups": {
@@ -595,7 +597,6 @@
         "identityHint": "「識別情報を編集」から変更",
         "saving": "保存中…",
         "noFields": {
-            "inland": "陸送は依頼パネル（陸送会社、ヤード到着）から操作します。今後のステップで追加されます。",
             "docs_dispatch": "書類発送は発送記録から入力されます。今後のステップで追加されます。"
         },
         "locks": {
@@ -640,6 +641,55 @@
         "movedTo": "{user}が{stage}を完了・{next}へ",
         "set": "{user}が{field}を{value}に設定",
         "cleared": "{user}が{field}をクリア",
-        "changed": "{user}が{field}を{old}から{value}に変更"
+        "changed": "{user}が{field}を{old}から{value}に変更",
+        "inland": {
+            "request": "{user}が{company}に陸送依頼を送信",
+            "requestOther": "{user}が陸送会社を変更: {old} → {company}",
+            "reply": "{user}が{company}の返信を記録: 承認",
+            "arrival": "{user}が{yard}への到着を記録",
+            "timeout": "{company}から24時間以内に返信がありません"
+        }
+    },
+    "inland": {
+        "title": "陸送依頼",
+        "panelStatus": {
+            "not_sent": "未送信",
+            "requested": "依頼済み · 返信待ち",
+            "approved": "承認済み",
+            "received": "ヤード到着済み"
+        },
+        "status": {
+            "not_sent": "未送信",
+            "requested": "依頼済み",
+            "approved": "承認済み",
+            "received": "到着済み"
+        },
+        "hours": "{hours}時間",
+        "overdue": "{company}から{hours}時間返信がありません",
+        "overdueHint": "（24時間以内に返信が必要）。返信を記録するか、別の会社を選んでください。",
+        "whoMoves": "車両の移動担当",
+        "mode": {
+            "same_company": "陸送会社1社",
+            "separate_parties": "差出人と受取人を分ける"
+        },
+        "modeHint": {
+            "same_company": "陸送会社だけで足ります。差出人・受取人の記録は不要です。",
+            "separate_parties": "オークションでの差出人とヤードでの受取人を記録します。"
+        },
+        "send": "依頼を送信",
+        "sendTo": "{company}に依頼を送信",
+        "replyDue": "返信期限 {due}",
+        "recordReply": "返信を記録: 承認",
+        "another": "別の会社を選ぶ",
+        "anotherTitle": "別の陸送会社を選ぶ",
+        "anotherNote": "新しい依頼を送ると、24時間の返信期限があらためて始まります。",
+        "arrived": "ヤードに到着",
+        "cancel": "キャンセル",
+        "noCompany": "会社未選択",
+        "toast": {
+            "sent": "{folder}の依頼を送信しました。24時間以内に返信が必要です。",
+            "replied": "陸送会社が{folder}を承認しました。",
+            "arrived": "{folder}がヤードに到着しました。5営業日以内にヤード写真をアップロードしてください。"
+        }
     }
 }

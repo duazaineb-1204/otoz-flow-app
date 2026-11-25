@@ -7,6 +7,7 @@ import { useCarDrawer } from '@/composables/useCarDrawer';
 import { useInitials } from '@/composables/useInitials';
 import type { BoardCar } from '@/lib/board';
 import { nextActionText } from '@/lib/board';
+import { inlandTone } from '@/lib/inland';
 
 /**
  * A car on the Board (design `card()`): left edge in the stage colour,
@@ -57,6 +58,17 @@ const title = computed(() =>
         <div class="mt-0.5 flex flex-wrap gap-2 text-[12px] text-ink-2">
             <span class="font-mono">{{ car.chassisNo }}</span>
             <span v-if="car.destination">→ {{ car.destination }}</span>
+        </div>
+        <div
+            v-if="car.inland"
+            class="mt-0.5 flex flex-wrap items-center gap-2 text-[12px] text-ink-2"
+            data-test="card-inland"
+        >
+            <span>{{ t(`opt.${car.inland.source ?? 'auction_site'}`) }}</span>
+            <span>{{ car.inland.company ?? t('inland.noCompany') }}</span>
+            <Pill :tone="inlandTone(car.inland.status, car.inland.overdue)">{{
+                t(`inland.status.${car.inland.status}`)
+            }}</Pill>
         </div>
         <div class="mt-2 border-t border-line pt-2 text-[12px] text-ink-2">
             <Lock

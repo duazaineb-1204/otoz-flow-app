@@ -9,6 +9,7 @@ use App\Models\InspectionCompany;
 use App\Models\Make;
 use App\Models\Port;
 use App\Models\ShippingAgent;
+use App\Models\Yard;
 use App\Support\StageCatalog as S;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -34,8 +35,8 @@ use InvalidArgumentException;
  * `when` hides a field until it applies; `group` splits Export Cert into
  * the Japan and Pakistan sides (Pakistan opens after Japan).
  *
- * Inland, inspection failure and dispatch records have their own panels
- * (later steps), so they have no fields here.
+ * Inland requests, inspection failure and dispatch records have their own
+ * panels, so only their plain fields are here.
  */
 final class StageFields
 {
@@ -246,6 +247,11 @@ final class StageFields
                 $lookup('car.shipping_agent_id', fn () => ShippingAgent::query()),
                 $type('car.lot_no', 'text', ['max' => 40]),
                 $type('car.pos_no', 'text', ['max' => 40]),
+            ],
+            // Inland's request itself is worked from its panel (InlandController).
+            S::INLAND => [
+                $select('car.purchase_source', array_keys(config('flow.purchase_sources'))),
+                $lookup('car.yard_id', fn () => Yard::query()),
             ],
             S::EXPORT_CERT => [
                 $type('car.has_shaken', 'bool', ['group' => 'jp']),

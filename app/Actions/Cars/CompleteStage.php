@@ -8,6 +8,7 @@ use App\Models\StageHistory;
 use App\Models\User;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageRules;
+use App\Support\StageCatalog;
 use App\Support\WorkingDays;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -40,6 +41,10 @@ class CompleteStage
             ]);
             $car->load('completions');
 
+            if ($stage === StageCatalog::INLAND) {
+                $this->closeInland($car);
+            }
+
             $after = StageRules::for(CarStateBuilder::for($car));
             $next = $after->currentStage();
 
@@ -62,6 +67,21 @@ class CompleteStage
 
             return $next;
         });
+    }
+
+    /**
+     * Inland done: the request counts as approved (the car is at the yard)
+     * and Export Cert's inland transport is done.
+     */
+    private function closeInland(Car $car): void
+    {
+        $request = $car->inlandRequest;
+
+        if ($request !== null && ! $request->isApproved()) {
+            $request->markApproved();
+        }
+
+        $car->exportCert()->updateOrCreate([], ['in_land_transport' => 'done']);
     }
 
     private function ensureCompletable(StageRules $rules, string $stage): void

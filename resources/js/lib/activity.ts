@@ -25,7 +25,10 @@ export function filterActivity(
 ): ActivityEntry[] {
     if (filter === 'stages') {
         return entries.filter(
-            (e) => e.type === 'stage' || e.type === 'created',
+            (e) =>
+                e.type === 'stage' ||
+                e.type === 'created' ||
+                e.type === 'inland',
         );
     }
 
@@ -63,6 +66,20 @@ export function activityText(
                   next: t(`stages.${entry.new}`),
               })
             : t('activity.completed', { user, stage });
+    }
+
+    // Inland request events (field: inland.request / reply / arrival / timeout).
+    if (entry.type === 'inland') {
+        const event = (entry.field ?? '').replace('inland.', '');
+        const key =
+            event === 'request' && entry.old !== null ? 'requestOther' : event;
+
+        return t(`activity.inland.${key}`, {
+            user,
+            company: entry.new,
+            old: entry.old,
+            yard: entry.new,
+        });
     }
 
     const field = t(`req.${entry.field}`);

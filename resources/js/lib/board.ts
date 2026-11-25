@@ -1,3 +1,4 @@
+import type { BoardInland } from '@/lib/inland';
 import type { Stage } from '@/types/stage';
 
 /**
@@ -30,6 +31,8 @@ export type BoardCar = {
     next: NextAction;
     owner: { id: number; name: string } | null;
     mine: boolean;
+    /** Source, company and request status, for cars at Inland. */
+    inland: BoardInland | null;
 };
 
 export type Office = 'all' | 'japan' | 'pakistan';

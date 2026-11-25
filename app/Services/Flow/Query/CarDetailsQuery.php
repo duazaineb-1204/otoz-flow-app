@@ -4,7 +4,10 @@ namespace App\Services\Flow\Query;
 
 use App\Models\ActivityLog;
 use App\Models\Car;
+use App\Models\InlandCompany;
+use App\Models\InlandRequest;
 use App\Models\StageHistory;
+use App\Models\Yard;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
@@ -104,6 +107,37 @@ final class CarDetailsQuery
                 'reason' => $car->inspection_override ? 'override' : 'country',
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
+            'inland' => $stage->key === StageCatalog::INLAND || $car->inlandRequest !== null ? self::inland($car) : null,
+        ];
+    }
+
+    /**
+     * The Inland request panel: the request in play and, while the car is
+     * in Inland, the companies and yards to choose from.
+     *
+     * @return array<string, mixed>
+     */
+    private static function inland(Car $car): array
+    {
+        $request = $car->inlandRequest;
+        $request?->loadMissing('company:id,name');
+
+        return [
+            'status' => InlandRequest::progressOf($request),
+            'mode' => $request?->party_mode ?? InlandRequest::MODE_SAME,
+            'companyId' => $request?->inland_company_id,
+            'company' => $request?->company?->name,
+            'senderName' => $request?->sender_name,
+            'receiverName' => $request?->receiver_name,
+            'notes' => $request?->notes,
+            'requestedAt' => $request?->requested_at?->toIso8601String(),
+            'replyDueAt' => $request?->reply_due_at?->toIso8601String(),
+            'hoursSinceRequest' => $request === null ? null : (int) $request->requested_at->diffInHours(now(), true),
+            'overdue' => $request?->isOverdue() ?? false,
+            'receivedAt' => $request?->receiver_at?->toIso8601String(),
+            'yardId' => $car->yard_id,
+            'companies' => InlandCompany::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'yards' => Yard::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
         ];
     }
 

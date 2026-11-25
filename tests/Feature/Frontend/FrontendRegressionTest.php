@@ -25,4 +25,5 @@ it('passes the frontend regression script', function (string $script) {
     'carDrawerRegression',
     'stageWorkRegression',
     'activityRegression',
+    'inlandRegression',
 ]);

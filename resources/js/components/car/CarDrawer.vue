@@ -24,6 +24,8 @@ import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
+import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
+import InlandPanel from '@/components/car/InlandPanel.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
@@ -47,6 +49,7 @@ const tab = ref<Tab>('work');
 const selected = ref<string>('');
 const editOpen = ref(false);
 const completeOpen = ref(false);
+const anotherOpen = ref(false);
 
 // A newly opened car starts on its current stage's work; after a stage is
 // completed the stepper follows the car to its new stage.
@@ -67,7 +70,12 @@ watch(
 const open = computed({
     get: () => car.value !== null && !minimized.value,
     set: (value: boolean) => {
-        if (!value && !editOpen.value && !completeOpen.value) {
+        if (
+            !value &&
+            !editOpen.value &&
+            !completeOpen.value &&
+            !anotherOpen.value
+        ) {
             closeCar();
         }
     },
@@ -325,6 +333,16 @@ const iconButton =
                             :editable="car.lifecycle === 'active'"
                             @complete="completeOpen = true"
                         />
+                        <InlandPanel
+                            v-if="selected === 'inland' && car.inland"
+                            :car-id="car.id"
+                            :inland="car.inland"
+                            :editable="
+                                car.lifecycle === 'active' &&
+                                car.stage === 'inland'
+                            "
+                            @another="anotherOpen = true"
+                        />
                         <StageWorkFields
                             :car-id="car.id"
                             :stage="selected"
@@ -346,6 +364,12 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <InlandAnotherDialog
+        v-if="car?.inland"
+        v-model:open="anotherOpen"
+        :car-id="car.id"
+        :inland="car.inland"
+    />
 
     <!-- Minimised: a chip bottom right (design `.dock`). -->
     <button

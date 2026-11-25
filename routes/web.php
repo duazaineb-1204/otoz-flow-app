@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\InlandController;
 use App\Http\Controllers\StageFieldController;
 use App\Services\Flow\StageFields;
 use App\Support\StageCatalog;
@@ -42,6 +43,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Inland request panel: send (or another company), reply, arrival at the yard.
+    Route::middleware('throttle:30,1')->prefix('cars/{car}/inland')->name('cars.inland.')->group(function () {
+        Route::post('request', [InlandController::class, 'send'])->name('send');
+        Route::post('reply', [InlandController::class, 'reply'])->name('reply');
+        Route::post('arrival', [InlandController::class, 'arrival'])->name('arrival');
+    });
 });
 
 require __DIR__.'/settings.php';

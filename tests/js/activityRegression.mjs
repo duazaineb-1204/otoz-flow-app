@@ -47,4 +47,17 @@ assert.deepEqual(filterActivity(feed, 'all').map((e) => e.id), [1, 2, 3]);
 assert.deepEqual(filterActivity(feed, 'stages').map((e) => e.id), [1, 3]);
 assert.deepEqual(filterActivity(feed, 'fields').map((e) => e.id), [2]);
 
+// Inland request events; choosing another company names both.
+const inland = (field, extra = {}) => entry('inland', { stage: 'inland', field, ...extra });
+assert.equal(
+    activityText(inland('inland.request', { new: 'Global Autos' }), t, te),
+    'activity.inland.request{"user":"Aiko Sato","company":"Global Autos","old":null,"yard":"Global Autos"}',
+);
+assert.ok(activityText(inland('inland.request', { old: 'Global Autos', new: 'HBI Co.' }), t, te).startsWith('activity.inland.requestOther'));
+assert.ok(activityText(inland('inland.reply', { new: 'HBI Co.' }), t, te).startsWith('activity.inland.reply'));
+assert.ok(activityText(inland('inland.arrival', { new: 'Yokohama Yard' }), t, te).includes('"yard":"Yokohama Yard"'));
+assert.ok(activityText(inland('inland.timeout', { user: null, new: 'HBI Co.' }), t, te).includes('"user":"activity.someone"'));
+assert.deepEqual(filterActivity([inland('inland.reply')], 'stages').length, 1);
+assert.deepEqual(filterActivity([inland('inland.reply')], 'fields').length, 0);
+
 console.log('activityRegression: ok');

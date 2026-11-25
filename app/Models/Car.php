@@ -179,6 +179,25 @@ class Car extends Model
         return $this->hasMany(ActivityLog::class);
     }
 
+    /** @return HasMany<InlandRequest, $this> */
+    public function inlandRequests(): HasMany
+    {
+        return $this->hasMany(InlandRequest::class);
+    }
+
+    /**
+     * The inland request in play: the latest one not cancelled.
+     *
+     * @return HasOne<InlandRequest, $this>
+     */
+    public function inlandRequest(): HasOne
+    {
+        return $this->hasOne(InlandRequest::class)->ofMany(
+            ['id' => 'max'],
+            fn ($query) => $query->where('status', '!=', InlandRequest::STATUS_CANCELLED),
+        );
+    }
+
     /** @return HasMany<StageCompletion, $this> */
     public function completions(): HasMany
     {

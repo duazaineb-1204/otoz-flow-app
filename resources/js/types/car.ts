@@ -1,5 +1,6 @@
 import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
+import type { InlandPanelData } from '@/lib/inland';
 import type { StageField } from '@/lib/stageWork';
 
 /** One stage in the rules' report (App\Services\Flow\StageRules::report). */
@@ -76,6 +77,8 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+    /** The Inland request panel (null before Inland with no request). */
+    inland: InlandPanelData | null;
 };
 
 /** Where completing the current stage takes the car. */

@@ -3,6 +3,7 @@
 namespace App\Services\Flow\Query;
 
 use App\Models\Car;
+use App\Models\InlandRequest;
 use App\Models\User;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageRules;
@@ -32,7 +33,7 @@ final class BoardQuery
             ->with([
                 ...CarStateBuilder::RELATIONS,
                 'make:id,name', 'carModel:id,name', 'destinationCountry:id,name',
-                'destinationPort:id,name', 'dealer:id,name', 'owner:id,name',
+                'destinationPort:id,name', 'dealer:id,name', 'owner:id,name', 'inlandRequest.company:id,name',
             ])
             ->get()
             ->map(function (Car $car) use ($viewer, $today) {
@@ -60,6 +61,13 @@ final class BoardQuery
                     'next' => self::nextAction($rules, $stage->key, $blockers),
                     'owner' => $car->owner ? ['id' => $car->owner->id, 'name' => $car->owner->name] : null,
                     'mine' => $car->owner_id === $viewer->id,
+                    // Design board card: source, company and request pill at Inland.
+                    'inland' => $stage->key === StageCatalog::INLAND ? [
+                        'source' => $car->purchase_source,
+                        'company' => $car->inlandRequest?->company?->name,
+                        'status' => InlandRequest::progressOf($car->inlandRequest),
+                        'overdue' => $car->inlandRequest?->isOverdue() ?? false,
+                    ] : null,
                 ];
             })
             ->sortByDesc('days')
