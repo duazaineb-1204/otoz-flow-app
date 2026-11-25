@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Builds the rules' snapshot (CarState) from a car and its stage rows.
  *
- * Stage rows come from StageFields::RELATIONS. Documents, inland requests,
- * dispatches and completion records join here as their steps land
+ * Stage rows come from StageFields::RELATIONS, completed stages from the
+ * completion records. Documents, inland requests and dispatches join here as their steps land
  * (PLAN.md section 6). Eager-load RELATIONS for lists of cars.
  */
 final class CarStateBuilder
@@ -18,6 +18,7 @@ final class CarStateBuilder
     /** Relations a list of cars should eager-load before building states. */
     public const RELATIONS = [
         'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
+        'completions',
     ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
@@ -37,6 +38,7 @@ final class CarStateBuilder
         return CarState::make([
             'car' => self::values($car, self::CAR_FIELDS),
             'stages' => $stages,
+            'completed' => $car->completions->pluck('stage')->all(),
         ]);
     }
 

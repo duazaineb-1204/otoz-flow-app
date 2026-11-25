@@ -1,3 +1,4 @@
+import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
 import type { StageField } from '@/lib/stageWork';
 
@@ -27,6 +28,9 @@ export type CarDetails = {
     late: boolean;
     report: StageReport[];
     japanSideComplete: boolean;
+    completion: StageCompletionPreview | null;
+    history: StageStretch[];
+    activity: ActivityEntry[];
     /** Stage key => its fields (App\Services\Flow\StageFields::forCar). */
     fields: Record<string, StageField[]>;
     vehicle: {
@@ -72,4 +76,16 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+};
+
+/** Where completing the current stage takes the car. */
+export type StageCompletionPreview = { next: string | null; skipped: string[] };
+
+/** A stretch of time in one step (stage_history). */
+export type StageStretch = {
+    stage: string;
+    enteredAt: string;
+    exitedAt: string | null;
+    workingDays: number;
+    target: number;
 };

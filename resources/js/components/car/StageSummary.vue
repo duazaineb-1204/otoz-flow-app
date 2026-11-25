@@ -1,19 +1,23 @@
 <script setup lang="ts">
-import { Lock } from 'lucide-vue-next';
+import { CircleCheck, Lock } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { Button } from '@/components/ui/button';
 import type { Stage, StageReport } from '@/types';
 
 /**
- * Stage work, read-only for now (design "What to do now" card): what the
- * rules say this stage still needs. Editing fields and completing stages
- * come in PLAN.md steps 10–11.
+ * "What to do now" (design `.todo` card): what the rules say this stage
+ * still needs, and "Mark … as completed" once nothing is missing or
+ * blocking.
  */
 const props = defineProps<{
     stage: Stage;
     report: StageReport;
     current: string;
+    editable: boolean;
 }>();
+
+const emit = defineEmits<{ complete: [] }>();
 
 const { t } = useI18n();
 
@@ -133,12 +137,16 @@ const label = (key: string) => {
                 </span>
             </div>
 
-            <p
-                v-if="report.status === 'current'"
-                class="text-[11.5px] text-ink-3"
-            >
-                {{ t('stageWork.completeSoon') }}
-            </p>
+            <div v-if="report.status === 'current' && editable">
+                <Button
+                    :disabled="!report.canComplete"
+                    data-test="mark-completed"
+                    @click="emit('complete')"
+                >
+                    <CircleCheck class="size-4" />
+                    {{ t('complete.button', { stage: name }) }}
+                </Button>
+            </div>
         </template>
     </section>
 </template>

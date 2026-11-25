@@ -43,7 +43,7 @@ describe('editing the current stage', function () {
 
         expect($this->car->carSale->fresh()->vehicle_check)->toBe('yes');
 
-        $log = ActivityLog::sole();
+        $log = ActivityLog::where('type', 'field')->sole();
         expect($log->only('user_id', 'type', 'stage', 'field', 'old_value', 'new_value'))->toBe([
             'user_id' => $this->user->id, 'type' => 'field', 'stage' => 'car_sale',
             'field' => 'car_sale.vehicle_check', 'old_value' => null, 'new_value' => 'yes',
@@ -53,7 +53,7 @@ describe('editing the current stage', function () {
     it('logs nothing when the value does not change', function () {
         setField('car_sale', 'car_sale.import_rule', 'pending');
 
-        expect(ActivityLog::count())->toBe(0);
+        expect(ActivityLog::where('type', 'field')->count())->toBe(0);
     });
 
     it('takes ticks as booleans and yes/no as text', function () {
@@ -200,7 +200,7 @@ describe('saving values (the action)', function () {
         $car = $this->car->fresh();
         expect($car->purchase_price)->toBe('1200.50')
             ->and($car->purchase_currency)->toBe('USD')
-            ->and(ActivityLog::sole()->only('old_value', 'new_value'))
+            ->and(ActivityLog::where('type', 'field')->sole()->only('old_value', 'new_value'))
             ->toBe(['old_value' => '850000.00 JPY', 'new_value' => '1200.50 USD']);
     });
 

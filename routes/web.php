@@ -5,6 +5,7 @@ use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\StageFieldController;
 use App\Services\Flow\StageFields;
+use App\Support\StageCatalog;
 use Illuminate\Support\Facades\Route;
 
 // No public landing page: signed-in users go to the dashboard, others to login.
@@ -37,6 +38,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', array_keys(StageFields::definitions()))
         ->middleware('throttle:120,1')
         ->name('cars.stages.update');
+    Route::post('cars/{car}/stages/{stage}/complete', [StageFieldController::class, 'complete'])
+        ->whereIn('stage', StageCatalog::keys())
+        ->middleware('throttle:30,1')
+        ->name('cars.stages.complete');
 });
 
 require __DIR__.'/settings.php';

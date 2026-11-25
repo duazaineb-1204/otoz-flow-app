@@ -15,7 +15,12 @@ class ActivityLog extends Model
 {
     public const UPDATED_AT = null;
 
+    public const TYPE_CREATED = 'created';
+
     public const TYPE_FIELD = 'field';
+
+    /** A stage completed; `new_value` is the stage the car moved to. */
+    public const TYPE_STAGE = 'stage';
 
     /**
      * @return array<string, string>

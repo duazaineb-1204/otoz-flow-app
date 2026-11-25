@@ -19,8 +19,10 @@ import {
 } from 'reka-ui';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ActivityTab from '@/components/car/ActivityTab.vue';
 import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
+import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
@@ -44,14 +46,19 @@ const stages = computed(() => page.props.stages);
 const tab = ref<Tab>('work');
 const selected = ref<string>('');
 const editOpen = ref(false);
+const completeOpen = ref(false);
 
-// A newly opened car starts on its current stage's work.
+// A newly opened car starts on its current stage's work; after a stage is
+// completed the stepper follows the car to its new stage.
 watch(
-    () => car.value?.id,
-    (id, previous) => {
-        if (id !== previous) {
+    () => [car.value?.id, car.value?.stage] as const,
+    ([id, stage], previous) => {
+        if (id !== previous?.[0]) {
             tab.value = 'work';
-            selected.value = car.value?.stage ?? '';
+        }
+
+        if (id !== previous?.[0] || stage !== previous?.[1]) {
+            selected.value = stage ?? '';
         }
     },
     { immediate: true },
@@ -60,7 +67,7 @@ watch(
 const open = computed({
     get: () => car.value !== null && !minimized.value,
     set: (value: boolean) => {
-        if (!value && !editOpen.value) {
+        if (!value && !editOpen.value && !completeOpen.value) {
             closeCar();
         }
     },
@@ -111,7 +118,7 @@ const tabs = computed<{ key: Tab; enabled: boolean }[]>(() => [
     { key: 'work', enabled: true },
     { key: 'documents', enabled: false },
     { key: 'chat', enabled: false },
-    { key: 'activity', enabled: false },
+    { key: 'activity', enabled: true },
     { key: 'details', enabled: true },
 ]);
 
@@ -315,6 +322,8 @@ const iconButton =
                             :stage="selectedStage"
                             :report="selectedReport"
                             :current="car.stage"
+                            :editable="car.lifecycle === 'active'"
+                            @complete="completeOpen = true"
                         />
                         <StageWorkFields
                             :car-id="car.id"
@@ -324,6 +333,7 @@ const iconButton =
                             :japan-side-complete="car.japanSideComplete"
                         />
                     </template>
+                    <ActivityTab v-else-if="tab === 'activity'" :car="car" />
                     <CarDetailsTab
                         v-else-if="tab === 'details'"
                         :car="car"
@@ -335,6 +345,7 @@ const iconButton =
     </DialogRoot>
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
+    <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
 
     <!-- Minimised: a chip bottom right (design `.dock`). -->
     <button

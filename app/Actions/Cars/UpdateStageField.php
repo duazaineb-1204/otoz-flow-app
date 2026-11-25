@@ -26,7 +26,7 @@ class UpdateStageField
         DB::transaction(function () use ($car, $stage, $field, $value, $user) {
             $owner = StageFields::owner($car, $field);
             $column = StageFields::column($field);
-            $old = $this->describe($owner->getAttribute($column), $field, $owner);
+            $old = $this->describe($owner->getAttribute($column), $field, $owner, $car);
 
             if ($field['type'] === 'money') {
                 $owner->setAttribute($column, $value['amount'] ?? null);
@@ -49,7 +49,7 @@ class UpdateStageField
                 'stage' => $stage,
                 'field' => $field['key'],
                 'old_value' => $old,
-                'new_value' => $this->describe($owner->getAttribute($column), $field, $owner),
+                'new_value' => $this->describe($owner->getAttribute($column), $field, $owner, $car),
             ]);
         });
 
@@ -82,10 +82,15 @@ class UpdateStageField
      *
      * @param  array<string, mixed>  $field
      */
-    private function describe(mixed $value, array $field, mixed $owner): ?string
+    private function describe(mixed $value, array $field, mixed $owner, Car $car): ?string
     {
         if ($value === null || $value === '') {
             return null;
+        }
+
+        // Lookups by name, so the history still reads right if an id is reused.
+        if ($field['type'] === 'lookup') {
+            return ($field['source'])($car)->whereKey($value)->value('name') ?? (string) $value;
         }
 
         if ($value instanceof \DateTimeInterface) {

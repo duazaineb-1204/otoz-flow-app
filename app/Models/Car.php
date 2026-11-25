@@ -178,4 +178,16 @@ class Car extends Model
     {
         return $this->hasMany(ActivityLog::class);
     }
+
+    /** @return HasMany<StageCompletion, $this> */
+    public function completions(): HasMany
+    {
+        return $this->hasMany(StageCompletion::class);
+    }
+
+    /** @return HasMany<StageHistory, $this> */
+    public function stageHistory(): HasMany
+    {
+        return $this->hasMany(StageHistory::class);
+    }
 }

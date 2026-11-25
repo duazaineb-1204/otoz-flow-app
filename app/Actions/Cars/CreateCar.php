@@ -2,12 +2,14 @@
 
 namespace App\Actions\Cars;
 
+use App\Models\ActivityLog;
 use App\Models\Car;
 use App\Models\Country;
 use App\Models\Port;
 use App\Models\User;
 use App\Services\Flow\InspectionRule;
 use App\Services\Flow\StageRules;
+use App\Support\StageCatalog;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -50,6 +52,10 @@ class CreateCar
                 'accessories_required' => $accessories === [] ? StageRules::NO : StageRules::YES,
                 'inspection_required' => InspectionRule::for($country, (bool) ($input['inspection_override'] ?? false)),
             ]);
+
+            $car->stageHistory()->create(['stage' => StageCatalog::CAR_SALE, 'entered_at' => $car->stage_entered_at]);
+
+            $car->activityLogs()->create(['user_id' => $creator->id, 'type' => ActivityLog::TYPE_CREATED]);
 
             return $car;
         });

@@ -598,7 +598,6 @@
             "inland": "Inland is worked from its request panel (inland company, arrival at the yard), which comes in a later step.",
             "docs_dispatch": "Docs Dispatch is filled from dispatch records, which come in a later step."
         },
-        "completeSoon": "Marking the stage completed comes in the next step.",
         "locks": {
             "car_closed": "This car is closed, so its stages can no longer change.",
             "identity": "Change this with Edit identity.",
@@ -609,5 +608,38 @@
             "japan_side_first": "Opens once the Japan side is done.",
             "hidden": "Does not apply right now."
         }
+    },
+    "complete": {
+        "button": "Mark {stage} as completed",
+        "title": "Complete {stage} for {folder}?",
+        "movesTo": "The car moves to {next}.",
+        "skipping": "Skipping {stages}, which do not apply.",
+        "last": "This is the last stage. All of the car’s stages will be done.",
+        "reopenNote": "A completed stage becomes read-only. Only an admin can reopen it.",
+        "back": "Back",
+        "confirm": "Complete stage",
+        "moved": "{folder} moved to {stage}.",
+        "finished": "{folder}: every stage is done."
+    },
+    "activity": {
+        "timeInStage": "Time in each stage",
+        "timeNote": "Japan working days against each stage’s target.",
+        "daysOfTarget": "{days} of {target} days",
+        "now": "now",
+        "feed": "Activity",
+        "filter": "Show",
+        "filters": {
+            "all": "All",
+            "stages": "Stages",
+            "fields": "Fields"
+        },
+        "empty": "Nothing yet.",
+        "someone": "Someone",
+        "created": "{user} added the car",
+        "completed": "{user} completed {stage}",
+        "movedTo": "{user} completed {stage} · moved to {next}",
+        "set": "{user} set {field} to {value}",
+        "cleared": "{user} cleared {field}",
+        "changed": "{user} changed {field} from {old} to {value}"
     }
 }

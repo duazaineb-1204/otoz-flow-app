@@ -41,13 +41,26 @@ watch(phone, (isPhone) => !isPhone && (railOpen.value = false));
 
 const showRail = computed(() => !phone.value || railOpen.value);
 
-// A server flash message ({key, params}) becomes a toast.
+// A server flash message ({key, params}) becomes a toast. A `stage`
+// param is a stage key, shown by its name.
 const { t } = useI18n();
 const { show } = useToast();
 
 watch(
     () => page.props.flash?.toast,
-    (toast) => toast && show(t(toast.key, toast.params ?? {})),
+    (toast) => {
+        if (!toast) {
+            return;
+        }
+
+        const params = { ...(toast.params ?? {}) };
+
+        if (typeof params.stage === 'string') {
+            params.stage = t(`stages.${params.stage}`);
+        }
+
+        show(t(toast.key, params));
+    },
     { immediate: true },
 );
 

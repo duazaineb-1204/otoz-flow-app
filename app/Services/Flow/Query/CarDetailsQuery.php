@@ -2,7 +2,9 @@
 
 namespace App\Services\Flow\Query;
 
+use App\Models\ActivityLog;
 use App\Models\Car;
+use App\Models\StageHistory;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
@@ -44,6 +46,13 @@ final class CarDetailsQuery
             'target' => $stage->targetWorkingDays,
             'late' => $days > $stage->targetWorkingDays,
             'report' => $rules->report(),
+            // Where completing the current stage takes the car, and what it skips.
+            'completion' => $rules->currentStage() === null ? null : [
+                'next' => $rules->nextAfter($stage->key),
+                'skipped' => $rules->skippedAfter($stage->key),
+            ],
+            'history' => self::history($car),
+            'activity' => self::activity($car),
             'japanSideComplete' => $rules->japanSideComplete(),
             // Each stage's fields with value, choices, visibility and lock.
             'fields' => StageFields::forCar($car, $rules, $state),
@@ -96,5 +105,45 @@ final class CarDetailsQuery
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
         ];
+    }
+
+    /**
+     * Time in each stage (design "Time in each stage"), oldest first; the
+     * open stretch counts up to today.
+     *
+     * @return list<array{stage: string, enteredAt: string, exitedAt: string|null, workingDays: int, target: int}>
+     */
+    private static function history(Car $car): array
+    {
+        return $car->stageHistory()->orderBy('entered_at')->orderBy('id')->get()
+            ->map(fn (StageHistory $stretch) => [
+                'stage' => $stretch->stage,
+                'enteredAt' => $stretch->entered_at->toIso8601String(),
+                'exitedAt' => $stretch->exited_at?->toIso8601String(),
+                'workingDays' => $stretch->working_days ?? WorkingDays::between($stretch->entered_at, now()),
+                'target' => StageCatalog::get($stretch->stage)->targetWorkingDays,
+            ])
+            ->all();
+    }
+
+    /**
+     * The activity feed, newest first (the last 200 entries).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function activity(Car $car): array
+    {
+        return $car->activityLogs()->with('user:id,name')->latest('created_at')->latest('id')->limit(200)->get()
+            ->map(fn (ActivityLog $log) => [
+                'id' => $log->id,
+                'type' => $log->type,
+                'stage' => $log->stage,
+                'field' => $log->field,
+                'old' => $log->old_value,
+                'new' => $log->new_value,
+                'user' => $log->user?->name,
+                'at' => $log->created_at->toIso8601String(),
+            ])
+            ->all();
     }
 }

@@ -598,7 +598,6 @@
             "inland": "陸送は依頼パネル（陸送会社、ヤード到着）から操作します。今後のステップで追加されます。",
             "docs_dispatch": "書類発送は発送記録から入力されます。今後のステップで追加されます。"
         },
-        "completeSoon": "ステージの完了操作は次のステップで追加されます。",
         "locks": {
             "car_closed": "この車両は終了しているため、ステージは変更できません。",
             "identity": "「識別情報を編集」から変更してください。",
@@ -609,5 +608,38 @@
             "japan_side_first": "日本側の完了後に開きます。",
             "hidden": "現在は該当しません。"
         }
+    },
+    "complete": {
+        "button": "{stage}を完了にする",
+        "title": "{folder}の{stage}を完了にしますか？",
+        "movesTo": "車両は{next}に進みます。",
+        "skipping": "該当しない{stages}はスキップします。",
+        "last": "これが最後のステージです。すべてのステージが完了します。",
+        "reopenNote": "完了したステージは読み取り専用になります。再開できるのは管理者だけです。",
+        "back": "戻る",
+        "confirm": "ステージを完了",
+        "moved": "{folder}は{stage}に進みました。",
+        "finished": "{folder}：すべてのステージが完了しました。"
+    },
+    "activity": {
+        "timeInStage": "各ステージの所要日数",
+        "timeNote": "各ステージの目標に対する日本の営業日数。",
+        "daysOfTarget": "{target}日中{days}日",
+        "now": "現在",
+        "feed": "履歴",
+        "filter": "表示",
+        "filters": {
+            "all": "すべて",
+            "stages": "ステージ",
+            "fields": "項目"
+        },
+        "empty": "まだありません。",
+        "someone": "誰か",
+        "created": "{user}が車両を追加",
+        "completed": "{user}が{stage}を完了",
+        "movedTo": "{user}が{stage}を完了・{next}へ",
+        "set": "{user}が{field}を{value}に設定",
+        "cleared": "{user}が{field}をクリア",
+        "changed": "{user}が{field}を{old}から{value}に変更"
     }
 }
