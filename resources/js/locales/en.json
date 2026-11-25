@@ -1221,5 +1221,44 @@
             "approved": "Stage reopened for {folder}.",
             "refused": "Reopen request refused for {folder}."
         }
+    },
+    "carsPage": {
+        "subtitle": "{count} cars, every lifecycle. Click a row to open the car.",
+        "search": "Search cars…",
+        "searchIn": "Search in",
+        "sort": "Sort",
+        "modes": {
+            "all": "Everything",
+            "folder": "Folder",
+            "chassis": "Chassis",
+            "country": "Country"
+        },
+        "sorts": {
+            "newest": "Newest first",
+            "oldest": "Oldest first",
+            "folder": "Folder no.",
+            "stage": "Furthest stage"
+        },
+        "chips": {
+            "all": "All",
+            "active": "Active",
+            "partially_completed": "Partially Completed",
+            "fully_completed": "Fully Completed",
+            "cancelled": "Cancelled",
+            "reauction": "Re-auction",
+            "archive": "Archive"
+        },
+        "cols": {
+            "folder": "Folder",
+            "car": "Car",
+            "chassis": "Chassis",
+            "destination": "Destination",
+            "status": "Stage / status",
+            "owner": "Owner"
+        },
+        "empty": "No car matches.",
+        "prev": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {pages}"
     }
 }

@@ -15,6 +15,7 @@ import {
     Users,
 } from 'lucide-vue-next';
 import { alerts, board, dashboard, intercom } from '@/routes';
+import { index as carsIndex } from '@/routes/cars';
 import { edit as editProfile } from '@/routes/profile';
 import type { RailGroup } from '@/types';
 
@@ -39,7 +40,12 @@ export function useRailNav(): RailGroup[] {
                     icon: LayoutGrid,
                     href: board(),
                 },
-                { key: 'cars', labelKey: 'nav.cars', icon: Car, href: null },
+                {
+                    key: 'cars',
+                    labelKey: 'nav.cars',
+                    icon: Car,
+                    href: carsIndex(),
+                },
                 {
                     key: 'scan',
                     labelKey: 'nav.scan',

@@ -4,6 +4,7 @@ use App\Http\Controllers\AlertController;
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\CarsController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\DocumentController;
@@ -34,6 +35,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [TodayController::class, 'index'])->name('dashboard');
 
     Route::get('board', [BoardController::class, 'index'])->name('board');
+    Route::get('cars', [CarsController::class, 'index'])->name('cars.index');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.
     Route::get('cars/create', [CarController::class, 'create'])->name('cars.create');

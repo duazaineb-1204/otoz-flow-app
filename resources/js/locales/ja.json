@@ -1221,5 +1221,44 @@
             "approved": "{folder}のステージを再オープンしました。",
             "refused": "{folder}の再オープン依頼を却下しました。"
         }
+    },
+    "carsPage": {
+        "subtitle": "全{count}台（すべての状態）。行をクリックすると車両を開きます。",
+        "search": "車両を検索…",
+        "searchIn": "検索対象",
+        "sort": "並び順",
+        "modes": {
+            "all": "すべて",
+            "folder": "フォルダー",
+            "chassis": "車台番号",
+            "country": "国"
+        },
+        "sorts": {
+            "newest": "新しい順",
+            "oldest": "古い順",
+            "folder": "フォルダー番号",
+            "stage": "進んだステージ順"
+        },
+        "chips": {
+            "all": "すべて",
+            "active": "稼働中",
+            "partially_completed": "一部完了",
+            "fully_completed": "完全完了",
+            "cancelled": "キャンセル",
+            "reauction": "再オークション",
+            "archive": "アーカイブ"
+        },
+        "cols": {
+            "folder": "フォルダー",
+            "car": "車両",
+            "chassis": "車台番号",
+            "destination": "仕向地",
+            "status": "ステージ / 状態",
+            "owner": "担当"
+        },
+        "empty": "該当する車両はありません。",
+        "prev": "前へ",
+        "next": "次へ",
+        "page": "{pages}ページ中{page}ページ"
     }
 }
