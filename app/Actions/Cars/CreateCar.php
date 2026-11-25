@@ -33,7 +33,7 @@ class CreateCar
                 : null;
 
             $car = new Car(Arr::except($input, ['accessories', 'import_rule']));
-            $car->destination_port_id = $this->onlyPortOf($country);
+            $car->destination_port_id = Port::onlyDestinationOf($country);
             $car->current_stage = 0;
             $car->stage_entered_at = now();
             $car->lifecycle_status = Car::LIFECYCLE_ACTIVE;
@@ -53,24 +53,5 @@ class CreateCar
 
             return $car;
         });
-    }
-
-    /**
-     * A country with exactly one destination port (Pakistan: Karachi) gets
-     * it filled in; otherwise Data Entry asks.
-     */
-    private function onlyPortOf(?Country $country): ?int
-    {
-        if ($country === null) {
-            return null;
-        }
-
-        $ports = Port::query()
-            ->active()
-            ->where('kind', Port::KIND_DESTINATION)
-            ->where('country_id', $country->id)
-            ->pluck('id');
-
-        return $ports->count() === 1 ? $ports->first() : null;
     }
 }

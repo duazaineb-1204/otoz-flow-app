@@ -7,6 +7,8 @@ import PageHeader from '@/components/flow/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import { useAddCar } from '@/composables/useAddCar';
 
+defineOptions({ inheritAttrs: false });
+
 /**
  * Today (design `#today`). The work queue, tiles and cards arrive with the
  * board and Intercom (PLAN.md step 23); for now it greets the user.

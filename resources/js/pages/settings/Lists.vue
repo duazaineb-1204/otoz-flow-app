@@ -19,6 +19,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/composables/useToast';
 
+defineOptions({ inheritAttrs: false });
+
 /**
  * Account > Lists (admins): the reference lists cars pick from. The fields
  * of each list come from the server (LookupRegistry).

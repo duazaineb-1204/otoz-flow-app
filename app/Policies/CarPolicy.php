@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\Car;
 use App\Models\User;
 
 /**
@@ -11,8 +12,22 @@ use App\Models\User;
  */
 class CarPolicy
 {
+    public function view(User $user, Car $car): bool
+    {
+        return $user->isActive();
+    }
+
     public function create(User $user): bool
     {
         return $user->isActive();
+    }
+
+    /**
+     * Identity edits on active cars only; a closed car's record stays as it
+     * was (design: Edit identity shows only while the car is active).
+     */
+    public function update(User $user, Car $car): bool
+    {
+        return $user->isActive() && $car->lifecycle_status === Car::LIFECYCLE_ACTIVE;
     }
 }

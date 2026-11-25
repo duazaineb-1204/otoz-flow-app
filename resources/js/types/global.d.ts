@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { CarDetails } from '@/types/car';
 import type { Stage } from '@/types/stage';
 import type { Preferences } from '@/types/ui';
 
@@ -23,6 +24,7 @@ declare module '@inertiajs/core' {
             preferences: Preferences;
             railCollapsed: boolean;
             stages: Stage[];
+            drawer: CarDetails | null;
             flash: {
                 toast: {
                     key: string;

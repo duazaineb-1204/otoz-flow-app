@@ -3,6 +3,7 @@ import { Lock } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Pill from '@/components/flow/Pill.vue';
+import { useCarDrawer } from '@/composables/useCarDrawer';
 import { useInitials } from '@/composables/useInitials';
 import type { BoardCar } from '@/lib/board';
 import { nextActionText } from '@/lib/board';
@@ -19,6 +20,7 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { getInitials } = useInitials();
+const { openCar } = useCarDrawer();
 
 const colour = computed(() => `var(--st${props.position})`);
 const next = computed(() => nextActionText(props.car.next, t));
@@ -28,11 +30,12 @@ const title = computed(() =>
 </script>
 
 <template>
-    <article
-        class="rounded-[12px] border-l-[3px] bg-surface px-3 py-[11px] shadow-card"
+    <button
+        type="button"
+        class="block w-full rounded-[12px] border-l-[3px] bg-surface px-3 py-[11px] text-left shadow-card transition-shadow hover:shadow-[0_0_0_1px_var(--line-2),0_6px_16px_rgba(16,32,56,.1)]"
         :style="{ borderLeftColor: colour }"
-        :title="t('board.openSoon')"
         :data-test="`car-card-${car.id}`"
+        @click="openCar(car.id)"
     >
         <div class="flex flex-wrap items-center gap-1.5">
             <span
@@ -91,5 +94,5 @@ const title = computed(() =>
                 >{{ car.progress }}%</span
             >
         </div>
-    </article>
+    </button>
 </template>

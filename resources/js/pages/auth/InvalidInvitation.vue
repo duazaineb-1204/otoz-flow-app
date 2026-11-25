@@ -5,6 +5,7 @@ import TextLink from '@/components/TextLink.vue';
 import { login } from '@/routes';
 
 defineOptions({
+    inheritAttrs: false,
     layout: {
         title: "This invitation can't be used",
         description: 'Ask the admin who invited you to send a new link.',

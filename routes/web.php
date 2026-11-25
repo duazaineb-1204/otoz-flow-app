@@ -26,6 +26,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('cars', [CarController::class, 'store'])
         ->middleware('throttle:30,1')
         ->name('cars.store');
+
+    // The car drawer opens on any page with ?car=<id> (shared prop `drawer`).
+    Route::patch('cars/{car}/identity', [CarController::class, 'updateIdentity'])->name('cars.identity');
 });
 
 require __DIR__.'/settings.php';

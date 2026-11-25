@@ -461,6 +461,8 @@ describe('progress and the report', function () {
                 'missing' => [],
                 'documents' => ['doc.auction_sheet', 'doc.auction_invoice'],
                 'blockers' => [],
+                'met' => 8,
+                'total' => 8,
                 'progress' => 100,
                 'canComplete' => true,
             ])

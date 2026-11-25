@@ -310,19 +310,25 @@ final class StageRules
      * One summary per stage, in path order: what the car drawer's stepper and
      * "What to do now" card will show.
      *
-     * @return list<array{key: string, status: string, missing: list<string>, documents: list<string>, blockers: list<string>, progress: int, canComplete: bool}>
+     * @return list<array{key: string, status: string, missing: list<string>, documents: list<string>, blockers: list<string>, met: int, total: int, progress: int, canComplete: bool}>
      */
     public function report(): array
     {
-        return array_map(fn (string $stage) => [
-            'key' => $stage,
-            'status' => $this->status($stage),
-            'missing' => $this->missing($stage),
-            'documents' => $this->missingDocuments($stage),
-            'blockers' => $this->blockers($stage),
-            'progress' => $this->progress($stage),
-            'canComplete' => $this->canComplete($stage),
-        ], S::keys());
+        return array_map(function (string $stage) {
+            $requirements = $this->requirements($stage);
+
+            return [
+                'key' => $stage,
+                'status' => $this->status($stage),
+                'missing' => $this->missing($stage),
+                'documents' => $this->missingDocuments($stage),
+                'blockers' => $this->blockers($stage),
+                'met' => count(array_filter($requirements)),
+                'total' => count($requirements),
+                'progress' => $this->progress($stage),
+                'canComplete' => $this->canComplete($stage),
+            ];
+        }, S::keys());
     }
 
     /**

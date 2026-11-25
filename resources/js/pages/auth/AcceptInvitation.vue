@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 
 defineOptions({
+    inheritAttrs: false,
     layout: {
         title: 'Join OTOZ Flow',
         description: 'You were invited. Choose your name and a password.',

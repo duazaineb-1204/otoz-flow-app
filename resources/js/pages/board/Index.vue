@@ -10,6 +10,7 @@ import PageHeader from '@/components/flow/PageHeader.vue';
 import Pill from '@/components/flow/Pill.vue';
 import SegmentedControl from '@/components/flow/SegmentedControl.vue';
 import { Input } from '@/components/ui/input';
+import { useCarDrawer } from '@/composables/useCarDrawer';
 import { useInitials } from '@/composables/useInitials';
 import type { BoardCar, BoardFilters, Office } from '@/lib/board';
 import {
@@ -20,6 +21,8 @@ import {
     stageCounts,
     visibleColumns,
 } from '@/lib/board';
+
+defineOptions({ inheritAttrs: false });
 
 /**
  * The Board (design `board()`): stage strip, filters, then the cars as
@@ -32,6 +35,7 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { getInitials } = useInitials();
+const { openCar } = useCarDrawer();
 const stages = computed(() => usePage().props.stages);
 
 const view = useLocalStorage<'board' | 'list'>('otozflow.boardView', 'board');
@@ -260,7 +264,15 @@ const office = computed<Office>({
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="car in listed" :key="car.id">
+                <tr
+                    v-for="car in listed"
+                    :key="car.id"
+                    tabindex="0"
+                    class="cursor-pointer hover:[&>td]:bg-surface-2"
+                    :data-test="`list-row-${car.id}`"
+                    @click="openCar(car.id)"
+                    @keydown.enter="openCar(car.id)"
+                >
                     <td class="border-b border-line px-3 py-2.5 font-mono">
                         {{ car.folderNo }}
                     </td>

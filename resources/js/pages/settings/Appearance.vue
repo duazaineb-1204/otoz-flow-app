@@ -9,6 +9,8 @@ import { useToast } from '@/composables/useToast';
 import type { Locale } from '@/i18n';
 import type { Appearance, UiMode } from '@/types';
 
+defineOptions({ inheritAttrs: false });
+
 /**
  * Settings > Language & look (design Account > "Language & look").
  */

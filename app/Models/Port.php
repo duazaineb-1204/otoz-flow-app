@@ -20,6 +20,24 @@ class Port extends Model
     public const KINDS = [self::KIND_LOAD, self::KIND_DESTINATION];
 
     /**
+     * A country's destination port when it has exactly one (Pakistan:
+     * Karachi), so it can be filled in; otherwise Data Entry asks.
+     */
+    public static function onlyDestinationOf(?Country $country): ?int
+    {
+        if ($country === null) {
+            return null;
+        }
+
+        $ports = self::query()->active()
+            ->where('kind', self::KIND_DESTINATION)
+            ->where('country_id', $country->id)
+            ->pluck('id');
+
+        return $ports->count() === 1 ? $ports->first() : null;
+    }
+
+    /**
      * @return BelongsTo<Country, $this>
      */
     public function country(): BelongsTo

@@ -1,0 +1,71 @@
+import type { StepStatus } from '@/lib/carDrawer';
+
+/** One stage in the rules' report (App\Services\Flow\StageRules::report). */
+export type StageReport = {
+    key: string;
+    status: StepStatus;
+    missing: string[];
+    documents: string[];
+    blockers: string[];
+    met: number;
+    total: number;
+    progress: number;
+    canComplete: boolean;
+};
+
+/** The open car (shared prop `drawer`, App\Services\Flow\Query\CarDetailsQuery). */
+export type CarDetails = {
+    id: number;
+    folderNo: string;
+    referenceNo: string;
+    chassisNo: string;
+    lifecycle: string;
+    stage: string;
+    days: number;
+    target: number;
+    late: boolean;
+    report: StageReport[];
+    vehicle: {
+        year: number | null;
+        month: number | null;
+        make: string | null;
+        model: string | null;
+        modelCode: string | null;
+        mileageKm: number | null;
+        engineCc: number | null;
+        fuel: string | null;
+        transmission: string | null;
+        steering: string | null;
+        drive: string | null;
+        exteriorColour: string | null;
+        interiorColour: string | null;
+        doors: number | null;
+        seats: number | null;
+        hasShaken: boolean | null;
+    };
+    purchase: {
+        date: string | null;
+        source: string | null;
+        auctionSite: string | null;
+        lotNo: string | null;
+        posNo: string | null;
+        price: string;
+        currency: string;
+        salePrice: string | null;
+        saleCurrency: string | null;
+    };
+    destination: {
+        countryId: number | null;
+        country: string | null;
+        port: string | null;
+    };
+    logistics: {
+        loadPort: string | null;
+        yard: string | null;
+        shippingAgent: string | null;
+    };
+    dealer: string | null;
+    owner: { id: number; name: string } | null;
+    inspection: { required: boolean; reason: 'override' | 'country' };
+    accessories: string[];
+};

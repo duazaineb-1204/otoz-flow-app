@@ -13,6 +13,8 @@ import { Label } from '@/components/ui/label';
 import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
 import { disable, enable } from '@/routes/two-factor';
 
+defineOptions({ inheritAttrs: false });
+
 type Props = {
     canManageTwoFactor?: boolean;
     requiresConfirmation?: boolean;

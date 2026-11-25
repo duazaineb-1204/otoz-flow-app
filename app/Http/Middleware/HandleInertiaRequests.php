@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Car;
 use App\Models\Invitation;
+use App\Services\Flow\Query\CarDetailsQuery;
 use App\Support\Preferences;
 use App\Support\StageCatalog;
 use Illuminate\Http\Request;
@@ -52,10 +54,32 @@ class HandleInertiaRequests extends Middleware
             // The 11 steps (StageCatalog is the only definition).
             'stages' => StageCatalog::toArray(),
             'railCollapsed' => $request->cookie('rail_collapsed') === 'true',
+            // The car drawer: open on any page whose URL has ?car=<id>.
+            'drawer' => fn () => $this->drawer($request),
             // A one-off message for the toast: {key, params}, translated in the browser.
             'flash' => [
                 'toast' => fn () => $request->session()->get('toast'),
             ],
         ];
+    }
+
+    /**
+     * The open car, when the URL asks for one (?car=<id>) and the viewer may
+     * see it. A missing or closed-off car just leaves the drawer shut.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function drawer(Request $request): ?array
+    {
+        $id = $request->query('car');
+        $user = $request->user();
+
+        if ($user === null || ! is_string($id) || ! ctype_digit($id)) {
+            return null;
+        }
+
+        $car = Car::find((int) $id);
+
+        return $car !== null && $user->can('view', $car) ? CarDetailsQuery::for($car) : null;
     }
 }

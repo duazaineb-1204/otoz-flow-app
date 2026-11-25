@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Cars\CreateCar;
+use App\Actions\Cars\UpdateCarIdentity;
 use App\Http\Requests\Cars\StoreCarRequest;
+use App\Http\Requests\Cars\UpdateCarIdentityRequest;
 use App\Models\AuctionSite;
 use App\Models\Car;
 use App\Models\CarModel;
@@ -53,6 +55,16 @@ class CarController extends Controller
             'steering' => $keyed(config('flow.steering')),
             'drive' => $keyed(config('flow.drive')),
             'accessories' => $keyed(config('flow.accessories')),
+        ]);
+    }
+
+    public function updateIdentity(UpdateCarIdentityRequest $request, Car $car, UpdateCarIdentity $update): RedirectResponse
+    {
+        $update->handle($car, $request->validated());
+
+        return back()->with('toast', [
+            'key' => 'drawer.identitySaved',
+            'params' => ['folder' => $car->folder_no],
         ]);
     }
 

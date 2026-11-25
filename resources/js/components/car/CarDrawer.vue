@@ -1,0 +1,344 @@
+<script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
+import {
+    Car as CarIcon,
+    LayoutGrid,
+    Maximize2,
+    Minimize2,
+    PanelRightClose,
+    Sparkles,
+    X,
+} from 'lucide-vue-next';
+import {
+    DialogContent,
+    DialogDescription,
+    DialogOverlay,
+    DialogPortal,
+    DialogRoot,
+    DialogTitle,
+} from 'reka-ui';
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
+import CarStepper from '@/components/car/CarStepper.vue';
+import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
+import StageSummary from '@/components/car/StageSummary.vue';
+import Pill from '@/components/flow/Pill.vue';
+import { Button } from '@/components/ui/button';
+import { useCarDrawer } from '@/composables/useCarDrawer';
+
+/**
+ * The car record (design `drawer()`): a 760px panel from the right over a
+ * scrim, or full page, or minimised to a chip. Header, 11-step stepper,
+ * tabs. The open car comes from the shared prop `drawer` (?car=<id>).
+ */
+type Tab = 'work' | 'documents' | 'chat' | 'activity' | 'details';
+
+const { t } = useI18n();
+const page = usePage();
+const { minimized, fullPage, closeCar } = useCarDrawer();
+
+const car = computed(() => page.props.drawer);
+const stages = computed(() => page.props.stages);
+const tab = ref<Tab>('work');
+const selected = ref<string>('');
+const editOpen = ref(false);
+
+// A newly opened car starts on its current stage's work.
+watch(
+    () => car.value?.id,
+    (id, previous) => {
+        if (id !== previous) {
+            tab.value = 'work';
+            selected.value = car.value?.stage ?? '';
+        }
+    },
+    { immediate: true },
+);
+
+const open = computed({
+    get: () => car.value !== null && !minimized.value,
+    set: (value: boolean) => {
+        if (!value && !editOpen.value) {
+            closeCar();
+        }
+    },
+});
+
+const selectedStage = computed(
+    () => stages.value.find((s) => s.key === selected.value) ?? stages.value[0],
+);
+const selectedReport = computed(
+    () =>
+        car.value?.report.find((r) => r.key === selected.value) ??
+        car.value?.report[0],
+);
+const currentStage = computed(() =>
+    stages.value.find((s) => s.key === car.value?.stage),
+);
+
+const subline = computed(() => {
+    if (!car.value) {
+        return '';
+    }
+
+    const c = car.value;
+
+    return [
+        [c.vehicle.year, c.vehicle.make, c.vehicle.model]
+            .filter(Boolean)
+            .join(' '),
+        c.chassisNo,
+        [
+            c.purchase.auctionSite,
+            [c.destination.port, c.destination.country]
+                .filter(Boolean)
+                .join(', '),
+        ]
+            .filter(Boolean)
+            .join(' → '),
+        c.dealer,
+        c.owner
+            ? t('drawer.owner', { name: c.owner.name })
+            : t('drawer.noOwner'),
+    ]
+        .filter(Boolean)
+        .join(' · ');
+});
+
+const tabs = computed<{ key: Tab; enabled: boolean }[]>(() => [
+    { key: 'work', enabled: true },
+    { key: 'documents', enabled: false },
+    { key: 'chat', enabled: false },
+    { key: 'activity', enabled: false },
+    { key: 'details', enabled: true },
+]);
+
+const iconButton =
+    'grid size-9 shrink-0 place-items-center rounded-[9px] text-ink-2 hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent';
+</script>
+
+<template>
+    <DialogRoot v-model:open="open">
+        <DialogPortal>
+            <DialogOverlay
+                class="fixed inset-0 z-40 bg-[rgba(9,18,30,.42)] data-[state=open]:animate-in data-[state=open]:fade-in-0"
+            />
+            <DialogContent
+                v-if="car"
+                class="fixed inset-y-0 right-0 z-[41] flex flex-col bg-bg shadow-lg outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right-8"
+                :class="fullPage ? 'w-full' : 'w-[min(760px,100%)]'"
+                data-test="car-drawer"
+                @open-auto-focus.prevent
+            >
+                <header
+                    class="flex flex-col gap-2.5 border-b border-line bg-surface px-[18px] pt-3.5 pb-2.5"
+                >
+                    <div class="flex items-start gap-3">
+                        <span
+                            class="grid h-11 w-16 shrink-0 place-items-center rounded-[9px] border border-line bg-surface-2 text-ink-3"
+                            aria-hidden="true"
+                        >
+                            <CarIcon class="size-[22px]" />
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <DialogTitle
+                                    class="font-mono text-[22px] font-[650]"
+                                >
+                                    {{ car.folderNo }}
+                                </DialogTitle>
+                                <template v-if="car.lifecycle === 'active'">
+                                    <Pill>
+                                        <span
+                                            class="size-[9px] rounded-full"
+                                            :style="{
+                                                background: `var(--st${currentStage?.position ?? 0})`,
+                                            }"
+                                        />
+                                        {{ t(`stages.${car.stage}`) }}
+                                    </Pill>
+                                    <Pill
+                                        :tone="car.late ? 'bad' : 'neutral'"
+                                        class="tabular-nums"
+                                    >
+                                        {{
+                                            car.late
+                                                ? t('board.lateDays', {
+                                                      days: car.days,
+                                                  })
+                                                : t('board.days', {
+                                                      days: car.days,
+                                                  })
+                                        }}
+                                    </Pill>
+                                </template>
+                                <Pill
+                                    v-else
+                                    :tone="
+                                        car.lifecycle === 'cancelled'
+                                            ? 'bad'
+                                            : 'ok'
+                                    "
+                                >
+                                    {{ t(`drawer.lifecycle.${car.lifecycle}`) }}
+                                </Pill>
+                            </div>
+                            <DialogDescription
+                                class="mt-[3px] text-[12.5px] text-ink-2"
+                            >
+                                {{ subline }}
+                            </DialogDescription>
+                        </div>
+                        <button
+                            type="button"
+                            disabled
+                            :class="iconButton"
+                            :aria-label="t('drawer.askCopilot')"
+                            :title="t('drawer.comingSoon')"
+                        >
+                            <Sparkles class="size-[17px]" />
+                        </button>
+                        <button
+                            type="button"
+                            disabled
+                            :class="[iconButton, 'max-[820px]:hidden']"
+                            :aria-label="t('drawer.blueprint')"
+                            :title="t('drawer.comingSoon')"
+                        >
+                            <LayoutGrid class="size-[17px]" />
+                        </button>
+                        <button
+                            type="button"
+                            :class="[iconButton, 'max-[820px]:hidden']"
+                            :aria-label="t('drawer.minimize')"
+                            :title="t('drawer.minimize')"
+                            data-test="drawer-minimize"
+                            @click="minimized = true"
+                        >
+                            <Minimize2 class="size-[17px]" />
+                        </button>
+                        <button
+                            type="button"
+                            :class="[iconButton, 'max-[820px]:hidden']"
+                            :aria-label="
+                                fullPage
+                                    ? t('drawer.panel')
+                                    : t('drawer.fullPage')
+                            "
+                            :title="
+                                fullPage
+                                    ? t('drawer.panel')
+                                    : t('drawer.fullPage')
+                            "
+                            data-test="drawer-full"
+                            @click="fullPage = !fullPage"
+                        >
+                            <PanelRightClose
+                                v-if="fullPage"
+                                class="size-[17px]"
+                            />
+                            <Maximize2 v-else class="size-[17px]" />
+                        </button>
+                        <button
+                            type="button"
+                            :class="iconButton"
+                            :aria-label="t('drawer.close')"
+                            data-test="drawer-close"
+                            @click="closeCar"
+                        >
+                            <X class="size-5" />
+                        </button>
+                    </div>
+
+                    <CarStepper
+                        :stages="stages"
+                        :report="car.report"
+                        :selected="selected"
+                        @select="
+                            (key) => {
+                                selected = key;
+                                tab = 'work';
+                            }
+                        "
+                    />
+
+                    <div
+                        role="tablist"
+                        class="-mx-[18px] -mb-2.5 flex gap-0.5 overflow-x-auto border-t border-line px-3.5"
+                    >
+                        <button
+                            v-for="item in tabs"
+                            :key="item.key"
+                            type="button"
+                            role="tab"
+                            :aria-selected="tab === item.key"
+                            :disabled="!item.enabled"
+                            :title="
+                                item.enabled
+                                    ? undefined
+                                    : t('drawer.comingSoon')
+                            "
+                            class="border-b-2 border-transparent px-2.5 py-[9px] font-semibold whitespace-nowrap text-ink-2 disabled:cursor-not-allowed disabled:opacity-45 aria-selected:border-navy aria-selected:text-ink"
+                            :data-test="`tab-${item.key}`"
+                            @click="tab = item.key"
+                        >
+                            {{ t(`drawer.tabs.${item.key}`) }}
+                        </button>
+                    </div>
+                </header>
+
+                <div
+                    class="flex flex-1 flex-col gap-3.5 overflow-auto px-[18px] pt-4 pb-[30px]"
+                >
+                    <template v-if="tab === 'work' && selectedReport">
+                        <p
+                            v-if="selected !== car.stage"
+                            class="flex items-center gap-2 text-[12.5px] text-ink-2"
+                        >
+                            {{
+                                t('drawer.viewing', {
+                                    stage: t(`stages.${selected}`),
+                                })
+                            }}
+                            ·
+                            <Button
+                                size="sm"
+                                variant="ghost"
+                                @click="selected = car.stage"
+                            >
+                                {{ t('drawer.backToCurrent') }}
+                            </Button>
+                        </p>
+                        <StageSummary
+                            :stage="selectedStage"
+                            :report="selectedReport"
+                            :current="car.stage"
+                        />
+                    </template>
+                    <CarDetailsTab
+                        v-else-if="tab === 'details'"
+                        :car="car"
+                        @edit-identity="editOpen = true"
+                    />
+                </div>
+            </DialogContent>
+        </DialogPortal>
+    </DialogRoot>
+
+    <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
+
+    <!-- Minimised: a chip bottom right (design `.dock`). -->
+    <button
+        v-if="car && minimized"
+        type="button"
+        class="fixed right-5 bottom-[76px] z-[41] flex items-center gap-2 rounded-xl border border-line-2 bg-surface px-3 py-[9px] text-ink shadow-lg"
+        data-test="drawer-dock"
+        @click="minimized = false"
+    >
+        <CarIcon class="size-4" />
+        <b class="font-mono">{{ car.folderNo }}</b>
+        {{ t(`stages.${car.stage}`) }}
+        <span class="text-[11.5px] text-ink-2">{{ t('drawer.restore') }}</span>
+    </button>
+</template>

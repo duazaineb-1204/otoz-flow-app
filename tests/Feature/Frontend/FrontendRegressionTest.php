@@ -22,4 +22,5 @@ it('passes the frontend regression script', function (string $script) {
     'toastRegression',
     'addCarSectionsRegression',
     'boardRegression',
+    'carDrawerRegression',
 ]);

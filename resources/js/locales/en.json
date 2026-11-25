@@ -431,7 +431,92 @@
             "next": "Next step",
             "destination": "Destination",
             "owner": "Owner"
+        }
+    },
+    "drawer": {
+        "label": "Car {folder}",
+        "close": "Close",
+        "minimize": "Minimize",
+        "restore": "Restore",
+        "fullPage": "Open full page",
+        "panel": "Show as panel",
+        "askCopilot": "Ask Copilot about this car",
+        "blueprint": "Show the stage blueprint",
+        "stagesLabel": "Stages",
+        "stepDone": "{stage}, completed",
+        "stepCurrent": "{stage}, current",
+        "stepSkipped": "{stage}, does not apply",
+        "stepLocked": "{stage}, not reached yet",
+        "tabs": {
+            "work": "Stage work",
+            "documents": "Documents",
+            "chat": "Chat",
+            "activity": "Activity",
+            "details": "Details"
         },
-        "openSoon": "Opening a car comes in the next step"
+        "viewing": "Viewing {stage}",
+        "backToCurrent": "Back to current stage",
+        "owner": "owner {name}",
+        "noOwner": "no owner yet",
+        "lifecycle": {
+            "active": "Active",
+            "cancelled": "Cancelled",
+            "partially_completed": "Partially Completed",
+            "fully_completed": "Fully Completed",
+            "re_auctioned": "Re-auction"
+        },
+        "work": {
+            "todo": "What to do now · {stage}",
+            "done": "{stage} is completed.",
+            "skipped": "{stage} does not apply to this car.",
+            "locked": "Locked. {stage} must be completed first.",
+            "fill": "Fill {count} items:",
+            "ready": "Everything is filled. Mark {stage} as completed to move on.",
+            "blockedBy": "Blocked:",
+            "documents": "Expected documents (they do not block completion):",
+            "progress": "{done} of {total} done",
+            "editingSoon": "Editing stage fields and marking stages completed come in the next steps."
+        },
+        "details": {
+            "title": "Details",
+            "editIdentity": "Edit identity",
+            "change": "Change",
+            "folderNo": "Folder no.",
+            "carId": "Car ID",
+            "referenceNo": "Reference no.",
+            "chassisNo": "Chassis",
+            "car": "Car",
+            "bought": "Bought",
+            "lot": "lot {lot}",
+            "salePrice": "Sale price",
+            "notEntered": "Not entered",
+            "noConversion": "no conversion between currencies",
+            "destination": "Destination",
+            "dealer": "Dealer",
+            "purchaseSource": "Purchase source",
+            "inspection": "Inspection",
+            "inspectionCountry": "Required (country rule)",
+            "inspectionOverride": "Required (client asked)",
+            "inspectionNo": "Not required",
+            "accessories": "Accessories",
+            "none": "None",
+            "owner": "Stage owner",
+            "logistics": "Shipping",
+            "loadPort": "Port of loading",
+            "yard": "Yard",
+            "shippingAgent": "Shipping agent",
+            "purchaseDate": "Purchase date",
+            "km": "{km} km",
+            "notSet": "—"
+        },
+        "identity": {
+            "title": "Edit {folder}",
+            "description": "Changing the destination applies the inspection rule again.",
+            "save": "Save",
+            "cancel": "Cancel",
+            "noCountry": "No destination yet"
+        },
+        "identitySaved": "Saved {folder}.",
+        "comingSoon": "Coming in a later step"
     }
 }

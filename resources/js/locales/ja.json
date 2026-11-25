@@ -431,7 +431,92 @@
             "next": "次の作業",
             "destination": "仕向地",
             "owner": "担当"
+        }
+    },
+    "drawer": {
+        "label": "車両 {folder}",
+        "close": "閉じる",
+        "minimize": "最小化",
+        "restore": "元に戻す",
+        "fullPage": "全画面で開く",
+        "panel": "パネル表示",
+        "askCopilot": "この車両についてコパイロットに質問",
+        "blueprint": "ステージの全体図を表示",
+        "stagesLabel": "ステージ",
+        "stepDone": "{stage}・完了",
+        "stepCurrent": "{stage}・現在",
+        "stepSkipped": "{stage}・対象外",
+        "stepLocked": "{stage}・未到達",
+        "tabs": {
+            "work": "ステージ作業",
+            "documents": "書類",
+            "chat": "チャット",
+            "activity": "履歴",
+            "details": "詳細"
         },
-        "openSoon": "車両の詳細は次のステップで追加されます"
+        "viewing": "{stage}を表示中",
+        "backToCurrent": "現在のステージに戻る",
+        "owner": "担当 {name}",
+        "noOwner": "担当者なし",
+        "lifecycle": {
+            "active": "進行中",
+            "cancelled": "キャンセル",
+            "partially_completed": "一部完了",
+            "fully_completed": "完全完了",
+            "re_auctioned": "再出品"
+        },
+        "work": {
+            "todo": "今やること・{stage}",
+            "done": "{stage}は完了しています。",
+            "skipped": "{stage}はこの車両には該当しません。",
+            "locked": "ロック中。先に{stage}を完了してください。",
+            "fill": "{count}件の入力が必要です：",
+            "ready": "すべて入力済みです。{stage}を完了にして次へ進みます。",
+            "blockedBy": "ブロック：",
+            "documents": "必要な書類（完了は妨げません）：",
+            "progress": "{total}件中{done}件完了",
+            "editingSoon": "ステージ項目の編集と完了操作は次のステップで追加されます。"
+        },
+        "details": {
+            "title": "詳細",
+            "editIdentity": "識別情報を編集",
+            "change": "変更",
+            "folderNo": "フォルダー番号",
+            "carId": "車両ID",
+            "referenceNo": "参照番号",
+            "chassisNo": "車台番号",
+            "car": "車両",
+            "bought": "購入",
+            "lot": "出品番号 {lot}",
+            "salePrice": "販売価格",
+            "notEntered": "未入力",
+            "noConversion": "通貨換算はしません",
+            "destination": "仕向地",
+            "dealer": "ディーラー",
+            "purchaseSource": "仕入先",
+            "inspection": "検査",
+            "inspectionCountry": "必要（仕向国の規則）",
+            "inspectionOverride": "必要（顧客の希望）",
+            "inspectionNo": "不要",
+            "accessories": "付属品",
+            "none": "なし",
+            "owner": "ステージ担当",
+            "logistics": "輸送",
+            "loadPort": "積出港",
+            "yard": "ヤード",
+            "shippingAgent": "船会社代理店",
+            "purchaseDate": "購入日",
+            "km": "{km} km",
+            "notSet": "—"
+        },
+        "identity": {
+            "title": "{folder}を編集",
+            "description": "仕向地を変更すると、検査の要否が再判定されます。",
+            "save": "保存",
+            "cancel": "キャンセル",
+            "noCountry": "仕向地なし"
+        },
+        "identitySaved": "{folder}を保存しました。",
+        "comingSoon": "今後のステップで追加されます"
     }
 }

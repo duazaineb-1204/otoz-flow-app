@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { send } from '@/routes/verification';
 
+defineOptions({ inheritAttrs: false });
+
 type Props = {
     mustVerifyEmail: boolean;
     status?: string;

@@ -3,6 +3,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import { useEventListener, useMediaQuery } from '@vueuse/core';
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import CarDrawer from '@/components/car/CarDrawer.vue';
 import AddCarDialog from '@/components/cars/AddCarDialog.vue';
 import ToastHost from '@/components/flow/ToastHost.vue';
 import AppRail from '@/components/shell/AppRail.vue';
@@ -118,5 +119,6 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
 
     <AppTabBar @open-menu="railOpen = true" />
     <AddCarDialog />
+    <CarDrawer />
     <ToastHost />
 </template>
