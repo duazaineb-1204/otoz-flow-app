@@ -1,5 +1,6 @@
 import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
+import type { CertificateExpirySummary } from '@/lib/certificateExpiry';
 import type { InlandPanelData } from '@/lib/inland';
 import type { StageField } from '@/lib/stageWork';
 
@@ -77,6 +78,8 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+    /** Export Certificate expiry (null until the expiry date is set). */
+    ecExpiry: CertificateExpirySummary | null;
     /** The Inland request panel (null before Inland with no request). */
     inland: InlandPanelData | null;
 };

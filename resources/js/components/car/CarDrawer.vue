@@ -22,6 +22,7 @@ import { useI18n } from 'vue-i18n';
 import ActivityTab from '@/components/car/ActivityTab.vue';
 import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
+import CertificateExpiryBanner from '@/components/car/CertificateExpiryBanner.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
@@ -332,6 +333,11 @@ const iconButton =
                             :current="car.stage"
                             :editable="car.lifecycle === 'active'"
                             @complete="completeOpen = true"
+                        />
+                        <CertificateExpiryBanner
+                            v-if="selected === 'export_cert' && car.ecExpiry"
+                            :expiry="car.ecExpiry"
+                            :certificate="t('expiry.ec')"
                         />
                         <InlandPanel
                             v-if="selected === 'inland' && car.inland"

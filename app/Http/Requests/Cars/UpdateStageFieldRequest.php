@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Cars;
 
 use App\Models\Car;
+use App\Services\Flow\CarState;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
@@ -107,12 +108,46 @@ class UpdateStageFieldRequest extends FormRequest
 
             $value = $this->input('value');
 
+            if ($field['type'] === 'date' && is_string($value) && $value !== '') {
+                $this->checkDateOrder($validator, $field, $value, $state);
+            }
+
             if ($field['type'] === 'money' && is_array($value)
                 && config('flow.currencies.'.($value['currency'] ?? '').'.decimals') === 0
                 && floor((float) $value['amount']) != (float) $value['amount']) {
                 $validator->errors()->add('value.amount', __('Yen amounts are whole numbers.'));
             }
         }];
+    }
+
+    /**
+     * Date order (StageFields options): `notFuture` (not after today in
+     * Japan), `after` / `before` another date field already saved.
+     *
+     * @param  array<string, mixed>  $field
+     */
+    private function checkDateOrder(Validator $validator, array $field, string $value, CarState $state): void
+    {
+        if (($field['notFuture'] ?? false) && $value > now(config('flow.timezone'))->toDateString()) {
+            $validator->errors()->add('value', __('stage_dates.not_future'));
+
+            return;
+        }
+
+        foreach (['after' => fn ($other) => $value > $other, 'before' => fn ($other) => $value < $other] as $option => $holds) {
+            if (! isset($field[$option])) {
+                continue;
+            }
+
+            [$scope, $name] = explode('.', $field[$option], 2);
+            $other = $scope === 'car' ? $state->carField($name) : $state->field($scope, $name);
+
+            if (is_string($other) && $other !== '' && ! $holds($other)) {
+                $validator->errors()->add('value', __("stage_dates.{$option}", [
+                    'other' => __("stage_dates.labels.{$field[$option]}"),
+                ]));
+            }
+        }
     }
 
     /**

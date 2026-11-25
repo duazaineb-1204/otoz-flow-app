@@ -64,6 +64,11 @@ return [
     */
     'late_after_working_days' => (int) env('FLOW_LATE_AFTER_WORKING_DAYS', 3),
 
+    // Certificate expiry (EC, IC): reminders this many days before (PLAN.md 4.5).
+    'certificate_expiry' => [
+        'reminder_days' => [7, 5, 3, 2, 1],
+    ],
+
     // Working days and stage ages are counted in Japan time.
     'timezone' => 'Asia/Tokyo',
 

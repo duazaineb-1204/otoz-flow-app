@@ -691,5 +691,14 @@
             "replied": "陸送会社が{folder}を承認しました。",
             "arrived": "{folder}がヤードに到着しました。5営業日以内にヤード写真をアップロードしてください。"
         }
+    },
+    "expiry": {
+        "ec": "輸出抹消証明書",
+        "in": "{certificate}の期限まであと{days}日。 | {certificate}の期限まであと{days}日。",
+        "today": "{certificate}の期限は本日です。",
+        "expired": "{certificate}の期限が{days}日前に切れました。 | {certificate}の期限が{days}日前に切れました。",
+        "reminders": "期限の{days}日前にリマインドします。",
+        "list": "{items}、{last}",
+        "separator": "、"
     }
 }

@@ -11,6 +11,7 @@ use App\Models\Yard;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
+use App\Support\CertificateExpiry;
 use App\Support\StageCatalog;
 use App\Support\WorkingDays;
 
@@ -107,6 +108,8 @@ final class CarDetailsQuery
                 'reason' => $car->inspection_override ? 'override' : 'country',
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
+            // Export Certificate expiry (design banner on Export Cert).
+            'ecExpiry' => CertificateExpiry::summary($car->exportCert?->ec_expiry_date),
             'inland' => $stage->key === StageCatalog::INLAND || $car->inlandRequest !== null ? self::inland($car) : null,
         ];
     }

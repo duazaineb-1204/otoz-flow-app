@@ -691,5 +691,14 @@
             "replied": "Inland company approved {folder}.",
             "arrived": "{folder} received at the yard. Upload yard photos within 5 working days."
         }
+    },
+    "expiry": {
+        "ec": "Export Certificate",
+        "in": "{certificate} expires in {days} day. | {certificate} expires in {days} days.",
+        "today": "{certificate} expires today.",
+        "expired": "{certificate} expired {days} day ago. | {certificate} expired {days} days ago.",
+        "reminders": "Reminders at {days} days before.",
+        "list": "{items} and {last}",
+        "separator": ", "
     }
 }
