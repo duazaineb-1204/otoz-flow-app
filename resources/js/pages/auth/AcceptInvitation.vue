@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
+import { computed, watchEffect } from 'vue';
+import { useI18n } from 'vue-i18n';
 import InvitationController from '@/actions/App/Http/Controllers/Auth/InvitationController';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
@@ -9,13 +10,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 
-defineOptions({
-    inheritAttrs: false,
-    layout: {
-        title: 'Join OTOZ Flow',
-        description: 'You were invited. Choose your name and a password.',
-    },
-});
+defineOptions({ inheritAttrs: false });
+
+const { t } = useI18n();
+
+watchEffect(() =>
+    setLayoutProps({
+        title: t('auth.invitation.title'),
+        description: t('auth.invitation.description'),
+    }),
+);
 
 const props = defineProps<{
     token: string;
@@ -34,7 +38,7 @@ const expiresOn = computed(() =>
 </script>
 
 <template>
-    <Head title="Join OTOZ Flow" />
+    <Head :title="t('auth.invitation.title')" />
 
     <Form
         v-bind="InvitationController.store.form(token)"
@@ -44,7 +48,7 @@ const expiresOn = computed(() =>
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email">{{ t('auth.email') }}</Label>
                 <Input
                     id="email"
                     type="email"
@@ -54,12 +58,12 @@ const expiresOn = computed(() =>
                     autocomplete="username"
                 />
                 <p class="text-xs text-muted-foreground">
-                    This is the address you were invited with.
+                    {{ t('auth.invitation.emailHelp') }}
                 </p>
             </div>
 
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="name">{{ t('auth.name') }}</Label>
                 <Input
                     id="name"
                     name="name"
@@ -68,31 +72,33 @@ const expiresOn = computed(() =>
                     required
                     autofocus
                     autocomplete="name"
-                    placeholder="Full name"
+                    :placeholder="t('auth.fullName')"
                 />
                 <InputError :message="errors.name" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password">Password</Label>
+                <Label for="password">{{ t('auth.password') }}</Label>
                 <PasswordInput
                     id="password"
                     name="password"
                     required
                     autocomplete="new-password"
-                    placeholder="Password"
+                    :placeholder="t('auth.password')"
                 />
                 <InputError :message="errors.password" />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation">Confirm password</Label>
+                <Label for="password_confirmation">{{
+                    t('auth.confirmPassword')
+                }}</Label>
                 <PasswordInput
                     id="password_confirmation"
                     name="password_confirmation"
                     required
                     autocomplete="new-password"
-                    placeholder="Confirm password"
+                    :placeholder="t('auth.confirmPassword')"
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
@@ -104,12 +110,12 @@ const expiresOn = computed(() =>
                 data-test="accept-invitation-button"
             >
                 <Spinner v-if="processing" />
-                Join OTOZ Flow
+                {{ t('auth.invitation.title') }}
             </Button>
         </div>
 
         <p class="text-center text-xs text-muted-foreground">
-            This link works once and expires on {{ expiresOn }}.
+            {{ t('auth.invitation.expires', { date: expiresOn }) }}
         </p>
     </Form>
 </template>

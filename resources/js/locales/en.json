@@ -43,7 +43,77 @@
     },
     "auth": {
         "tagline": "Every car. Every stage. One place.",
-        "intro": "Track Japan-to-Pakistan exports from auction purchase to final document delivery."
+        "intro": "Track Japan-to-Pakistan exports from auction purchase to final document delivery.",
+        "email": "Email address",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "name": "Name",
+        "fullName": "Full name",
+        "logOut": "Log out",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "login": {
+            "head": "Log in",
+            "title": "Log in to your account",
+            "description": "Enter your email and password below to log in",
+            "accessRemoved": "Your access was removed, so you were signed out. Ask an admin to restore it.",
+            "forgot": "Forgot password?",
+            "remember": "Remember me",
+            "submit": "Log in",
+            "byInvitation": "Accounts are by invitation. Ask an admin if you need one."
+        },
+        "invitation": {
+            "title": "Join OTOZ Flow",
+            "description": "You were invited. Choose your name and a password.",
+            "emailHelp": "This is the address you were invited with.",
+            "expires": "This link works once and expires on {date}."
+        },
+        "invalid": {
+            "head": "Invitation",
+            "title": "This invitation can't be used",
+            "description": "Ask the admin who invited you to send a new link.",
+            "notFound": "We could not find this invitation. Check that you opened the whole link from the email.",
+            "expired": "This invitation expired. Invitations are valid for 7 days.",
+            "accepted": "This invitation was already used to create an account. Sign in instead.",
+            "revoked": "This invitation was cancelled, or a newer one was sent to the same address.",
+            "signIn": "Go to sign in"
+        },
+        "twoFactor": {
+            "head": "Two-factor authentication",
+            "recoveryTitle": "Recovery code",
+            "recoveryDescription": "Please confirm access to your account by entering one of your emergency recovery codes.",
+            "codeTitle": "Authentication code",
+            "codeDescription": "Enter the authentication code provided by your authenticator application.",
+            "useCode": "login using an authentication code",
+            "useRecovery": "login using a recovery code",
+            "recoveryPlaceholder": "Enter recovery code",
+            "continue": "Continue",
+            "or": "or you can"
+        },
+        "verify": {
+            "head": "Email verification",
+            "title": "Verify email",
+            "description": "Please verify your email address by clicking on the link we just emailed to you.",
+            "sent": "A new verification link has been sent to the email address you provided during registration.",
+            "resend": "Resend verification email"
+        },
+        "confirm": {
+            "head": "Confirm password",
+            "title": "Confirm your password",
+            "description": "This is a secure area of the application. Please confirm your password before continuing.",
+            "submit": "Confirm password"
+        },
+        "forgot": {
+            "title": "Forgot password",
+            "description": "Enter your email to receive a password reset link",
+            "submit": "Email password reset link",
+            "return": "Or, return to",
+            "logIn": "log in"
+        },
+        "reset": {
+            "title": "Reset password",
+            "description": "Please enter your new password below"
+        }
     },
     "preferences": {
         "title": "Language & look",
@@ -1539,6 +1609,87 @@
             "partially_completed": "partially completed",
             "fully_completed": "fully completed",
             "cancelled": "cancelled"
+        }
+    },
+    "security": {
+        "head": "Security settings",
+        "passwordTitle": "Update password",
+        "passwordDescription": "Ensure your account is using a long, random password to stay secure",
+        "current": "Current password",
+        "new": "New password",
+        "savePassword": "Save password",
+        "saved": "Saved.",
+        "twoFactorTitle": "Two-factor authentication",
+        "twoFactorDescription": "Manage your two-factor authentication settings",
+        "twoFactorOff": "When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.",
+        "twoFactorOn": "You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.",
+        "continueSetup": "Continue setup",
+        "enable": "Enable 2FA",
+        "disable": "Disable 2FA",
+        "recovery": {
+            "title": "2FA recovery codes",
+            "description": "Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager.",
+            "view": "View recovery codes",
+            "hide": "Hide recovery codes",
+            "regenerate": "Regenerate codes",
+            "note": "Each recovery code can be used once to access your account and will be removed after use. If you need more, click “Regenerate codes” above."
+        },
+        "setup": {
+            "enabledTitle": "Two-factor authentication enabled",
+            "enabledDescription": "Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.",
+            "verifyTitle": "Verify authentication code",
+            "verifyDescription": "Enter the 6-digit code from your authenticator app",
+            "enableTitle": "Enable two-factor authentication",
+            "enableDescription": "To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app",
+            "close": "Close",
+            "continue": "Continue",
+            "manual": "or, enter the code manually",
+            "copy": "Copy setup key",
+            "back": "Back",
+            "confirm": "Confirm"
+        },
+        "delete": {
+            "title": "Delete account",
+            "description": "Delete your account and all of its resources",
+            "warning": "Warning",
+            "caution": "Please proceed with caution, this cannot be undone.",
+            "button": "Delete account",
+            "confirmTitle": "Are you sure you want to delete your account?",
+            "confirmDescription": "Once your account is deleted, all of its resources and data will also be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
+            "cancel": "Cancel"
+        }
+    },
+    "teamSettings": {
+        "head": "Team access",
+        "inviteTitle": "Invite someone",
+        "inviteDescription": "They get an email with a link to set their password. The link works once and lasts 7 days.",
+        "nameOptional": "Name (optional)",
+        "namePlaceholder": "Pre-filled on their form",
+        "adminCheck": "Admin: can invite people and remove access",
+        "send": "Send invitation",
+        "pendingTitle": "Invitations not yet accepted",
+        "pendingDescription": "Send again for a fresh 7-day link. The old link stops working.",
+        "noOpen": "No open invitations.",
+        "admin": "Admin",
+        "expired": "Expired {date}",
+        "expires": "Expires {date}",
+        "invitedBy": "invited by {name}",
+        "sendAgain": "Send again",
+        "cancel": "Cancel",
+        "peopleTitle": "People with access",
+        "peopleDescription": "Removing access signs the person out at once. Their work stays in Flow.",
+        "you": "(you)",
+        "noAccess": "No access",
+        "removeAccess": "Remove access",
+        "removeTitle": "Remove access for {name}?",
+        "removeDescription": "They are signed out at once and can't sign in again until access is restored. Nothing they did in Flow is deleted.",
+        "keepAccess": "Keep access",
+        "restoreAccess": "Restore access",
+        "status": {
+            "sent": "Invitation sent.",
+            "revoked": "Invitation cancelled. Its link no longer works.",
+            "deactivated": "Access removed.",
+            "reactivated": "Access restored."
         }
     }
 }

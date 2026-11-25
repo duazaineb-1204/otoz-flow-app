@@ -1,38 +1,39 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { Head, setLayoutProps } from '@inertiajs/vue3';
+import { computed, watchEffect } from 'vue';
+import { useI18n } from 'vue-i18n';
 import TextLink from '@/components/TextLink.vue';
 import { login } from '@/routes';
 
-defineOptions({
-    inheritAttrs: false,
-    layout: {
-        title: "This invitation can't be used",
-        description: 'Ask the admin who invited you to send a new link.',
-    },
-});
+defineOptions({ inheritAttrs: false });
+
+const { t } = useI18n();
+
+watchEffect(() =>
+    setLayoutProps({
+        title: t('auth.invalid.title'),
+        description: t('auth.invalid.description'),
+    }),
+);
 
 const props = defineProps<{
     reason: 'not_found' | 'expired' | 'accepted' | 'revoked';
 }>();
 
-const message = computed(
-    () =>
-        ({
-            not_found:
-                'We could not find this invitation. Check that you opened the whole link from the email.',
-            expired:
-                'This invitation expired. Invitations are valid for 7 days.',
-            accepted:
-                'This invitation was already used to create an account. Sign in instead.',
-            revoked:
-                'This invitation was cancelled, or a newer one was sent to the same address.',
-        })[props.reason],
+const message = computed(() =>
+    t(
+        {
+            not_found: 'auth.invalid.notFound',
+            expired: 'auth.invalid.expired',
+            accepted: 'auth.invalid.accepted',
+            revoked: 'auth.invalid.revoked',
+        }[props.reason],
+    ),
 );
 </script>
 
 <template>
-    <Head title="Invitation" />
+    <Head :title="t('auth.invalid.head')" />
 
     <div class="flex flex-col gap-6 text-center">
         <p
@@ -42,6 +43,8 @@ const message = computed(
             {{ message }}
         </p>
 
-        <TextLink :href="login()" class="text-sm">Go to sign in</TextLink>
+        <TextLink :href="login()" class="text-sm">{{
+            t('auth.invalid.signIn')
+        }}</TextLink>
     </div>
 </template>

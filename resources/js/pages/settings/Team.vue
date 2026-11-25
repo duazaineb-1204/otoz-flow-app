@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import TeamInvitationController from '@/actions/App/Http/Controllers/Settings/TeamInvitationController';
 import TeamMemberController from '@/actions/App/Http/Controllers/Settings/TeamMemberController';
 import Heading from '@/components/Heading.vue';
@@ -22,6 +23,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 defineOptions({ inheritAttrs: false });
+
+const { t } = useI18n();
 
 type Member = {
     id: number;
@@ -50,16 +53,16 @@ const props = defineProps<{
     status?: string;
 }>();
 
-const statusMessage = computed(
-    () =>
-        ({
-            'invitation-sent': 'Invitation sent.',
-            'invitation-revoked':
-                'Invitation cancelled. Its link no longer works.',
-            'member-deactivated': 'Access removed.',
-            'member-reactivated': 'Access restored.',
-        })[props.status ?? ''] ?? null,
-);
+const statusMessage = computed(() => {
+    const key = {
+        'invitation-sent': 'teamSettings.status.sent',
+        'invitation-revoked': 'teamSettings.status.revoked',
+        'member-deactivated': 'teamSettings.status.deactivated',
+        'member-reactivated': 'teamSettings.status.reactivated',
+    }[props.status ?? ''];
+
+    return key ? t(key) : null;
+});
 
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString(undefined, {
@@ -70,9 +73,9 @@ const formatDate = (iso: string) =>
 </script>
 
 <template>
-    <Head title="Team access" />
+    <Head :title="t('teamSettings.head')" />
 
-    <h1 class="sr-only">Team access</h1>
+    <h1 class="sr-only">{{ t('teamSettings.head') }}</h1>
 
     <p
         v-if="statusMessage"
@@ -86,8 +89,8 @@ const formatDate = (iso: string) =>
     <div class="flex flex-col space-y-6">
         <Heading
             variant="small"
-            title="Invite someone"
-            description="They get an email with a link to set their password. The link works once and lasts 7 days."
+            :title="t('teamSettings.inviteTitle')"
+            :description="t('teamSettings.inviteDescription')"
         />
 
         <Form
@@ -98,7 +101,7 @@ const formatDate = (iso: string) =>
             v-slot="{ errors, processing }"
         >
             <div class="grid gap-2">
-                <Label for="invite-email">Email address</Label>
+                <Label for="invite-email">{{ t('auth.email') }}</Label>
                 <Input
                     id="invite-email"
                     name="email"
@@ -110,23 +113,25 @@ const formatDate = (iso: string) =>
             </div>
 
             <div class="grid gap-2">
-                <Label for="invite-name">Name (optional)</Label>
+                <Label for="invite-name">{{
+                    t('teamSettings.nameOptional')
+                }}</Label>
                 <Input
                     id="invite-name"
                     name="name"
                     type="text"
-                    placeholder="Pre-filled on their form"
+                    :placeholder="t('teamSettings.namePlaceholder')"
                 />
                 <InputError :message="errors.name" />
             </div>
 
             <Label for="invite-admin" class="flex items-center gap-3">
                 <Checkbox id="invite-admin" name="is_admin" value="1" />
-                <span>Admin: can invite people and remove access</span>
+                <span>{{ t('teamSettings.adminCheck') }}</span>
             </Label>
 
             <Button :disabled="processing" data-test="send-invitation-button">
-                Send invitation
+                {{ t('teamSettings.send') }}
             </Button>
         </Form>
     </div>
@@ -134,15 +139,15 @@ const formatDate = (iso: string) =>
     <div class="flex flex-col space-y-4">
         <Heading
             variant="small"
-            title="Invitations not yet accepted"
-            description="Send again for a fresh 7-day link. The old link stops working."
+            :title="t('teamSettings.pendingTitle')"
+            :description="t('teamSettings.pendingDescription')"
         />
 
         <p
             v-if="invitations.length === 0"
             class="text-sm text-muted-foreground"
         >
-            No open invitations.
+            {{ t('teamSettings.noOpen') }}
         </p>
 
         <ul v-else class="divide-y rounded-lg border">
@@ -159,7 +164,7 @@ const formatDate = (iso: string) =>
                             v-if="invitation.isAdmin"
                             variant="secondary"
                             class="ml-1"
-                            >Admin</Badge
+                            >{{ t('teamSettings.admin') }}</Badge
                         >
                     </p>
                     <p class="truncate text-xs text-muted-foreground">
@@ -169,15 +174,24 @@ const formatDate = (iso: string) =>
                         <span
                             v-if="invitation.status === 'expired'"
                             class="text-red-600"
-                            >Expired
-                            {{ formatDate(invitation.expiresAt) }}</span
+                            >{{
+                                t('teamSettings.expired', {
+                                    date: formatDate(invitation.expiresAt),
+                                })
+                            }}</span
                         >
-                        <span v-else
-                            >Expires
-                            {{ formatDate(invitation.expiresAt) }}</span
-                        >
+                        <span v-else>{{
+                            t('teamSettings.expires', {
+                                date: formatDate(invitation.expiresAt),
+                            })
+                        }}</span>
                         <template v-if="invitation.invitedBy">
-                            · invited by {{ invitation.invitedBy }}</template
+                            ·
+                            {{
+                                t('teamSettings.invitedBy', {
+                                    name: invitation.invitedBy,
+                                })
+                            }}</template
                         >
                     </p>
                 </div>
@@ -195,7 +209,7 @@ const formatDate = (iso: string) =>
                             variant="outline"
                             :disabled="processing"
                         >
-                            Send again
+                            {{ t('teamSettings.sendAgain') }}
                         </Button>
                     </Form>
                     <Form
@@ -211,7 +225,7 @@ const formatDate = (iso: string) =>
                             variant="ghost"
                             :disabled="processing"
                         >
-                            Cancel
+                            {{ t('teamSettings.cancel') }}
                         </Button>
                     </Form>
                 </div>
@@ -222,8 +236,8 @@ const formatDate = (iso: string) =>
     <div class="flex flex-col space-y-4">
         <Heading
             variant="small"
-            title="People with access"
-            description="Removing access signs the person out at once. Their work stays in Flow."
+            :title="t('teamSettings.peopleTitle')"
+            :description="t('teamSettings.peopleDescription')"
         />
 
         <ul class="divide-y rounded-lg border">
@@ -239,20 +253,20 @@ const formatDate = (iso: string) =>
                         :class="{ 'text-muted-foreground': !member.isActive }"
                     >
                         {{ member.name }}
-                        <span v-if="member.isMe" class="font-normal"
-                            >(you)</span
-                        >
+                        <span v-if="member.isMe" class="font-normal">{{
+                            t('teamSettings.you')
+                        }}</span>
                         <Badge
                             v-if="member.isAdmin"
                             variant="secondary"
                             class="ml-1"
-                            >Admin</Badge
+                            >{{ t('teamSettings.admin') }}</Badge
                         >
                         <Badge
                             v-if="!member.isActive"
                             variant="outline"
                             class="ml-1"
-                            >No access</Badge
+                            >{{ t('teamSettings.noAccess') }}</Badge
                         >
                     </p>
                     <p class="truncate text-xs text-muted-foreground">
@@ -262,9 +276,9 @@ const formatDate = (iso: string) =>
 
                 <Dialog v-if="member.canDeactivate">
                     <DialogTrigger as-child>
-                        <Button size="sm" variant="outline"
-                            >Remove access</Button
-                        >
+                        <Button size="sm" variant="outline">{{
+                            t('teamSettings.removeAccess')
+                        }}</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <Form
@@ -276,21 +290,20 @@ const formatDate = (iso: string) =>
                             v-slot="{ processing }"
                         >
                             <DialogHeader class="space-y-3">
-                                <DialogTitle
-                                    >Remove access for
-                                    {{ member.name }}?</DialogTitle
-                                >
+                                <DialogTitle>{{
+                                    t('teamSettings.removeTitle', {
+                                        name: member.name,
+                                    })
+                                }}</DialogTitle>
                                 <DialogDescription>
-                                    They are signed out at once and can't sign
-                                    in again until access is restored. Nothing
-                                    they did in Flow is deleted.
+                                    {{ t('teamSettings.removeDescription') }}
                                 </DialogDescription>
                             </DialogHeader>
                             <DialogFooter class="gap-2">
                                 <DialogClose as-child>
-                                    <Button variant="secondary"
-                                        >Keep access</Button
-                                    >
+                                    <Button variant="secondary">{{
+                                        t('teamSettings.keepAccess')
+                                    }}</Button>
                                 </DialogClose>
                                 <Button
                                     type="submit"
@@ -298,7 +311,7 @@ const formatDate = (iso: string) =>
                                     :disabled="processing"
                                     :data-test="`confirm-deactivate-${member.id}`"
                                 >
-                                    Remove access
+                                    {{ t('teamSettings.removeAccess') }}
                                 </Button>
                             </DialogFooter>
                         </Form>
@@ -312,7 +325,7 @@ const formatDate = (iso: string) =>
                     v-slot="{ processing }"
                 >
                     <Button size="sm" variant="outline" :disabled="processing">
-                        Restore access
+                        {{ t('teamSettings.restoreAccess') }}
                     </Button>
                 </Form>
             </li>

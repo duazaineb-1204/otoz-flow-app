@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
+import { watchEffect } from 'vue';
+import { useI18n } from 'vue-i18n';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -11,13 +13,16 @@ import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
-defineOptions({
-    inheritAttrs: false,
-    layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
-    },
-});
+defineOptions({ inheritAttrs: false });
+
+const { t } = useI18n();
+
+watchEffect(() =>
+    setLayoutProps({
+        title: t('auth.login.title'),
+        description: t('auth.login.description'),
+    }),
+);
 
 defineProps<{
     status?: string;
@@ -27,7 +32,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head :title="t('auth.login.head')" />
 
     <div
         v-if="accessRemoved"
@@ -35,8 +40,7 @@ defineProps<{
         class="mb-4 text-center text-sm font-medium text-red-600"
         data-test="access-removed"
     >
-        Your access was removed, so you were signed out. Ask an admin to restore
-        it.
+        {{ t('auth.login.accessRemoved') }}
     </div>
 
     <div
@@ -54,7 +58,7 @@ defineProps<{
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email">{{ t('auth.email') }}</Label>
                 <Input
                     id="email"
                     type="email"
@@ -70,14 +74,14 @@ defineProps<{
 
             <div class="grid gap-2">
                 <div class="flex items-center justify-between">
-                    <Label for="password">Password</Label>
+                    <Label for="password">{{ t('auth.password') }}</Label>
                     <TextLink
                         v-if="canResetPassword"
                         :href="request()"
                         class="text-sm"
                         :tabindex="5"
                     >
-                        Forgot password?
+                        {{ t('auth.login.forgot') }}
                     </TextLink>
                 </div>
                 <PasswordInput
@@ -86,7 +90,7 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Password"
+                    :placeholder="t('auth.password')"
                 />
                 <InputError :message="errors.password" />
             </div>
@@ -94,7 +98,7 @@ defineProps<{
             <div class="flex items-center justify-between">
                 <Label for="remember" class="flex items-center space-x-3">
                     <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Remember me</span>
+                    <span>{{ t('auth.login.remember') }}</span>
                 </Label>
             </div>
 
@@ -106,12 +110,12 @@ defineProps<{
                 data-test="login-button"
             >
                 <Spinner v-if="processing" />
-                Log in
+                {{ t('auth.login.submit') }}
             </Button>
         </div>
 
         <p class="text-center text-sm text-muted-foreground">
-            Accounts are by invitation. Ask an admin if you need one.
+            {{ t('auth.login.byInvitation') }}
         </p>
     </Form>
 </template>
