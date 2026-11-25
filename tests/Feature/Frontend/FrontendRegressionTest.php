@@ -31,4 +31,5 @@ it('passes the frontend regression script', function (string $script) {
     'dispatchRegression',
     'closingRegression',
     'documentsRegression',
+    'chatRegression',
 ]);

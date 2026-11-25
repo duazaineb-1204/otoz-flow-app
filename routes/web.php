@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\InlandController;
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Chat: comments and replies with @mentions.
+    Route::post('cars/{car}/comments', [CommentController::class, 'store'])
+        ->middleware('throttle:60,1')->name('cars.comments.store');
 
     // Documents: upload, view (private files, served only here), delete, cover photo.
     Route::scopeBindings()->group(function () {

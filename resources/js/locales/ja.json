@@ -639,7 +639,8 @@
             "all": "すべて",
             "stages": "ステージ",
             "fields": "項目",
-            "documents": "書類"
+            "documents": "書類",
+            "comments": "コメント"
         },
         "empty": "まだありません。",
         "someone": "誰か",
@@ -683,6 +684,10 @@
             "uploaded": "{user}が{type}をアップロード: {files}",
             "replaced": "{user}が{type}を差し替え: {files}",
             "deleted": "{user}が{type}を削除: {files}"
+        },
+        "comment": {
+            "posted": "{user}がコメント: {text}",
+            "replied": "{user}が返信: {text}"
         }
     },
     "inland": {
@@ -963,6 +968,54 @@
             "uploaded": "{folder}の書類を保存しました。",
             "deleted": "{folder}の書類を削除しました。",
             "cover": "{folder}のカバー写真を設定しました。"
+        }
+    },
+    "chat": {
+        "title": "チャット",
+        "hint": "@と名前を入力するとメンションでき、相手に通知されます。",
+        "reply": "返信",
+        "replies": "{count}件の返信 | {count}件の返信",
+        "assignTask": "タスクとして割り当て",
+        "empty": "まだコメントはありません。下から会話を始めてください。",
+        "quickTitle": "クイック質問",
+        "replying": "返信中",
+        "cancelReply": "返信をやめる",
+        "write": "コメントを入力… @Aiko でメンション",
+        "writeReply": "返信を入力…",
+        "send": "送信",
+        "quick": {
+            "ad": {
+                "chip": "AD",
+                "text": "ADは受け取りましたか？"
+            },
+            "plate": {
+                "chip": "ナンバープレート",
+                "text": "ナンバープレートは受け取りましたか？"
+            },
+            "ec": {
+                "chip": "EC",
+                "text": "ECは受け取りましたか？"
+            },
+            "ecDate": {
+                "chip": "EC日付",
+                "text": "ECの予定日はいつですか？"
+            },
+            "callAuction": {
+                "chip": "オークションに電話",
+                "text": "オークション会場に電話してもらえますか？"
+            },
+            "inlandUnit": {
+                "chip": "陸送担当",
+                "text": "陸送の件でオークション会場に電話してもらえますか？"
+            },
+            "invoice": {
+                "chip": "オークション請求書",
+                "text": "オークション請求書は届きましたか？"
+            },
+            "payment": {
+                "chip": "入金",
+                "text": "入金は確認できましたか？"
+            }
         }
     }
 }

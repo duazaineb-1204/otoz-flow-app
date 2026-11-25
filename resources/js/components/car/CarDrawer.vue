@@ -27,6 +27,7 @@ import CancelCarDialog from '@/components/car/CancelCarDialog.vue';
 import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
 import CertificateExpiryBanner from '@/components/car/CertificateExpiryBanner.vue';
+import ChatTab from '@/components/car/ChatTab.vue';
 import ClaimsPanel from '@/components/car/ClaimsPanel.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import DispatchPanel from '@/components/car/DispatchPanel.vue';
@@ -184,7 +185,7 @@ const subline = computed(() => {
 const tabs = computed<{ key: Tab; enabled: boolean }[]>(() => [
     { key: 'work', enabled: true },
     { key: 'documents', enabled: true },
-    { key: 'chat', enabled: false },
+    { key: 'chat', enabled: true },
     { key: 'activity', enabled: true },
     { key: 'details', enabled: true },
 ]);
@@ -513,6 +514,11 @@ const iconButton =
                         :documents="car.documents"
                         :editable="car.lifecycle === 'active'"
                         :ec-expiry="car.ecExpiry"
+                    />
+                    <ChatTab
+                        v-else-if="tab === 'chat'"
+                        :car-id="car.id"
+                        :chat="car.comments"
                     />
                     <ActivityTab v-else-if="tab === 'activity'" :car="car" />
                     <CarDetailsTab

@@ -6,6 +6,7 @@ use App\Actions\Cars\UpdateClaim;
 use App\Models\ActivityLog;
 use App\Models\AuctionSite;
 use App\Models\Car;
+use App\Models\Comment;
 use App\Models\Dealer;
 use App\Models\Document;
 use App\Models\DocumentDispatch;
@@ -14,6 +15,7 @@ use App\Models\InlandRequest;
 use App\Models\ReauctionRecord;
 use App\Models\RepairCycle;
 use App\Models\StageHistory;
+use App\Models\User;
 use App\Models\Yard;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
@@ -119,6 +121,7 @@ final class CarDetailsQuery
             'accessories' => $car->accessories->pluck('accessory')->values(),
             'closing' => self::closing($car, $rules),
             'documents' => self::documents($car, $rules),
+            'comments' => self::comments($car),
             'inspectionFailure' => self::inspectionFailure($car),
             'dispatch' => self::dispatch($car, $rules),
             // Export Certificate expiry (design banner on Export Cert).
@@ -194,6 +197,31 @@ final class CarDetailsQuery
                 ? Dealer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
             'auctionSites' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
                 ? AuctionSite::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
+        ];
+    }
+
+    /**
+     * Chat tab (design `chatTab()`): threads oldest first, each with its
+     * replies, and the names that can be @mentioned.
+     *
+     * @return array<string, mixed>
+     */
+    private static function comments(Car $car): array
+    {
+        $line = fn (Comment $c) => [
+            'id' => $c->id,
+            'userId' => $c->user_id,
+            'user' => $c->user?->name,
+            'body' => $c->body,
+            'at' => $c->created_at->toIso8601String(),
+        ];
+
+        return [
+            'threads' => $car->comments()->whereNull('parent_id')
+                ->with(['user:id,name', 'replies.user:id,name'])->orderBy('id')->get()
+                ->map(fn (Comment $c) => [...$line($c), 'replies' => $c->replies->map($line)->values()])
+                ->values(),
+            'people' => User::query()->whereNull('deactivated_at')->orderBy('name')->pluck('name'),
         ];
     }
 

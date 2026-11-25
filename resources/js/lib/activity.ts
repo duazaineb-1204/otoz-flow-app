@@ -16,7 +16,8 @@ export type ActivityEntry = {
     at: string;
 };
 
-export type ActivityFilter = 'all' | 'stages' | 'fields' | 'documents';
+export type ActivityFilter =
+    'all' | 'stages' | 'fields' | 'documents' | 'comments';
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
 type Exists = (key: string) => boolean;
@@ -35,6 +36,10 @@ export function filterActivity(
                 e.type === 'dispatch' ||
                 e.type === 'lifecycle',
         );
+    }
+
+    if (filter === 'comments') {
+        return entries.filter((e) => e.type === 'comment');
     }
 
     if (filter === 'documents') {
@@ -136,6 +141,16 @@ export function activityText(
         return t('activity.lifecycle.status', {
             status: t(`drawer.lifecycle.${entry.new}`),
         });
+    }
+
+    // Chat: a comment or reply, with its start.
+    if (entry.type === 'comment') {
+        return t(
+            entry.field === 'comment.replied'
+                ? 'activity.comment.replied'
+                : 'activity.comment.posted',
+            { user, text: entry.message ?? '' },
+        );
     }
 
     // Documents: uploaded / replaced / deleted, with the file names.

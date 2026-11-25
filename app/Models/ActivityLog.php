@@ -43,6 +43,9 @@ class ActivityLog extends Model
     /** Uploaded / replaced / deleted (value: type, message: file names). */
     public const TYPE_DOCUMENT = 'document';
 
+    /** A chat comment or reply (message: the start of it). */
+    public const TYPE_COMMENT = 'comment';
+
     /**
      * @return array<string, string>
      */

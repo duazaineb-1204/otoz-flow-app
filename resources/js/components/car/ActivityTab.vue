@@ -120,6 +120,10 @@ const when = (iso: string) =>
                         value: 'documents',
                         label: t('activity.filters.documents'),
                     },
+                    {
+                        value: 'comments',
+                        label: t('activity.filters.comments'),
+                    },
                 ]"
             />
         </div>

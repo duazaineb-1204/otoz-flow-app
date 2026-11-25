@@ -248,6 +248,12 @@ class Car extends Model
         );
     }
 
+    /** @return HasMany<Comment, $this> */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
     /** @return HasMany<Document, $this> */
     public function documents(): HasMany
     {

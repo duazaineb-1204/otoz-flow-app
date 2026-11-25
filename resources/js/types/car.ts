@@ -1,6 +1,7 @@
 import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
 import type { CertificateExpirySummary } from '@/lib/certificateExpiry';
+import type { ChatData } from '@/lib/chat';
 import type { ClosingData } from '@/lib/closing';
 import type { DispatchData } from '@/lib/dispatch';
 import type { DocumentsData } from '@/lib/documents';
@@ -84,6 +85,8 @@ export type CarDetails = {
     accessories: string[];
     /** Cancel / release, and the claims checklist at Completed. */
     closing: ClosingData;
+    /** Chat tab: threads and who can be @mentioned. */
+    comments: ChatData;
     /** Documents tab: files, missing important papers, cover photo. */
     documents: DocumentsData;
     /** Docs Dispatch records (null when it does not apply and nothing was sent). */

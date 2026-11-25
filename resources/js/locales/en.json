@@ -639,7 +639,8 @@
             "all": "All",
             "stages": "Stages",
             "fields": "Fields",
-            "documents": "Documents"
+            "documents": "Documents",
+            "comments": "Comments"
         },
         "empty": "Nothing yet.",
         "someone": "Someone",
@@ -683,6 +684,10 @@
             "uploaded": "{user} uploaded {type}: {files}",
             "replaced": "{user} replaced {type}: {files}",
             "deleted": "{user} deleted {type}: {files}"
+        },
+        "comment": {
+            "posted": "{user} commented: {text}",
+            "replied": "{user} replied: {text}"
         }
     },
     "inland": {
@@ -963,6 +968,54 @@
             "uploaded": "Document saved for {folder}.",
             "deleted": "Document deleted from {folder}.",
             "cover": "Cover photo set for {folder}."
+        }
+    },
+    "chat": {
+        "title": "Chat",
+        "hint": "Type @ and a name to mention someone; they get an alert.",
+        "reply": "Reply",
+        "replies": "{count} reply | {count} replies",
+        "assignTask": "Assign as task",
+        "empty": "No comments yet. Start the conversation below.",
+        "quickTitle": "Quick questions",
+        "replying": "Replying",
+        "cancelReply": "Cancel reply",
+        "write": "Write a comment… use @Aiko to mention",
+        "writeReply": "Write a reply…",
+        "send": "Send",
+        "quick": {
+            "ad": {
+                "chip": "AD",
+                "text": "Has the AD been received?"
+            },
+            "plate": {
+                "chip": "Number plate",
+                "text": "Has the number plate been received?"
+            },
+            "ec": {
+                "chip": "EC",
+                "text": "Has the EC been received?"
+            },
+            "ecDate": {
+                "chip": "EC date",
+                "text": "What is the expected date of the EC?"
+            },
+            "callAuction": {
+                "chip": "Call auction",
+                "text": "Can you call the auction house?"
+            },
+            "inlandUnit": {
+                "chip": "Inland unit",
+                "text": "Can you call the auction house regarding the Inland unit?"
+            },
+            "invoice": {
+                "chip": "Auction invoice",
+                "text": "Has the auction invoice arrived?"
+            },
+            "payment": {
+                "chip": "Payment",
+                "text": "Is payment confirmed?"
+            }
         }
     }
 }
