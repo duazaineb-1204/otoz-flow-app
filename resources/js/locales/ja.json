@@ -312,7 +312,9 @@
             "insurance_status": "保険の状況",
             "insurer": "保険会社",
             "refund_amount": "返金額",
-            "application_id": "申請ID"
+            "application_id": "申請ID",
+            "ad_not_applicable": "この車両はオークション書類なし",
+            "ec_not_applicable": "この車両は輸出抹消証明書のファイルなし"
         },
         "insp_ship": {
             "apply_inspection": "検査申請",
@@ -636,7 +638,8 @@
         "filters": {
             "all": "すべて",
             "stages": "ステージ",
-            "fields": "項目"
+            "fields": "項目",
+            "documents": "書類"
         },
         "empty": "まだありません。",
         "someone": "誰か",
@@ -675,7 +678,12 @@
             "status": "車両は「{status}」になりました"
         },
         "claim": "{user}が{claim}を「{status}」に設定",
-        "claimCleared": "{user}が{claim}をクリア"
+        "claimCleared": "{user}が{claim}をクリア",
+        "document": {
+            "uploaded": "{user}が{type}をアップロード: {files}",
+            "replaced": "{user}が{type}を差し替え: {files}",
+            "deleted": "{user}が{type}を削除: {files}"
+        }
     },
     "inland": {
         "title": "陸送依頼",
@@ -909,5 +917,52 @@
             "released": "{folder}をボードに戻しました。"
         },
         "fullyCompleted": "すべての請求が完了しました。車両は「完全完了」です。"
+    },
+    "documents": {
+        "title": "書類",
+        "upload": "アップロード",
+        "replace": "差し替え",
+        "add": "追加",
+        "addVersion": "版を追加",
+        "view": "表示",
+        "delete": "削除",
+        "keep": "残す",
+        "close": "閉じる",
+        "uploaded": "{count}件アップロード済み | {count}件アップロード済み",
+        "versions": "{count}版",
+        "files": "{count}ファイル",
+        "by": "{name}がアップロード",
+        "important": "重要",
+        "standard": "通常",
+        "group": {
+            "important": "重要",
+            "other": "その他の書類"
+        },
+        "expiresIn": "あと{days}日で期限",
+        "deleteType": "{type}を削除",
+        "importantMissing": "重要書類が未提出:",
+        "remindersNote": "ステージが書類なしで完了すると、24時間後と2・5・7日後にリマインドします。",
+        "footnote": "差し替えると古いファイルは削除されます（コピーBLはすべての版を残します）。削除したファイルは復元できません。ファイルは非公開で保存され、ログインしたチームメンバーだけが開けます。",
+        "uploadTitle": "書類をアップロード",
+        "uploadNote": "JPG・PNG・GIF・WEBP・PDF。",
+        "type": "書類種別",
+        "chooseType": "種別を選択…",
+        "chooseOne": "ファイルを1つ選択",
+        "chooseMany": "画像を1つ以上選択",
+        "limits": "JPG・PNG・GIF・WEBP・PDF、最大{mb}MB",
+        "replaceWarning": "差し替えると現在のファイルは削除され、復元できません。",
+        "versionNote": "コピーBLはすべての版を残します。第{version}版として追加します。",
+        "cover": "カバー",
+        "setCover": "カバーに設定",
+        "openNewTab": "新しいタブで開く",
+        "deleteTitle": "この書類を削除しますか？",
+        "deleteNote": "{folder}から{type}を削除します。削除したファイルは復元できません。",
+        "isUploaded": "アップロード済み",
+        "noFile": "ファイルなし",
+        "toast": {
+            "uploaded": "{folder}の書類を保存しました。",
+            "deleted": "{folder}の書類を削除しました。",
+            "cover": "{folder}のカバー写真を設定しました。"
+        }
     }
 }

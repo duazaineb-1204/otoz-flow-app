@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\DispatchController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LifecycleController;
@@ -47,6 +48,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Documents: upload, view (private files, served only here), delete, cover photo.
+    Route::scopeBindings()->group(function () {
+        Route::post('cars/{car}/documents', [DocumentController::class, 'store'])
+            ->middleware('throttle:30,1')->name('cars.documents.store');
+        Route::get('cars/{car}/documents/{document}', [DocumentController::class, 'show'])->name('cars.documents.show');
+        Route::delete('cars/{car}/documents/{document}', [DocumentController::class, 'destroy'])->name('cars.documents.destroy');
+        Route::post('cars/{car}/documents/{document}/cover', [DocumentController::class, 'cover'])->name('cars.documents.cover');
+    });
 
     // Lifecycle: cancel (Car Sale to Forwarder), release, internal claims.
     Route::middleware('throttle:30,1')->group(function () {

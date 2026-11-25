@@ -106,12 +106,15 @@ class InspectionFailure
     public function repairDone(Car $car, User $user): void
     {
         DB::transaction(function () use ($car, $user) {
-            $cycle = $this->openCycle($this->lockFailed($car));
+            $car = $this->lockFailed($car);
+            $cycle = $this->openCycle($car);
 
             $missing = array_keys(array_filter([
                 'repair_date' => $cycle->repair_date === null,
                 'actual_cost' => $cycle->actual_cost === null,
                 'customer_approval' => $cycle->customer_approval === null,
+                // The repair invoice uploaded (reference completeRepair).
+                'repair_invoice' => ! $car->documents->contains('type', 'repair_invoice'),
             ]));
 
             if ($missing !== []) {

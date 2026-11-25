@@ -312,7 +312,9 @@
             "insurance_status": "Insurance status",
             "insurer": "Insurance company",
             "refund_amount": "Refund amount",
-            "application_id": "Application ID"
+            "application_id": "Application ID",
+            "ad_not_applicable": "No Auction Document for this car",
+            "ec_not_applicable": "No Export Certificate file for this car"
         },
         "insp_ship": {
             "apply_inspection": "Apply for inspection",
@@ -636,7 +638,8 @@
         "filters": {
             "all": "All",
             "stages": "Stages",
-            "fields": "Fields"
+            "fields": "Fields",
+            "documents": "Documents"
         },
         "empty": "Nothing yet.",
         "someone": "Someone",
@@ -675,7 +678,12 @@
             "status": "The car is now {status}"
         },
         "claim": "{user} set the {claim} to {status}",
-        "claimCleared": "{user} cleared the {claim}"
+        "claimCleared": "{user} cleared the {claim}",
+        "document": {
+            "uploaded": "{user} uploaded {type}: {files}",
+            "replaced": "{user} replaced {type}: {files}",
+            "deleted": "{user} deleted {type}: {files}"
+        }
     },
     "inland": {
         "title": "Inland request",
@@ -909,5 +917,52 @@
             "released": "{folder} is back on the board."
         },
         "fullyCompleted": "Every claim is closed. The car is Fully Completed."
+    },
+    "documents": {
+        "title": "Documents",
+        "upload": "Upload",
+        "replace": "Replace",
+        "add": "Add",
+        "addVersion": "Add version",
+        "view": "View",
+        "delete": "Delete",
+        "keep": "Keep it",
+        "close": "Close",
+        "uploaded": "{count} uploaded | {count} uploaded",
+        "versions": "{count} versions",
+        "files": "{count} files",
+        "by": "uploaded by {name}",
+        "important": "Important",
+        "standard": "Standard",
+        "group": {
+            "important": "Important",
+            "other": "Other documents"
+        },
+        "expiresIn": "Expires in {days}d",
+        "deleteType": "Delete {type}",
+        "importantMissing": "Important document missing:",
+        "remindersNote": "Reminders go out 24 h, 2, 5 and 7 days after a stage completes without it.",
+        "footnote": "Replacing removes the old file, except Copy BL, which keeps every version. Deleted files cannot be recovered. Files are stored privately and only open for signed-in team members.",
+        "uploadTitle": "Upload document",
+        "uploadNote": "JPG, PNG, GIF, WEBP or PDF.",
+        "type": "Document type",
+        "chooseType": "Select type…",
+        "chooseOne": "Choose one file",
+        "chooseMany": "Choose one or more images",
+        "limits": "JPG, PNG, GIF, WEBP or PDF, up to {mb} MB",
+        "replaceWarning": "Replacing removes the current file. It cannot be recovered.",
+        "versionNote": "Copy BL keeps every version. This adds version {version}.",
+        "cover": "Cover",
+        "setCover": "Set as cover",
+        "openNewTab": "Open in a new tab",
+        "deleteTitle": "Delete this document?",
+        "deleteNote": "{type} will be removed from {folder}. Deleted files cannot be recovered.",
+        "isUploaded": "Uploaded",
+        "noFile": "No file yet",
+        "toast": {
+            "uploaded": "Document saved for {folder}.",
+            "deleted": "Document deleted from {folder}.",
+            "cover": "Cover photo set for {folder}."
+        }
     }
 }

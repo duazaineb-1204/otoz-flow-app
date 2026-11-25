@@ -391,9 +391,11 @@ final class StageRules
         return [
             'car.has_shaken' => $this->car->carField('has_shaken') !== null,
             ...$this->filled(S::EXPORT_CERT, ['ad_received_date']),
-            'doc.auction_document' => $this->car->hasDocument('auction_document'),
+            'doc.auction_document' => $this->car->hasDocument('auction_document')
+                || $this->car->field(S::EXPORT_CERT, 'ad_not_applicable') === true,
             ...$this->filled(S::EXPORT_CERT, ['issue_ec_date', 'ec_expiry_date']),
-            'doc.export_certificate' => $this->car->hasDocument('export_certificate'),
+            'doc.export_certificate' => $this->car->hasDocument('export_certificate')
+                || $this->car->field(S::EXPORT_CERT, 'ec_not_applicable') === true,
         ];
     }
 

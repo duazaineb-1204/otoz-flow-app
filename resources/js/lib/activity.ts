@@ -16,7 +16,7 @@ export type ActivityEntry = {
     at: string;
 };
 
-export type ActivityFilter = 'all' | 'stages' | 'fields';
+export type ActivityFilter = 'all' | 'stages' | 'fields' | 'documents';
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
 type Exists = (key: string) => boolean;
@@ -34,6 +34,12 @@ export function filterActivity(
                 e.type === 'inspection' ||
                 e.type === 'dispatch' ||
                 e.type === 'lifecycle',
+        );
+    }
+
+    if (filter === 'documents') {
+        return entries.filter(
+            (e) => e.type === 'document' || e.type === 'dispatch',
         );
     }
 
@@ -130,6 +136,18 @@ export function activityText(
         return t('activity.lifecycle.status', {
             status: t(`drawer.lifecycle.${entry.new}`),
         });
+    }
+
+    // Documents: uploaded / replaced / deleted, with the file names.
+    if (entry.type === 'document') {
+        return t(
+            `activity.document.${(entry.field ?? '').replace('document.', '')}`,
+            {
+                user,
+                type: t(`docs.${entry.new}`),
+                files: entry.message ?? '',
+            },
+        );
     }
 
     // An internal claim's status.

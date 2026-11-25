@@ -30,6 +30,8 @@ import CertificateExpiryBanner from '@/components/car/CertificateExpiryBanner.vu
 import ClaimsPanel from '@/components/car/ClaimsPanel.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import DispatchPanel from '@/components/car/DispatchPanel.vue';
+import DocumentDialogs from '@/components/car/DocumentDialogs.vue';
+import DocumentsTab from '@/components/car/DocumentsTab.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
 import InlandPanel from '@/components/car/InlandPanel.vue';
@@ -42,6 +44,7 @@ import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { useCarDrawer } from '@/composables/useCarDrawer';
+import { useDocumentDialogs } from '@/composables/useDocumentDialogs';
 import { usePaymentDialog } from '@/composables/usePaymentDialog';
 import type { PaymentValue } from '@/lib/stageWork';
 
@@ -66,6 +69,7 @@ const anotherOpen = ref(false);
 const saleOpen = ref(false);
 const dispatchOpen = ref(false);
 const cancelOpen = ref(false);
+const documentDialogs = useDocumentDialogs();
 const releasing = ref(false);
 
 function release(): void {
@@ -128,6 +132,7 @@ const open = computed({
             !saleOpen.value &&
             !dispatchOpen.value &&
             !cancelOpen.value &&
+            !documentDialogs.anyOpen.value &&
             !paymentOpen.value
         ) {
             closeCar();
@@ -178,7 +183,7 @@ const subline = computed(() => {
 
 const tabs = computed<{ key: Tab; enabled: boolean }[]>(() => [
     { key: 'work', enabled: true },
-    { key: 'documents', enabled: false },
+    { key: 'documents', enabled: true },
     { key: 'chat', enabled: false },
     { key: 'activity', enabled: true },
     { key: 'details', enabled: true },
@@ -205,7 +210,15 @@ const iconButton =
                     class="flex flex-col gap-2.5 border-b border-line bg-surface px-[18px] pt-3.5 pb-2.5"
                 >
                     <div class="flex items-start gap-3">
+                        <img
+                            v-if="car.documents.coverUrl"
+                            :src="car.documents.coverUrl"
+                            alt=""
+                            class="h-11 w-16 shrink-0 rounded-[9px] border border-line object-cover"
+                            data-test="cover-photo"
+                        />
                         <span
+                            v-else
                             class="grid h-11 w-16 shrink-0 place-items-center rounded-[9px] border border-line bg-surface-2 text-ink-3"
                             aria-hidden="true"
                         >
@@ -466,6 +479,11 @@ const iconButton =
                             "
                             :car-id="car.id"
                             :failure="car.inspectionFailure"
+                            :has-invoice="
+                                car.documents.files.some(
+                                    (file) => file.type === 'repair_invoice',
+                                )
+                            "
                             :editable="
                                 car.lifecycle === 'active' &&
                                 car.stage === 'insp_ship'
@@ -490,6 +508,12 @@ const iconButton =
                             :japan-side-complete="car.japanSideComplete"
                         />
                     </template>
+                    <DocumentsTab
+                        v-else-if="tab === 'documents'"
+                        :documents="car.documents"
+                        :editable="car.lifecycle === 'active'"
+                        :ec-expiry="car.ecExpiry"
+                    />
                     <ActivityTab v-else-if="tab === 'activity'" :car="car" />
                     <CarDetailsTab
                         v-else-if="tab === 'details'"
@@ -503,6 +527,13 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <DocumentDialogs
+        v-if="car"
+        :car-id="car.id"
+        :folder-no="car.folderNo"
+        :documents="car.documents"
+        :editable="car.lifecycle === 'active'"
+    />
     <CancelCarDialog
         v-if="car"
         v-model:open="cancelOpen"

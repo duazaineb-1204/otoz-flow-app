@@ -248,6 +248,22 @@ class Car extends Model
         );
     }
 
+    /** @return HasMany<Document, $this> */
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class);
+    }
+
+    /**
+     * The yard picture shown as the car's photo.
+     *
+     * @return HasOne<Document, $this>
+     */
+    public function cover(): HasOne
+    {
+        return $this->hasOne(Document::class)->where('is_cover', true);
+    }
+
     /** @return HasMany<DocumentDispatch, $this> */
     public function dispatches(): HasMany
     {

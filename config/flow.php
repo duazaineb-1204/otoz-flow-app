@@ -158,6 +158,8 @@ return [
     ],
 
     // Uploads: 30 MB, images and PDF (svg left out: it can carry scripts).
+    // Kept on a private disk and served only through the app's document routes.
+    'documents_disk' => env('FLOW_DOCUMENTS_DISK', 'local'),
     'upload_max_kilobytes' => 30720,
     'upload_mimes' => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf'],
 

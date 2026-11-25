@@ -10,6 +10,7 @@ import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { useDocumentDialogs } from '@/composables/useDocumentDialogs';
 import { formatMoney } from '@/lib/carDrawer';
 import { japanToday } from '@/lib/inland';
 import type { InspectionFailureData } from '@/lib/inspection';
@@ -31,11 +32,14 @@ const props = defineProps<{
     carId: number;
     failure: InspectionFailureData;
     editable: boolean;
+    /** The repair invoice is on file (Documents). */
+    hasInvoice: boolean;
 }>();
 
 const emit = defineEmits<{ sell: [] }>();
 
 const { t, locale } = useI18n();
+const { openUpload } = useDocumentDialogs();
 
 const phase = computed(() => failurePhase(props.failure));
 const processing = ref<string | null>(null);
@@ -265,14 +269,36 @@ const reasonMissing = computed(() => !props.failure.failReason);
                         {{ t(`inspection.approvalAnswer.${answer}`) }}
                     </button>
                 </div>
-                <span class="text-[11.5px] text-ink-3">{{
-                    t('inspection.invoiceNote')
-                }}</span>
+                <div class="flex items-center gap-2 text-[12.5px]">
+                    <Pill
+                        :tone="hasInvoice ? 'ok' : 'neutral'"
+                        data-test="repair-invoice"
+                        >{{ t('docs.repair_invoice') }} ·
+                        {{
+                            hasInvoice
+                                ? t('documents.isUploaded')
+                                : t('documents.noFile')
+                        }}</Pill
+                    >
+                    <Button
+                        v-if="editable"
+                        size="sm"
+                        variant="ghost"
+                        @click="openUpload('repair_invoice')"
+                        >{{
+                            hasInvoice
+                                ? t('documents.replace')
+                                : t('documents.upload')
+                        }}</Button
+                    >
+                </div>
             </div>
             <div v-if="editable">
                 <Button
                     :disabled="
-                        processing !== null || !canMarkRepaired(failure.cycle)
+                        processing !== null ||
+                        !canMarkRepaired(failure.cycle) ||
+                        !hasInvoice
                     "
                     data-test="repair-done"
                     @click="send('repairDone', {})"

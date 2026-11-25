@@ -5,6 +5,7 @@ use App\Models\ActivityLog;
 use App\Models\AuctionSite;
 use App\Models\Car;
 use App\Models\Dealer;
+use App\Models\Document;
 use App\Models\InspectionCompany;
 use App\Models\Make;
 use App\Models\ReauctionRecord;
@@ -57,6 +58,7 @@ function rulesNow(): StageRules
 function repairedWith(string $approval): void
 {
     inspectionCall('decide', ['decision' => 'repair']);
+    Document::factory()->for(test()->car)->type('repair_invoice')->create();
     inspectionCall('repair', [
         'actual_cost' => ['amount' => '64000', 'currency' => 'JPY'],
         'repair_date' => '2026-11-19',
@@ -179,7 +181,7 @@ describe('the repair', function () {
     it('can be marked done only with the date, actual cost and customer answer', function () {
         inspectionCall('decide', ['decision' => 'repair']);
 
-        inspectionCall('repair-done')->assertSessionHasErrors(['repair_date', 'actual_cost', 'customer_approval']);
+        inspectionCall('repair-done')->assertSessionHasErrors(['repair_date', 'actual_cost', 'customer_approval', 'repair_invoice']);
         expect(RepairCycle::sole()->status)->toBe('open');
     });
 
@@ -194,11 +196,14 @@ describe('the repair', function () {
             ->toBe(['insp_ship.re_inspection_cost', 'insp_ship.re_inspection_date', 'insp_ship.re_inspection_result']);
     });
 
-    it('needs the repair invoice instead when the customer declined', function () {
+    it('finishes with the repair invoice, no re-inspection, when the customer declined', function () {
         repairedWith('no');
 
         expect(RepairCycle::sole()->re_inspection_requested)->toBeFalse()
-            ->and(rulesNow()->missing('insp_ship'))->toBe(['doc.repair_invoice']);
+            ->and(rulesNow()->missing('insp_ship'))->toBe([]);
+
+        Document::query()->where('type', 'repair_invoice')->delete();
+        expect(rulesNow()->missing('insp_ship'))->toBe(['doc.repair_invoice']);
 
         reinspect('pass')->assertSessionHasErrors('reinspection');
     });

@@ -22,7 +22,7 @@ final class CarStateBuilder
     /** Relations a list of cars should eager-load before building states. */
     public const RELATIONS = [
         'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
-        'completions', 'inlandRequest', 'repairCycle', 'reauction', 'dispatches',
+        'completions', 'inlandRequest', 'repairCycle', 'reauction', 'dispatches', 'documents:id,car_id,type',
     ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
@@ -46,6 +46,8 @@ final class CarStateBuilder
             'stages' => $stages,
             'completed' => $car->completions->pluck('stage')->all(),
             'inland' => self::inland($car),
+            // A slot counts as uploaded only when a file exists (PLAN.md 4.6).
+            'documents' => $car->documents->pluck('type')->unique()->values()->all(),
             'dispatches' => $car->dispatches->map(fn (DocumentDispatch $dispatch) => [
                 'documents' => $dispatch->documents,
                 'method' => $dispatch->method,

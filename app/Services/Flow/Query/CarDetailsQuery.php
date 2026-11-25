@@ -7,6 +7,7 @@ use App\Models\ActivityLog;
 use App\Models\AuctionSite;
 use App\Models\Car;
 use App\Models\Dealer;
+use App\Models\Document;
 use App\Models\DocumentDispatch;
 use App\Models\InlandCompany;
 use App\Models\InlandRequest;
@@ -18,6 +19,7 @@ use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
 use App\Support\CertificateExpiry;
+use App\Support\DocumentCatalog;
 use App\Support\InternalClaims;
 use App\Support\StageCatalog;
 use App\Support\WorkingDays;
@@ -116,6 +118,7 @@ final class CarDetailsQuery
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
             'closing' => self::closing($car, $rules),
+            'documents' => self::documents($car, $rules),
             'inspectionFailure' => self::inspectionFailure($car),
             'dispatch' => self::dispatch($car, $rules),
             // Export Certificate expiry (design banner on Export Cert).
@@ -191,6 +194,57 @@ final class CarDetailsQuery
                 ? Dealer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
             'auctionSites' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
                 ? AuctionSite::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
+        ];
+    }
+
+    /**
+     * Documents tab (design `docsTab()`): every file, newest first, the
+     * important documents missing for where the car is, and the cover.
+     *
+     * @return array<string, mixed>
+     */
+    private static function documents(Car $car, StageRules $rules): array
+    {
+        $files = $car->documents()->with('uploader:id,name')->latest('version')->latest('id')->get();
+        $url = fn (Document $doc) => route('cars.documents.show', ['car' => $car->id, 'document' => $doc->id]);
+        $notApplicable = [
+            'auction_document' => (bool) $car->exportCert?->ad_not_applicable,
+            'export_certificate' => (bool) $car->exportCert?->ec_not_applicable,
+        ];
+
+        $missing = [];
+        foreach (DocumentCatalog::importantFrom() as $type => $stage) {
+            if ($rules->status($stage) !== StageRules::STATUS_LOCKED
+                && ! $files->contains('type', $type) && ! ($notApplicable[$type] ?? false)) {
+                $missing[] = $type;
+            }
+        }
+
+        $cover = $files->firstWhere('is_cover', true);
+
+        return [
+            'files' => $files->map(fn (Document $doc) => [
+                'id' => $doc->id,
+                'type' => $doc->type,
+                'name' => $doc->original_name,
+                'mime' => $doc->mime,
+                'size' => $doc->size,
+                'version' => $doc->version,
+                'isImage' => $doc->isImage(),
+                'isCover' => $doc->is_cover,
+                'typeChecked' => $doc->type_checked,
+                'uploadedBy' => $doc->uploader?->name,
+                'uploadedAt' => $doc->created_at->toIso8601String(),
+                'url' => $url($doc),
+            ])->values(),
+            'types' => DocumentCatalog::types(),
+            'important' => DocumentCatalog::important(),
+            'multiple' => array_values(array_filter(DocumentCatalog::types(), [DocumentCatalog::class, 'multiple'])),
+            'versioned' => array_values(array_filter(DocumentCatalog::types(), [DocumentCatalog::class, 'versioned'])),
+            'missingImportant' => $missing,
+            'coverUrl' => $cover ? $url($cover) : null,
+            'maxMb' => intdiv((int) config('flow.upload_max_kilobytes'), 1024),
+            'accept' => config('flow.upload_mimes'),
         ];
     }
 

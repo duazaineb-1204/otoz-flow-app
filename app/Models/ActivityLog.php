@@ -40,6 +40,9 @@ class ActivityLog extends Model
     /** An internal claim's status (field: claim.delay / rebate / shaken). */
     public const TYPE_CLAIM = 'claim';
 
+    /** Uploaded / replaced / deleted (value: type, message: file names). */
+    public const TYPE_DOCUMENT = 'document';
+
     /**
      * @return array<string, string>
      */

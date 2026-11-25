@@ -116,6 +116,10 @@ const when = (iso: string) =>
                     { value: 'all', label: t('activity.filters.all') },
                     { value: 'stages', label: t('activity.filters.stages') },
                     { value: 'fields', label: t('activity.filters.fields') },
+                    {
+                        value: 'documents',
+                        label: t('activity.filters.documents'),
+                    },
                 ]"
             />
         </div>

@@ -286,8 +286,11 @@ final class StageFields
             S::EXPORT_CERT => [
                 $type('car.has_shaken', 'bool', ['group' => 'jp']),
                 $type('export_cert.ad_received_date', 'date', ['group' => 'jp', 'notFuture' => true]),
+                // No Auction Document / EC file for this car (reference "Not Applicable").
+                $type('export_cert.ad_not_applicable', 'check', ['group' => 'jp']),
                 $type('export_cert.issue_ec_date', 'date', ['group' => 'jp', 'notFuture' => true, 'before' => 'export_cert.ec_expiry_date']),
                 $type('export_cert.ec_expiry_date', 'date', ['group' => 'jp', 'after' => 'export_cert.issue_ec_date']),
+                $type('export_cert.ec_not_applicable', 'check', ['group' => 'jp']),
                 $select('export_cert.share_ec', ['shared', 'not_shared'], ['group' => 'pk']),
                 $select('export_cert.english_ec', ['done', 'not_yet', 'no_need'], ['group' => 'pk']),
                 $select('export_cert.in_land_transport', ['not_yet', 'in_progress', 'done'], ['group' => 'pk']),
