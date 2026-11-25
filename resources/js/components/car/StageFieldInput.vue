@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { RequestPayload } from '@inertiajs/core';
 import { router } from '@inertiajs/vue3';
-import { computed, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import StageFieldController from '@/actions/App/Http/Controllers/StageFieldController';
 import Pill from '@/components/flow/Pill.vue';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { usePaymentDialog } from '@/composables/usePaymentDialog';
 import { usePreferences } from '@/composables/usePreferences';
-import type { Money, StageField } from '@/lib/stageWork';
+import type { Money, PaymentValue, StageField } from '@/lib/stageWork';
 import { fieldLabelKey, optionLabel } from '@/lib/stageWork';
 
 /**
@@ -28,8 +30,23 @@ const { uiMode } = usePreferences();
 
 const saving = ref(false);
 const error = ref<string | null>(null);
+
+// A later successful save (of any field) clears a stale error: the field
+// it was about may have changed (e.g. the BL method behind a tracking error).
+onUnmounted(router.on('success', () => (error.value = null)));
 const id = computed(() => `sf-${props.field.key.replace('.', '-')}`);
 const locked = computed(() => props.field.lock !== null);
+const { paymentOpen } = usePaymentDialog();
+const payment = computed(
+    () =>
+        (props.field.value as PaymentValue | null) ?? {
+            status: null,
+            percentage: null,
+            source: null,
+            reason: null,
+            setAt: null,
+        },
+);
 const lockText = computed(() =>
     props.field.lock ? t(`stageWork.locks.${props.field.lock}`) : undefined,
 );
@@ -219,6 +236,49 @@ const edge = computed(() => (props.required ? 'border-bad' : 'border-line-2'));
                     {{ code }}
                 </option>
             </select>
+        </div>
+
+        <!-- payment: set by hand with a reason (design `type==='pay'`) -->
+        <div
+            v-else-if="field.type === 'payment'"
+            :id="id"
+            class="flex min-h-9 flex-wrap items-center gap-2"
+            data-test="payment"
+        >
+            <Pill
+                :tone="
+                    payment.status === 'fully_paid'
+                        ? 'ok'
+                        : payment.status
+                          ? 'warn'
+                          : 'bad'
+                "
+            >
+                {{ t(`opt.${payment.status ?? 'not_paid'}`) }}
+            </Pill>
+            <span class="text-[11.5px] text-ink-3">
+                {{ t('payment.paid', { percent: payment.percentage ?? 0 })
+                }}<template v-if="payment.source === 'manual'">
+                    · {{ t('payment.byHand') }}</template
+                >
+            </span>
+            <Button
+                v-if="field.lock === 'payment_by_hand'"
+                size="sm"
+                variant="ghost"
+                class="ml-auto"
+                data-test="payment-by-hand"
+                @click="paymentOpen = true"
+            >
+                {{ t('payment.setByHand') }}
+            </Button>
+            <p
+                v-if="payment.reason"
+                class="basis-full text-[11.5px] text-ink-3"
+                data-test="payment-reason"
+            >
+                {{ t('payment.why', { reason: payment.reason }) }}
+            </p>
         </div>
 
         <!-- read-only here: changed through Edit identity -->

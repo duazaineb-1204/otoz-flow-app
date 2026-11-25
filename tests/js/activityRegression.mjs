@@ -74,4 +74,13 @@ assert.equal(
 assert.equal(activityText(insp('inspection.sold', null), t, te), 'activity.inspection.sold{"user":"Aiko Sato","value":null}');
 assert.equal(filterActivity([insp('inspection.sold', null)], 'stages').length, 1);
 
+// Payment set by hand: the status in words and the reason.
+const paid = entry('payment', { stage: 'finance', field: 'finance.payment_status', new: 'fully_paid', message: 'Transfer confirmed' });
+assert.equal(
+    activityText(paid, t, (key) => key === 'opt.fully_paid'),
+    'activity.payment{"user":"Aiko Sato","value":"opt.fully_paid","reason":"Transfer confirmed"}',
+);
+assert.equal(filterActivity([paid], 'fields').length, 1);
+assert.equal(filterActivity([paid], 'stages').length, 0);
+
 console.log('activityRegression: ok');

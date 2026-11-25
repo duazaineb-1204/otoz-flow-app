@@ -89,7 +89,7 @@ it('labels every stage field and every choice it offers', function (string $lang
 })->with(['en', 'ja']);
 
 it('labels every lock reason, in the app and in the server messages', function (string $lang) {
-    $reasons = ['car_closed', 'identity', 'stage_done', 'stage_locked', 'stage_skipped', 'not_fully_paid', 'japan_side_first', 'inspection_decided', 'hidden'];
+    $reasons = ['car_closed', 'identity', 'stage_done', 'stage_locked', 'stage_skipped', 'not_fully_paid', 'japan_side_first', 'inspection_decided', 'payment_by_hand', 'hidden'];
     $server = require lang_path("{$lang}/stage_locks.php");
 
     expect(array_values(array_diff($reasons, array_keys(locale($lang)['stageWork']['locks']))))->toBe([])

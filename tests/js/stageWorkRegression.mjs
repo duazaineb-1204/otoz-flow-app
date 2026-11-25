@@ -36,11 +36,17 @@ assert.deepEqual(advanced.filled, []);
 // A tick counts as filled only when ticked; false is still "to do".
 assert.equal(isFilled(field('car_sale.customer_approval', false, { type: 'check' })), false);
 assert.equal(isFilled(field('car_sale.customer_approval', true, { type: 'check' })), true);
+// Payment counts as filled only once Fully Paid.
+const payment = (status) => field('finance.payment_status', { status, percentage: null, source: 'manual', reason: 'x', setAt: null }, { type: 'payment' });
+assert.equal(isFilled(payment(null)), false);
+assert.equal(isFilled(payment('partially_paid')), false);
+assert.equal(isFilled(payment('fully_paid')), true);
 assert.equal(isFilled(field('car.has_shaken', false, { type: 'bool' })), true);
 assert.equal(isFilled(field('car.lot_no', '')), false);
 
 const t = (key, params) => (params === undefined ? key : `${key}:${JSON.stringify(params)}`);
 assert.equal(fieldLabelKey('car_sale.vehicle_check'), 'req.car_sale.vehicle_check');
+assert.equal(fieldLabelKey('finance.payment_status'), 'payment.status');
 assert.equal(optionLabel(field('x.y', null, { type: 'select' }), { value: 'fully_paid', label: 'fully_paid' }, t), 'opt.fully_paid');
 assert.equal(optionLabel(field('insp_ship.ic_validity_months', null, { type: 'select' }), { value: 3, label: '3' }, t), 'stageWork.months:3');
 assert.equal(optionLabel(field('car.make_id', null, { type: 'lookup' }), { value: 1, label: 'Toyota' }, t), 'Toyota');

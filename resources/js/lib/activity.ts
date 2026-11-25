@@ -10,6 +10,8 @@ export type ActivityEntry = {
     field: string | null;
     old: string | null;
     new: string | null;
+    /** Free text, e.g. why a payment was set by hand. */
+    message?: string | null;
     user: string | null;
     at: string;
 };
@@ -34,7 +36,9 @@ export function filterActivity(
     }
 
     if (filter === 'fields') {
-        return entries.filter((e) => e.type === 'field');
+        return entries.filter(
+            (e) => e.type === 'field' || e.type === 'payment',
+        );
     }
 
     return entries;
@@ -81,6 +85,15 @@ export function activityText(
             company: entry.new,
             old: entry.old,
             yard: entry.new,
+        });
+    }
+
+    // Payment set by hand, with the reason.
+    if (entry.type === 'payment') {
+        return t('activity.payment', {
+            user,
+            value: valueText(entry.new ?? '', t, te),
+            reason: entry.message ?? '',
         });
     }
 

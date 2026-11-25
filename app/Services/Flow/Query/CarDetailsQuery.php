@@ -253,6 +253,7 @@ final class CarDetailsQuery
                 'field' => $log->field,
                 'old' => $log->old_value,
                 'new' => $log->new_value,
+                'message' => $log->message,
                 'user' => $log->user?->name,
                 'at' => $log->created_at->toIso8601String(),
             ])

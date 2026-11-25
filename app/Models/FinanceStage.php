@@ -23,6 +23,7 @@ class FinanceStage extends Model
             'share_final_invoice' => 'boolean',
             'payment_percentage' => 'integer',
             'send_docs_approval' => 'boolean',
+            'payment_set_at' => 'datetime',
         ];
     }
 

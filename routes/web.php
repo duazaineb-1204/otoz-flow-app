@@ -5,6 +5,7 @@ use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\StageFieldController;
 use App\Services\Flow\StageFields;
 use App\Support\StageCatalog;
@@ -44,6 +45,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Finance: payment set by hand, with the reason.
+    Route::post('cars/{car}/finance/payment', [PaymentController::class, 'store'])
+        ->middleware('throttle:30,1')
+        ->name('cars.finance.payment');
 
     // Inspection failed: decision, repair cycle, re-inspection, re-auction sale.
     Route::middleware('throttle:60,1')->prefix('cars/{car}/inspection')->name('cars.inspection.')->group(function () {

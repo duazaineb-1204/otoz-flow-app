@@ -102,7 +102,11 @@ const label = (key: string) => {
             <div v-if="report.missing.length">
                 <p class="font-semibold">
                     {{
-                        t('drawer.work.fill', { count: report.missing.length })
+                        t(
+                            'drawer.work.fill',
+                            { count: report.missing.length },
+                            report.missing.length,
+                        )
                     }}
                 </p>
                 <ul

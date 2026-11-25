@@ -486,7 +486,7 @@
             "done": "{stage}は完了しています。",
             "skipped": "{stage}はこの車両には該当しません。",
             "locked": "ロック中。先に{stage}を完了してください。",
-            "fill": "{count}件の入力が必要です：",
+            "fill": "{count}件の入力が必要です： | {count}件の入力が必要です：",
             "ready": "すべて入力済みです。{stage}を完了にして次へ進みます。",
             "blockedBy": "ブロック：",
             "documents": "必要な書類（完了は妨げません）：",
@@ -609,8 +609,10 @@
             "not_fully_paid": "BLリリースは入金確認で全額入金後に開きます。",
             "japan_side_first": "日本側の完了後に開きます。",
             "hidden": "現在は該当しません。",
-            "inspection_decided": "修理または再オークションを選んだ後は変更できません。"
-        }
+            "inspection_decided": "修理または再オークションを選んだ後は変更できません。",
+            "payment_by_hand": "入金状況は「手動設定」で理由とともに設定してください。"
+        },
+        "surrender": "サレンダー: BL欄のファイルは押印済みのソフトコピーとして保存されます。書類発送はスキップされます。"
     },
     "complete": {
         "button": "{stage}を完了にする",
@@ -660,7 +662,8 @@
             "reinspection_failed": "{user}が再検査の結果を記録: 不合格",
             "sold": "{user}が再オークションの売却を記録",
             "soldProfitLoss": "{user}が再オークションの売却を記録 · 損益 {value}"
-        }
+        },
+        "payment": "{user}が入金状況を手動で「{value}」に設定: {reason}"
     },
     "inland": {
         "title": "陸送依頼",
@@ -798,5 +801,21 @@
             "reinspection_failed": "{folder}の再検査が不合格でした。もう一度、修理か再オークションを選んでください。",
             "sold": "{folder}の再オークション売却を記録しました。車両は「一部完了」になりました。"
         }
+    },
+    "payment": {
+        "title": "入金状況を手動で設定しますか？",
+        "warning": "まだ元帳と連携していないため、入金状況は手動で設定します。手動の全額入金はBLリリースを開き、経理には「手動設定」と表示されます。",
+        "percentage": "入金済みの割合（%）",
+        "reason": "理由（必須）",
+        "reasonHint": "例: 経理が電話で銀行振込を確認",
+        "save": "保存",
+        "setByHand": "手動設定",
+        "paid": "{percent}% 入金済み",
+        "byHand": "手動設定",
+        "why": "理由: {reason}",
+        "toast": {
+            "saved": "{folder}の入金状況を手動設定として保存しました。"
+        },
+        "status": "入金状況"
     }
 }

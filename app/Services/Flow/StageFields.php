@@ -114,6 +114,8 @@ final class StageFields
             $car->lifecycle_status !== Car::LIFECYCLE_ACTIVE => 'car_closed',
             $field['type'] === 'identity' => 'identity',
             $rules->status($stage) !== StageRules::STATUS_CURRENT => 'stage_'.$rules->status($stage),
+            // Open, but only through "Set by hand" (the reason is required).
+            $field['type'] === 'payment' => 'payment_by_hand',
             in_array(StageRules::BLOCK_NOT_FULLY_PAID, $rules->blockers($stage), true) => 'not_fully_paid',
             ($field['group'] ?? null) === 'pk' && ! $rules->japanSideComplete() => 'japan_side_first',
             // The failure is being worked (repair or re-auction): its facts stay as they were.
@@ -122,6 +124,23 @@ final class StageFields
             ! self::visible($field, $state) => 'hidden',
             default => null,
         };
+    }
+
+    /**
+     * The payment as Finance shows it: status, percentage, and whether it
+     * was set by hand (why, when).
+     *
+     * @return array{status: string|null, percentage: int|null, source: string|null, reason: string|null, setAt: string|null}
+     */
+    private static function payment(?Model $finance): array
+    {
+        return [
+            'status' => $finance?->getAttribute('payment_status'),
+            'percentage' => $finance?->getAttribute('payment_percentage'),
+            'source' => $finance?->getAttribute('payment_source'),
+            'reason' => $finance?->getAttribute('payment_reason'),
+            'setAt' => $finance?->getAttribute('payment_set_at')?->toIso8601String(),
+        ];
     }
 
     /**
@@ -142,9 +161,11 @@ final class StageFields
                     'key' => $field['key'],
                     'type' => $field['type'],
                     'group' => $field['group'] ?? null,
-                    'value' => $field['type'] === 'money'
-                        ? ($value === null ? null : ['amount' => $value, 'currency' => $owner->getAttribute(self::currencyColumn($field))])
-                        : $value,
+                    'value' => match ($field['type']) {
+                        'money' => $value === null ? null : ['amount' => $value, 'currency' => $owner->getAttribute(self::currencyColumn($field))],
+                        'payment' => self::payment($owner),
+                        default => $value,
+                    },
                     'options' => self::options($field, $car),
                     'visible' => self::visible($field, $state),
                     'lock' => self::lockReason($field, $stage, $car, $rules, $state),
@@ -295,20 +316,20 @@ final class StageFields
                 $type('forwarder.company_email', 'email', ['max' => 255]),
                 $select('forwarder.incorporate_cost', ['done', 'not_yet']),
                 $select('forwarder.bl_copy_status', ['received', 'not_received']),
-                $type('forwarder.bl_copy_issue_date', 'date'),
+                $type('forwarder.bl_copy_issue_date', 'date', ['notFuture' => true]),
                 $select('forwarder.review_consignee_details', ['approved', 'correction_needed']),
                 $select('forwarder.shipping_invoice_status', ['requested', 'received']),
                 $type('forwarder.vessel_name', 'text', ['max' => 80]),
                 $lookup('car.load_port_id', fn () => Port::query()->where('kind', Port::KIND_LOAD)),
-                $type('forwarder.etd', 'date'),
-                $type('forwarder.eta', 'date'),
+                $type('forwarder.etd', 'date', ['before' => 'forwarder.eta']),
+                $type('forwarder.eta', 'date', ['after' => 'forwarder.etd']),
                 $type('forwarder.car_boarded', 'check'),
                 $type('forwarder.export_document', 'check'),
             ],
             S::FINANCE => [
                 $type('finance.share_final_invoice', 'check'),
-                $select('finance.payment_status', ['not_paid', 'partially_paid', 'fully_paid']),
-                $type('finance.payment_percentage', 'number', ['min' => 0, 'max' => 100]),
+                // Read-only here: set through "Set by hand" (PaymentController).
+                $type('finance.payment_status', 'payment'),
                 $type('finance.send_docs_approval', 'check'),
             ],
             S::BL_RELEASE => [
@@ -318,7 +339,7 @@ final class StageFields
                     'when' => fn (CarState $s) => $s->field(S::BL_RELEASE, 'bl_dispatch_method') === 'courier',
                 ]),
                 $select('bl_release.bl_delivery_status', ['dispatched', 'delivered', 'surrendered']),
-                $type('bl_release.dispatch_date', 'date'),
+                $type('bl_release.dispatch_date', 'date', ['notFuture' => true]),
             ],
             S::ACCESSORIES => [
                 $type('accessories.acc_required', 'bool'),

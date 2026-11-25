@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * One thing that happened to a car: a field changed, a stage completed, a
  * document uploaded … (PLAN.md 3.5). Written once, never edited.
  */
-#[Fillable(['user_id', 'type', 'stage', 'field', 'old_value', 'new_value'])]
+#[Fillable(['user_id', 'type', 'stage', 'field', 'old_value', 'new_value', 'message'])]
 class ActivityLog extends Model
 {
     public const UPDATED_AT = null;
@@ -27,6 +27,9 @@ class ActivityLog extends Model
 
     /** Inspection failure events (decision, repaired, re-inspection, sold). */
     public const TYPE_INSPECTION = 'inspection';
+
+    /** Payment set by hand; `message` holds the reason. */
+    public const TYPE_PAYMENT = 'payment';
 
     /**
      * @return array<string, string>

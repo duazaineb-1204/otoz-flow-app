@@ -7,6 +7,7 @@ use App\Services\Flow\CarState;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
+use App\Support\StageCatalog;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -76,7 +77,8 @@ class UpdateStageFieldRequest extends FormRequest
                 'value.amount' => ['required_with:value', 'numeric', 'min:0', 'max:9999999999'],
                 'value.currency' => ['required_with:value', Rule::in($currencies)],
             ],
-            'identity' => ['value' => ['prohibited']],
+            // Identity: Edit identity. Payment: "Set by hand" (PaymentController).
+            'identity', 'payment' => ['value' => ['prohibited']],
             default => ['value' => ['nullable', 'string', 'max:'.($field['max'] ?? 255)]],
         }];
     }
@@ -110,6 +112,10 @@ class UpdateStageFieldRequest extends FormRequest
 
             if ($field['type'] === 'date' && is_string($value) && $value !== '') {
                 $this->checkDateOrder($validator, $field, $value, $state);
+            }
+
+            if (str_starts_with($field['key'], 'bl_release.')) {
+                $this->checkBlRelease($validator, $field['key'], $value, $state);
             }
 
             if ($field['type'] === 'money' && is_array($value)
@@ -147,6 +153,32 @@ class UpdateStageFieldRequest extends FormRequest
                     'other' => __("stage_dates.labels.{$field[$option]}"),
                 ]));
             }
+        }
+    }
+
+    /**
+     * BL Release (PLAN.md 4.3; reference NewTaskController): a courier
+     * dispatch needs its tracking ID (it can't be cleared, and the BL
+     * can't be marked dispatched or delivered without it), and
+     * "Surrendered" goes with the Surrender method only.
+     */
+    private function checkBlRelease(Validator $validator, string $key, mixed $value, CarState $state): void
+    {
+        $now = fn (string $name) => $key === "bl_release.{$name}" ? $value : $state->field(StageCatalog::BL_RELEASE, $name);
+        $method = $now('bl_dispatch_method');
+        $delivery = $now('bl_delivery_status');
+        $sent = in_array($delivery, ['dispatched', 'delivered'], true);
+
+        $problem = match (true) {
+            $method === StageRules::METHOD_COURIER && blank($now('bl_courier_tracking_id'))
+                && ($key === 'bl_release.bl_courier_tracking_id' || $sent) => 'tracking_needed',
+            $delivery === 'surrendered' && $method !== StageRules::METHOD_SURRENDER => 'surrender_only',
+            $method === StageRules::METHOD_SURRENDER && $sent => 'not_for_surrender',
+            default => null,
+        };
+
+        if ($problem !== null) {
+            $validator->errors()->add('value', __("stage_checks.{$problem}"));
         }
     }
 

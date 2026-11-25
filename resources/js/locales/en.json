@@ -486,7 +486,7 @@
             "done": "{stage} is completed.",
             "skipped": "{stage} does not apply to this car.",
             "locked": "Locked. {stage} must be completed first.",
-            "fill": "Fill {count} items:",
+            "fill": "Fill {count} item: | Fill {count} items:",
             "ready": "Everything is filled. Mark {stage} as completed to move on.",
             "blockedBy": "Blocked:",
             "documents": "Expected documents (they do not block completion):",
@@ -609,8 +609,10 @@
             "not_fully_paid": "BL Release opens once Finance is fully paid.",
             "japan_side_first": "Opens once the Japan side is done.",
             "hidden": "Does not apply right now.",
-            "inspection_decided": "Fixed once repair or re-auction is chosen."
-        }
+            "inspection_decided": "Fixed once repair or re-auction is chosen.",
+            "payment_by_hand": "Set the payment with Set by hand, which records the reason."
+        },
+        "surrender": "Surrender: the file in the BL slot is stored as the stamped soft copy. Docs Dispatch will be skipped."
     },
     "complete": {
         "button": "Mark {stage} as completed",
@@ -660,7 +662,8 @@
             "reinspection_failed": "{user} recorded the re-inspection: failed",
             "sold": "{user} recorded the re-auction sale",
             "soldProfitLoss": "{user} recorded the re-auction sale · profit / loss {value}"
-        }
+        },
+        "payment": "{user} set payment to {value} by hand: {reason}"
     },
     "inland": {
         "title": "Inland request",
@@ -798,5 +801,21 @@
             "reinspection_failed": "Re-inspection failed for {folder}. Choose repair or re-auction again.",
             "sold": "Re-auction sale recorded for {folder}. The car is now Partially Completed."
         }
+    },
+    "payment": {
+        "title": "Set payment by hand?",
+        "warning": "There is no ledger connected yet, so payment is set by hand. A manual Fully Paid unlocks BL Release and is shown to Finance as set by hand.",
+        "percentage": "How much is paid (%)",
+        "reason": "Why (required)",
+        "reasonHint": "e.g. bank transfer confirmed by Finance on call",
+        "save": "Save",
+        "setByHand": "Set by hand",
+        "paid": "{percent}% paid",
+        "byHand": "set by hand",
+        "why": "Why: {reason}",
+        "toast": {
+            "saved": "Payment saved as set by hand for {folder}."
+        },
+        "status": "Payment status"
     }
 }

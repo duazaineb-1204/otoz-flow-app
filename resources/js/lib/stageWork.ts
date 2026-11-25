@@ -16,15 +16,25 @@ export type FieldType =
     | 'number'
     | 'money'
     | 'lookup'
-    | 'identity';
+    | 'identity'
+    | 'payment';
 
 export type Money = { amount: string | number; currency: string };
+
+/** Finance's payment (set by hand until a ledger is connected). */
+export type PaymentValue = {
+    status: 'not_paid' | 'partially_paid' | 'fully_paid' | null;
+    percentage: number | null;
+    source: 'manual' | 'ledger' | null;
+    reason: string | null;
+    setAt: string | null;
+};
 
 export type StageField = {
     key: string;
     type: FieldType;
     group: 'jp' | 'pk' | 'insurance' | null;
-    value: string | number | boolean | Money | null;
+    value: string | number | boolean | Money | PaymentValue | null;
     options: { value: string | number; label: string }[];
     visible: boolean;
     lock: string | null;
@@ -44,6 +54,11 @@ export function isFilled(field: StageField): boolean {
 
     if (field.type === 'check') {
         return value === true;
+    }
+
+    // The payment is done only once Fully Paid.
+    if (field.type === 'payment') {
+        return (value as PaymentValue | null)?.status === 'fully_paid';
     }
 
     return value !== null && value !== '';
@@ -86,7 +101,8 @@ type Translate = (
 
 /** The translation key of a field's label: req.<scope>.<field>. */
 export function fieldLabelKey(key: string): string {
-    return `req.${key}`;
+    // The requirement reads "Fully paid"; the field itself is the payment status.
+    return key === 'finance.payment_status' ? 'payment.status' : `req.${key}`;
 }
 
 /** A select option's label: months for IC validity, opt.<value> otherwise. */

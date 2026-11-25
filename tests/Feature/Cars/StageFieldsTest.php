@@ -109,7 +109,7 @@ describe('what the endpoint refuses', function () {
     });
 
     it('refuses a stage the car has not reached', function () {
-        setField('finance', 'finance.payment_status', 'fully_paid')
+        setField('finance', 'finance.share_final_invoice', true)
             ->assertSessionHasErrors(['value' => 'This stage is not open yet. Complete the current stage first.']);
 
         expect($this->car->finance()->exists())->toBeFalse();
@@ -135,7 +135,7 @@ describe('what the endpoint refuses', function () {
     it('explains locks in the user\'s language', function () {
         $this->user->forceFill(['locale' => 'ja'])->save();
 
-        setField('finance', 'finance.payment_status', 'fully_paid')
+        setField('finance', 'finance.share_final_invoice', true)
             ->assertSessionHasErrors(['value' => 'このステージはまだ開いていません。先に現在のステージを完了してください。']);
     });
 });

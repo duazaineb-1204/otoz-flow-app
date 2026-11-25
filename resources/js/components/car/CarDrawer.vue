@@ -2,6 +2,7 @@
 import { usePage } from '@inertiajs/vue3';
 import {
     Car as CarIcon,
+    FileText,
     LayoutGrid,
     Maximize2,
     Minimize2,
@@ -28,12 +29,15 @@ import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
 import InlandPanel from '@/components/car/InlandPanel.vue';
 import InspectionFailurePanel from '@/components/car/InspectionFailurePanel.vue';
+import PaymentDialog from '@/components/car/PaymentDialog.vue';
 import ReauctionSaleDialog from '@/components/car/ReauctionSaleDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { useCarDrawer } from '@/composables/useCarDrawer';
+import { usePaymentDialog } from '@/composables/usePaymentDialog';
+import type { PaymentValue } from '@/lib/stageWork';
 
 /**
  * The car record (design `drawer()`): a 760px panel from the right over a
@@ -54,6 +58,22 @@ const editOpen = ref(false);
 const completeOpen = ref(false);
 const anotherOpen = ref(false);
 const saleOpen = ref(false);
+const { paymentOpen } = usePaymentDialog();
+
+/** A stage field's value from the drawer payload. */
+function fieldValue(stage: string, key: string): unknown {
+    return car.value?.fields[stage]?.find((f) => f.key === key)?.value ?? null;
+}
+
+const payment = computed(
+    () =>
+        fieldValue('finance', 'finance.payment_status') as PaymentValue | null,
+);
+const surrender = computed(
+    () =>
+        fieldValue('bl_release', 'bl_release.bl_dispatch_method') ===
+        'surrender',
+);
 
 // A newly opened car starts on its current stage's work; after a stage is
 // completed the stepper follows the car to its new stage.
@@ -79,7 +99,8 @@ const open = computed({
             !editOpen.value &&
             !completeOpen.value &&
             !anotherOpen.value &&
-            !saleOpen.value
+            !saleOpen.value &&
+            !paymentOpen.value
         ) {
             closeCar();
         }
@@ -344,6 +365,16 @@ const iconButton =
                             :expiry="car.ecExpiry"
                             :certificate="t('expiry.ec')"
                         />
+                        <div
+                            v-if="selected === 'bl_release' && surrender"
+                            class="flex items-start gap-2.5 rounded-xl bg-info-bg px-3.5 py-2.5 text-[12.5px]"
+                            data-test="surrender-banner"
+                        >
+                            <FileText
+                                class="mt-0.5 size-4 shrink-0 text-info"
+                            />
+                            <span>{{ t('stageWork.surrender') }}</span>
+                        </div>
                         <InspectionFailurePanel
                             v-if="
                                 selected === 'insp_ship' &&
@@ -388,6 +419,12 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <PaymentDialog
+        v-if="car"
+        v-model:open="paymentOpen"
+        :car-id="car.id"
+        :payment="payment"
+    />
     <ReauctionSaleDialog
         v-if="car?.inspectionFailure"
         v-model:open="saleOpen"
