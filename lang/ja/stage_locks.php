@@ -9,5 +9,6 @@ return [
     'stage_skipped' => 'このステージはこの車両には該当しません。',
     'not_fully_paid' => 'BLリリースは入金確認で全額入金後に開きます。',
     'japan_side_first' => 'パキスタン側は日本側の完了後に開きます。',
+    'inspection_decided' => '修理または再オークションを選んだ後は変更できません。',
     'hidden' => 'この項目は現在該当しません。',
 ];

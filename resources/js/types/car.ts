@@ -2,6 +2,7 @@ import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
 import type { CertificateExpirySummary } from '@/lib/certificateExpiry';
 import type { InlandPanelData } from '@/lib/inland';
+import type { InspectionFailureData } from '@/lib/inspection';
 import type { StageField } from '@/lib/stageWork';
 
 /** One stage in the rules' report (App\Services\Flow\StageRules::report). */
@@ -78,6 +79,8 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+    /** Inspection failed · next action (null if the inspection never failed). */
+    inspectionFailure: InspectionFailureData | null;
     /** Export Certificate expiry (null until the expiry date is set). */
     ecExpiry: CertificateExpirySummary | null;
     /** The Inland request panel (null before Inland with no request). */

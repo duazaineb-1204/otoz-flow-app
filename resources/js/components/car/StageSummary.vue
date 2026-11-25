@@ -15,6 +15,8 @@ const props = defineProps<{
     report: StageReport;
     current: string;
     editable: boolean;
+    /** A closed car (cancelled, completed, re-auctioned) has nothing to do. */
+    lifecycle: string;
 }>();
 
 const emit = defineEmits<{ complete: [] }>();
@@ -59,6 +61,18 @@ const label = (key: string) => {
             {{ t('drawer.work.skipped', { stage: name }) }}
         </p>
         <p
+            v-else-if="lifecycle !== 'active'"
+            class="flex items-center gap-2 rounded-xl bg-surface-2 px-3.5 py-2.5 text-ink-2"
+            data-test="summary-closed"
+        >
+            <Lock class="size-4" />
+            {{
+                t('drawer.work.closed', {
+                    status: t(`drawer.lifecycle.${lifecycle}`),
+                })
+            }}
+        </p>
+        <p
             v-else-if="report.status === 'locked'"
             class="flex items-center gap-2 rounded-xl bg-surface-2 px-3.5 py-2.5 text-ink-2"
         >
@@ -67,7 +81,11 @@ const label = (key: string) => {
         </p>
 
         <template
-            v-if="report.status !== 'skipped' && report.status !== 'done'"
+            v-if="
+                lifecycle === 'active' &&
+                report.status !== 'skipped' &&
+                report.status !== 'done'
+            "
         >
             <div
                 v-if="report.blockers.length"

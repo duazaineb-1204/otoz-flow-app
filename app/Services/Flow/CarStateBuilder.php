@@ -3,6 +3,8 @@
 namespace App\Services\Flow;
 
 use App\Models\Car;
+use App\Models\ReauctionRecord;
+use App\Support\StageCatalog;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 
@@ -19,7 +21,7 @@ final class CarStateBuilder
     /** Relations a list of cars should eager-load before building states. */
     public const RELATIONS = [
         'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
-        'completions', 'inlandRequest',
+        'completions', 'inlandRequest', 'repairCycle', 'reauction',
     ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
@@ -36,12 +38,39 @@ final class CarStateBuilder
             $stages[$stage] = self::values($car->{$relation});
         }
 
+        $stages[StageCatalog::INSP_SHIP] = [...$stages[StageCatalog::INSP_SHIP], ...self::repair($car)];
+
         return CarState::make([
             'car' => self::values($car, self::CAR_FIELDS),
             'stages' => $stages,
             'completed' => $car->completions->pluck('stage')->all(),
             'inland' => self::inland($car),
+            'reauction' => match ($car->reauction?->status) {
+                ReauctionRecord::STATUS_REQUESTED => CarState::REAUCTION_IN_PROGRESS,
+                ReauctionRecord::STATUS_COMPLETED => CarState::REAUCTION_SOLD,
+                default => null,
+            },
         ]);
+    }
+
+    /**
+     * Inspection failure under the names the rules use: the decision from
+     * the stage row, the rest from the repair cycle in play.
+     *
+     * @return array<string, mixed>
+     */
+    private static function repair(Car $car): array
+    {
+        $cycle = $car->repairCycle;
+
+        return [
+            'repair_decision' => $car->inspection?->repair_decision,
+            're_inspection_customer_approval' => $cycle?->customer_approval,
+            're_inspection_requested' => $cycle?->re_inspection_requested ?? false,
+            're_inspection_cost' => $cycle?->re_inspection_cost,
+            're_inspection_date' => $cycle?->re_inspection_date?->format('Y-m-d'),
+            're_inspection_result' => $cycle?->re_inspection_result,
+        ];
     }
 
     /**

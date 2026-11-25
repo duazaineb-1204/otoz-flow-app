@@ -6,6 +6,7 @@ import SegmentedControl from '@/components/flow/SegmentedControl.vue';
 import { useInitials } from '@/composables/useInitials';
 import type { ActivityFilter } from '@/lib/activity';
 import { activityText, filterActivity } from '@/lib/activity';
+import { formatMoney } from '@/lib/carDrawer';
 import type { CarDetails } from '@/types';
 
 /**
@@ -15,6 +16,9 @@ import type { CarDetails } from '@/types';
 const props = defineProps<{ car: CarDetails }>();
 
 const { t, te, locale } = useI18n();
+
+const money = (amount: string, currency: string): string =>
+    formatMoney(amount, currency, locale.value) ?? `${amount} ${currency}`;
 const { getInitials } = useInitials();
 const page = usePage();
 
@@ -128,7 +132,7 @@ const when = (iso: string) =>
                 >
                 <div class="min-w-0">
                     <p :class="entry.type === 'stage' && 'font-semibold'">
-                        {{ activityText(entry, t, te) }}
+                        {{ activityText(entry, t, te, money) }}
                     </p>
                     <p class="text-[12px] text-ink-3">{{ when(entry.at) }}</p>
                 </div>

@@ -60,4 +60,18 @@ assert.ok(activityText(inland('inland.timeout', { user: null, new: 'HBI Co.' }),
 assert.deepEqual(filterActivity([inland('inland.reply')], 'stages').length, 1);
 assert.deepEqual(filterActivity([inland('inland.reply')], 'fields').length, 0);
 
+// Inspection failure events; the sale's profit / loss goes through the money formatter.
+const insp = (field, value, extra = {}) => entry('inspection', { stage: 'insp_ship', field, new: value, ...extra });
+const money = (amount, currency) => `${Number(amount)}|${currency}`;
+assert.equal(activityText(insp('inspection.decision', 'repair'), t, te), 'activity.inspection.decision_repair{"user":"Aiko Sato","value":"repair"}');
+assert.ok(activityText(insp('inspection.decision', 're_auction'), t, te).startsWith('activity.inspection.decision_re_auction'));
+assert.ok(activityText(insp('inspection.repaired', 'no_reinspection'), t, te).startsWith('activity.inspection.repaired_no_reinspection'));
+assert.ok(activityText(insp('inspection.reinspection', 'failed'), t, te).startsWith('activity.inspection.reinspection_failed'));
+assert.equal(
+    activityText(insp('inspection.sold', '-150000.00 JPY'), t, te, money),
+    'activity.inspection.soldProfitLoss{"user":"Aiko Sato","value":"-150000|JPY"}',
+);
+assert.equal(activityText(insp('inspection.sold', null), t, te), 'activity.inspection.sold{"user":"Aiko Sato","value":null}');
+assert.equal(filterActivity([insp('inspection.sold', null)], 'stages').length, 1);
+
 console.log('activityRegression: ok');

@@ -25,6 +25,9 @@ class ActivityLog extends Model
     /** Inland request events; `field` says which (inland.request, inland.reply …). */
     public const TYPE_INLAND = 'inland';
 
+    /** Inspection failure events (decision, repaired, re-inspection, sold). */
+    public const TYPE_INSPECTION = 'inspection';
+
     /**
      * @return array<string, string>
      */

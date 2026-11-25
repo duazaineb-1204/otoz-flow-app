@@ -43,6 +43,9 @@ final class StageFields
     public const YES_NO = ['yes', 'no'];
 
     /** Stage key => relation on Car holding that stage's row. */
+    /** Insp & Ship fields fixed once repair or re-auction is chosen. */
+    public const FIXED_ONCE_DECIDED = ['insp_ship.apply_inspection', 'insp_ship.inspection_result', 'insp_ship.fail_reason'];
+
     public const RELATIONS = [
         S::CAR_SALE => 'carSale',
         S::EXPORT_CERT => 'exportCert',
@@ -113,6 +116,9 @@ final class StageFields
             $rules->status($stage) !== StageRules::STATUS_CURRENT => 'stage_'.$rules->status($stage),
             in_array(StageRules::BLOCK_NOT_FULLY_PAID, $rules->blockers($stage), true) => 'not_fully_paid',
             ($field['group'] ?? null) === 'pk' && ! $rules->japanSideComplete() => 'japan_side_first',
+            // The failure is being worked (repair or re-auction): its facts stay as they were.
+            in_array($field['key'], self::FIXED_ONCE_DECIDED, true)
+                && $state->field(S::INSP_SHIP, 'repair_decision') !== null => 'inspection_decided',
             ! self::visible($field, $state) => 'hidden',
             default => null,
         };

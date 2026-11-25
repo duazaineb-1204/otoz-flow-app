@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\InlandController;
+use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\StageFieldController;
 use App\Services\Flow\StageFields;
 use App\Support\StageCatalog;
@@ -43,6 +44,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Inspection failed: decision, repair cycle, re-inspection, re-auction sale.
+    Route::middleware('throttle:60,1')->prefix('cars/{car}/inspection')->name('cars.inspection.')->group(function () {
+        Route::post('decision', [InspectionController::class, 'decide'])->name('decide');
+        Route::patch('repair', [InspectionController::class, 'repair'])->name('repair');
+        Route::post('repair/done', [InspectionController::class, 'repairDone'])->name('repair-done');
+        Route::post('reinspection', [InspectionController::class, 'reinspection'])->name('reinspection');
+        Route::post('reauction/sale', [InspectionController::class, 'sell'])->name('sell');
+    });
 
     // Inland request panel: send (or another company), reply, arrival at the yard.
     Route::middleware('throttle:30,1')->prefix('cars/{car}/inland')->name('cars.inland.')->group(function () {

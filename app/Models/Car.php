@@ -32,6 +32,9 @@ class Car extends Model
 
     public const LIFECYCLE_ACTIVE = 'active';
 
+    /** At Completed with claims still open, or sold at re-auction (PLAN.md 4.4). */
+    public const LIFECYCLE_PARTIAL = 'partially_completed';
+
     /**
      * @return array<string, string>
      */
@@ -195,6 +198,45 @@ class Car extends Model
         return $this->hasOne(InlandRequest::class)->ofMany(
             ['id' => 'max'],
             fn ($query) => $query->where('status', '!=', InlandRequest::STATUS_CANCELLED),
+        );
+    }
+
+    /** @return HasMany<RepairCycle, $this> */
+    public function repairCycles(): HasMany
+    {
+        return $this->hasMany(RepairCycle::class);
+    }
+
+    /**
+     * The repair cycle in play: the latest one not closed by a failed
+     * re-inspection or a re-auction.
+     *
+     * @return HasOne<RepairCycle, $this>
+     */
+    public function repairCycle(): HasOne
+    {
+        return $this->hasOne(RepairCycle::class)->ofMany(
+            ['id' => 'max'],
+            fn ($query) => $query->whereIn('status', RepairCycle::LIVE),
+        );
+    }
+
+    /** @return HasMany<ReauctionRecord, $this> */
+    public function reauctionRecords(): HasMany
+    {
+        return $this->hasMany(ReauctionRecord::class);
+    }
+
+    /**
+     * The re-auction in play (requested or sold), if any.
+     *
+     * @return HasOne<ReauctionRecord, $this>
+     */
+    public function reauction(): HasOne
+    {
+        return $this->hasOne(ReauctionRecord::class)->ofMany(
+            ['id' => 'max'],
+            fn ($query) => $query->where('status', '!=', ReauctionRecord::STATUS_CANCELLED),
         );
     }
 

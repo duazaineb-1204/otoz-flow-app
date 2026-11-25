@@ -28,7 +28,8 @@ export function filterActivity(
             (e) =>
                 e.type === 'stage' ||
                 e.type === 'created' ||
-                e.type === 'inland',
+                e.type === 'inland' ||
+                e.type === 'inspection',
         );
     }
 
@@ -49,6 +50,7 @@ export function activityText(
     entry: ActivityEntry,
     t: Translate,
     te: Exists,
+    money: (amount: string, currency: string) => string = (a, c) => `${a} ${c}`,
 ): string {
     const user = entry.user ?? t('activity.someone');
 
@@ -80,6 +82,24 @@ export function activityText(
             old: entry.old,
             yard: entry.new,
         });
+    }
+
+    // Inspection failure events (field: inspection.decision / repaired / …).
+    if (entry.type === 'inspection') {
+        const event = (entry.field ?? '').replace('inspection.', '');
+        const key = {
+            decision: `decision_${entry.new}`,
+            repaired: `repaired_${entry.new}`,
+            reinspection: `reinspection_${entry.new}`,
+            sold: entry.new === null ? 'sold' : 'soldProfitLoss',
+        }[event];
+
+        // The sale's profit / loss is stored as "<amount> <currency>".
+        const [amount, currency] = (entry.new ?? '').split(' ');
+        const value =
+            event === 'sold' && currency ? money(amount, currency) : entry.new;
+
+        return t(`activity.inspection.${key ?? event}`, { user, value });
     }
 
     const field = t(`req.${entry.field}`);

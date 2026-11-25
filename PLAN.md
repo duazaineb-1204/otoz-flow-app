@@ -508,7 +508,7 @@ Each step is full-stack where it applies: migration, model, validation, policy, 
 
 **Phase 3: Documents and collaboration**
 
-18. Documents: upload, view, replace, delete, Copy BL versions, dedup, cover photo, important-docs banner, document reminders.
+18. Documents: upload, view, replace, delete, Copy BL versions, dedup, cover photo, important-docs banner, document reminders. Also: "Repair completed" (step 14) must then need the repair invoice uploaded, as in the reference; the Japan side of Export Cert accepts "Not Applicable" for the AD/EC files.
 19. Comments: threads, replies, @mentions, quick questions, assign as task.
 20. Intercom: tasks, several assignees, receive and complete, rules, Intercom page, Daily brief.
 21. Alarms and notifications: alarm scheduler (`flow:process-alarms`), notifications table, bell popover, Alerts page, alert preferences, email safety rule.

@@ -9,7 +9,6 @@ use App\Models\User;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageRules;
 use App\Support\StageCatalog;
-use App\Support\WorkingDays;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -48,7 +47,7 @@ class CompleteStage
             $after = StageRules::for(CarStateBuilder::for($car));
             $next = $after->currentStage();
 
-            $this->closeStretch($car, $stage, $now);
+            StageHistory::close($car, $stage, $now);
 
             if ($next !== null) {
                 $car->stageHistory()->create(['stage' => $next, 'entered_at' => $now]);
@@ -96,21 +95,5 @@ class CompleteStage
         if ($reason !== null) {
             throw ValidationException::withMessages(['stage' => __("completion.{$reason}")]);
         }
-    }
-
-    /**
-     * Close the open stretch for this stage (or record one from when the car
-     * entered it, for cars older than stage history).
-     */
-    private function closeStretch(Car $car, string $stage, \DateTimeInterface $now): void
-    {
-        $stretch = $car->stageHistory()->whereNull('exited_at')->where('stage', $stage)->latest('entered_at')->first()
-            ?? new StageHistory(['stage' => $stage, 'entered_at' => $car->stage_entered_at ?? $car->created_at]);
-
-        $stretch->car()->associate($car);
-        $stretch->exited_at = $now;
-        $stretch->calendar_days = (int) $stretch->entered_at->startOfDay()->diffInDays($now, true);
-        $stretch->working_days = WorkingDays::between($stretch->entered_at, $now);
-        $stretch->save();
     }
 }

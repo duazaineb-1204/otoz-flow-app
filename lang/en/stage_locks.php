@@ -9,5 +9,6 @@ return [
     'stage_skipped' => 'This stage does not apply to this car.',
     'not_fully_paid' => 'BL Release opens once Finance is fully paid.',
     'japan_side_first' => 'The Pakistan side opens once the Japan side is done.',
+    'inspection_decided' => 'Fixed once repair or re-auction is chosen.',
     'hidden' => 'This field does not apply right now.',
 ];

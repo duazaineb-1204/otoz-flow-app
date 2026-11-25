@@ -490,7 +490,8 @@
             "ready": "Everything is filled. Mark {stage} as completed to move on.",
             "blockedBy": "Blocked:",
             "documents": "Expected documents (they do not block completion):",
-            "progress": "{done} of {total} done"
+            "progress": "{done} of {total} done",
+            "closed": "This car is {status}, so there is nothing more to do in its stages."
         },
         "details": {
             "title": "Details",
@@ -607,7 +608,8 @@
             "stage_skipped": "This stage does not apply to this car.",
             "not_fully_paid": "BL Release opens once Finance is fully paid.",
             "japan_side_first": "Opens once the Japan side is done.",
-            "hidden": "Does not apply right now."
+            "hidden": "Does not apply right now.",
+            "inspection_decided": "Fixed once repair or re-auction is chosen."
         }
     },
     "complete": {
@@ -648,6 +650,16 @@
             "reply": "{user} recorded the reply from {company}: approved",
             "arrival": "{user} recorded the car received at {yard}",
             "timeout": "No reply from {company} within 24 hours"
+        },
+        "inspection": {
+            "decision_repair": "{user} chose repair and re-inspection",
+            "decision_re_auction": "{user} sent the car to re-auction",
+            "repaired_reinspection": "{user} marked the repair done and requested a re-inspection",
+            "repaired_no_reinspection": "{user} marked the repair done (no re-inspection)",
+            "reinspection_pass": "{user} recorded the re-inspection: passed",
+            "reinspection_failed": "{user} recorded the re-inspection: failed",
+            "sold": "{user} recorded the re-auction sale",
+            "soldProfitLoss": "{user} recorded the re-auction sale · profit / loss {value}"
         }
     },
     "inland": {
@@ -700,5 +712,91 @@
         "reminders": "Reminders at {days} days before.",
         "list": "{items} and {last}",
         "separator": ", "
+    },
+    "inspection": {
+        "title": "Inspection failed · next action",
+        "phase": {
+            "choose": "Failed",
+            "repairing": "In repair",
+            "awaiting_reinspection": "Awaiting re-inspection",
+            "passed": "Re-inspection passed",
+            "declined": "No re-inspection",
+            "reauction": "Re-auction requested",
+            "sold": "Sold at re-auction"
+        },
+        "reasonFirst": "Enter the failure reason in the fields below first.",
+        "decide": {
+            "repair": "Repair and re-inspect",
+            "repairHint": "Quote, customer approval, repair, re-inspection. Can repeat.",
+            "re_auction": "Re-auction",
+            "re_auctionHint": "Sell locally or at an auction site. Flow shows profit or loss."
+        },
+        "neverDecides": "Flow never decides on its own. The choice can’t be changed afterwards.",
+        "cycle": "Repair {number}",
+        "quoted": "Quoted repair cost",
+        "actual": "Actual repair cost",
+        "repairDate": "Repair date",
+        "notes": "Repair notes",
+        "approval": "Did the customer approve the repair cost and a re-inspection?",
+        "approvalAnswer": {
+            "yes": "Yes, re-inspect",
+            "no": "No re-inspection"
+        },
+        "invoiceNote": "The repair invoice is uploaded in Documents.",
+        "repairDone": "Repair completed",
+        "repairDoneReinspect": "Repair completed · request re-inspection",
+        "reinspection": {
+            "pass": "Re-inspection passed",
+            "failed": "Re-inspection failed"
+        },
+        "next": {
+            "passed": "Re-inspection passed. Enter the new IC issue date below and finish the stage.",
+            "declined": "The customer declined re-inspection. Upload the repair invoice to finish the stage."
+        },
+        "history": "Repair cycle history",
+        "col": {
+            "cycle": "Cycle",
+            "cost": "Cost",
+            "date": "Date",
+            "result": "Result"
+        },
+        "cycleStatus": {
+            "open": "In repair",
+            "repair_completed": "Repaired",
+            "re_inspection_passed": "Pass",
+            "re_inspection_failed": "Failed",
+            "abandoned_for_reauction": "Re-auction"
+        },
+        "total": "Total repair cost {amount}",
+        "sale": {
+            "title": "Record the re-auction sale for {folder}",
+            "note": "The car then leaves the flow as Partially Completed and is archived.",
+            "record": "Record the sale",
+            "save": "Record sale",
+            "method": "Sale method",
+            "methods": {
+                "local_sale": "Local sale",
+                "auction_site_sale": "Auction site sale"
+            },
+            "buyer": "Buyer",
+            "dealer": "Dealer",
+            "auctionSite": "Auction site",
+            "lotNo": "Lot no.",
+            "salePrice": "Sale price",
+            "saleDate": "Sale date",
+            "purchasePrice": "Purchase price",
+            "profitLoss": "Profit / loss",
+            "noProfitLoss": "Not worked out: purchase and sale are in different currencies.",
+            "preview": "Profit / loss: {amount}",
+            "previewNone": "Profit or loss shows when the sale is in the purchase currency."
+        },
+        "toast": {
+            "repair": "Repair chosen for {folder}.",
+            "re_auction": "{folder} sent to re-auction.",
+            "repaired": "Repair recorded for {folder}.",
+            "reinspection_pass": "Re-inspection passed for {folder}. Enter the new IC and finish the stage.",
+            "reinspection_failed": "Re-inspection failed for {folder}. Choose repair or re-auction again.",
+            "sold": "Re-auction sale recorded for {folder}. The car is now Partially Completed."
+        }
     }
 }

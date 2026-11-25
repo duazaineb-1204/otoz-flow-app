@@ -27,6 +27,8 @@ import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
 import InlandPanel from '@/components/car/InlandPanel.vue';
+import InspectionFailurePanel from '@/components/car/InspectionFailurePanel.vue';
+import ReauctionSaleDialog from '@/components/car/ReauctionSaleDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
 import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
@@ -51,6 +53,7 @@ const selected = ref<string>('');
 const editOpen = ref(false);
 const completeOpen = ref(false);
 const anotherOpen = ref(false);
+const saleOpen = ref(false);
 
 // A newly opened car starts on its current stage's work; after a stage is
 // completed the stepper follows the car to its new stage.
@@ -75,7 +78,8 @@ const open = computed({
             !value &&
             !editOpen.value &&
             !completeOpen.value &&
-            !anotherOpen.value
+            !anotherOpen.value &&
+            !saleOpen.value
         ) {
             closeCar();
         }
@@ -332,12 +336,26 @@ const iconButton =
                             :report="selectedReport"
                             :current="car.stage"
                             :editable="car.lifecycle === 'active'"
+                            :lifecycle="car.lifecycle"
                             @complete="completeOpen = true"
                         />
                         <CertificateExpiryBanner
                             v-if="selected === 'export_cert' && car.ecExpiry"
                             :expiry="car.ecExpiry"
                             :certificate="t('expiry.ec')"
+                        />
+                        <InspectionFailurePanel
+                            v-if="
+                                selected === 'insp_ship' &&
+                                car.inspectionFailure
+                            "
+                            :car-id="car.id"
+                            :failure="car.inspectionFailure"
+                            :editable="
+                                car.lifecycle === 'active' &&
+                                car.stage === 'insp_ship'
+                            "
+                            @sell="saleOpen = true"
                         />
                         <InlandPanel
                             v-if="selected === 'inland' && car.inland"
@@ -370,6 +388,13 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <ReauctionSaleDialog
+        v-if="car?.inspectionFailure"
+        v-model:open="saleOpen"
+        :car-id="car.id"
+        :folder-no="car.folderNo"
+        :failure="car.inspectionFailure"
+    />
     <InlandAnotherDialog
         v-if="car?.inland"
         v-model:open="anotherOpen"

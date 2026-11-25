@@ -3,9 +3,13 @@
 namespace App\Services\Flow\Query;
 
 use App\Models\ActivityLog;
+use App\Models\AuctionSite;
 use App\Models\Car;
+use App\Models\Dealer;
 use App\Models\InlandCompany;
 use App\Models\InlandRequest;
+use App\Models\ReauctionRecord;
+use App\Models\RepairCycle;
 use App\Models\StageHistory;
 use App\Models\Yard;
 use App\Services\Flow\CarStateBuilder;
@@ -108,9 +112,80 @@ final class CarDetailsQuery
                 'reason' => $car->inspection_override ? 'override' : 'country',
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
+            'inspectionFailure' => self::inspectionFailure($car),
             // Export Certificate expiry (design banner on Export Cert).
             'ecExpiry' => CertificateExpiry::summary($car->exportCert?->ec_expiry_date),
             'inland' => $stage->key === StageCatalog::INLAND || $car->inlandRequest !== null ? self::inland($car) : null,
+        ];
+    }
+
+    /**
+     * "Inspection failed · next action" (design `inspectionPanel()`): the
+     * reason, the decision, the repair in play, every repair cycle with
+     * the total cost, and the re-auction record. Null when the inspection
+     * never failed.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function inspectionFailure(Car $car): ?array
+    {
+        $cycles = $car->repairCycles()->orderBy('cycle_number')->get();
+        $reauction = $car->reauction?->loadMissing('dealer:id,name', 'auctionSite:id,name');
+        $failed = $car->inspection?->inspection_result === StageRules::RESULT_FAILED;
+
+        if (! $failed && $cycles->isEmpty() && $reauction === null) {
+            return null;
+        }
+
+        $money = fn (?string $amount, ?string $currency) => $amount === null ? null : ['amount' => $amount, 'currency' => $currency];
+        $costed = $cycles->whereNotNull('actual_cost');
+        $currencies = $costed->pluck('actual_cost_currency')->unique();
+        $live = $car->repairCycle;
+
+        return [
+            'failed' => $failed,
+            'failReason' => $car->inspection?->fail_reason,
+            'decision' => $car->inspection?->repair_decision,
+            'cycle' => $live === null ? null : [
+                'number' => $live->cycle_number,
+                'status' => $live->status,
+                'quotedCost' => $money($live->quoted_cost, $live->quoted_cost_currency),
+                'actualCost' => $money($live->actual_cost, $live->actual_cost_currency),
+                'repairDate' => $live->repair_date?->format('Y-m-d'),
+                'notes' => $live->notes,
+                'customerApproval' => $live->customer_approval,
+                'awaitsReinspection' => $live->awaitsReinspection(),
+            ],
+            'cycles' => $cycles->map(fn (RepairCycle $cycle) => [
+                'number' => $cycle->cycle_number,
+                'status' => $cycle->status,
+                'actualCost' => $money($cycle->actual_cost, $cycle->actual_cost_currency),
+                'repairDate' => $cycle->repair_date?->format('Y-m-d'),
+                'reInspectionResult' => $cycle->re_inspection_result,
+                'reInspectionDate' => $cycle->re_inspection_date?->format('Y-m-d'),
+            ])->values(),
+            // Total only in one currency (reference totalActualRepairCost).
+            'totalRepairCost' => $costed->isEmpty() || $currencies->count() > 1 ? null : [
+                'amount' => number_format((float) $costed->sum('actual_cost'), 2, '.', ''),
+                'currency' => $currencies->first(),
+            ],
+            'reauction' => $reauction === null ? null : [
+                'status' => $reauction->status,
+                'reason' => $reauction->reason,
+                'saleMethod' => $reauction->sale_method,
+                'buyer' => $reauction->buyer_name ?? $reauction->dealer?->name,
+                'auctionSite' => $reauction->auctionSite?->name,
+                'lotNo' => $reauction->lot_no,
+                'purchasePrice' => $money($reauction->purchase_price, $reauction->purchase_currency),
+                'salePrice' => $money($reauction->sale_price, $reauction->sale_currency),
+                'profitLoss' => $money($reauction->profit_loss, $reauction->profit_loss_currency),
+                'saleDate' => $reauction->sale_date?->format('Y-m-d'),
+            ],
+            // Choices for the sale dialog, only while the sale is still to record.
+            'dealers' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
+                ? Dealer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
+            'auctionSites' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
+                ? AuctionSite::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
         ];
     }
 

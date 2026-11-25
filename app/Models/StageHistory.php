@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\WorkingDays;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -32,5 +34,21 @@ class StageHistory extends Model
     public function car(): BelongsTo
     {
         return $this->belongsTo(Car::class);
+    }
+
+    /**
+     * Close the open stretch for this step (or record one from when the
+     * car entered it, for cars older than stage history).
+     */
+    public static function close(Car $car, string $stage, DateTimeInterface $at): void
+    {
+        $stretch = $car->stageHistory()->whereNull('exited_at')->where('stage', $stage)->latest('entered_at')->first()
+            ?? new self(['stage' => $stage, 'entered_at' => $car->stage_entered_at ?? $car->created_at]);
+
+        $stretch->car()->associate($car);
+        $stretch->exited_at = $at;
+        $stretch->calendar_days = (int) $stretch->entered_at->startOfDay()->diffInDays($at, true);
+        $stretch->working_days = WorkingDays::between($stretch->entered_at, $at);
+        $stretch->save();
     }
 }
