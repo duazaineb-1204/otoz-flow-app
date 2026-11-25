@@ -30,6 +30,12 @@ class TaskAssignee extends Model
         return ['received_at' => 'datetime', 'completed_at' => 'datetime'];
     }
 
+    /** @return BelongsTo<Task, $this> */
+    public function task(): BelongsTo
+    {
+        return $this->belongsTo(Task::class);
+    }
+
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {

@@ -22,6 +22,7 @@ import {
     intercom,
     outcomes,
     shipments,
+    team,
 } from '@/routes';
 import { index as carsIndex } from '@/routes/cars';
 import { chase as financeChase } from '@/routes/finance';
@@ -108,7 +109,12 @@ export function useRailNav(): RailGroup[] {
                     icon: Sparkles,
                     href: null,
                 },
-                { key: 'team', labelKey: 'nav.team', icon: Users, href: null },
+                {
+                    key: 'team',
+                    labelKey: 'nav.team',
+                    icon: Users,
+                    href: team(),
+                },
             ],
         },
         {

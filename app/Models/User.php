@@ -14,7 +14,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 
 // is_admin and deactivated_at are left out of Fillable on purpose: only the
 // team-access actions set them, never a mass-assigned request.
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'office', 'title'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -35,6 +35,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_admin' => 'boolean',
             'deactivated_at' => 'datetime',
             'alert_preferences' => 'array',
+            'last_seen_at' => 'datetime',
         ];
     }
 

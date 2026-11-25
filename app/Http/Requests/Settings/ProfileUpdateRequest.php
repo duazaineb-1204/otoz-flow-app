@@ -17,6 +17,11 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        return $this->profileRules($this->user()->id);
+        return [
+            ...$this->profileRules($this->user()->id),
+            // Team page: which office and what role.
+            'office' => ['nullable', 'in:japan,pakistan'],
+            'title' => ['nullable', 'string', 'max:60'],
+        ];
     }
 }

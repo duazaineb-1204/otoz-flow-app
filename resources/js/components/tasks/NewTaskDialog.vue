@@ -75,7 +75,7 @@ watch(draft, async (value) => {
     Object.assign(form, {
         title: value.title ?? '',
         carId: value.carId ?? null,
-        assignees: [],
+        assignees: value.assignees ?? [],
         rule: 'any',
         type: 'call',
         document: '',

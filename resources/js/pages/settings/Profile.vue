@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Form, Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/DeleteUser.vue';
 import Heading from '@/components/Heading.vue';
@@ -11,6 +12,8 @@ import { Label } from '@/components/ui/label';
 import { send } from '@/routes/verification';
 
 defineOptions({ inheritAttrs: false });
+
+const { t } = useI18n();
 
 type Props = {
     mustVerifyEmail: boolean;
@@ -67,6 +70,37 @@ const user = computed(() => page.props.auth.user);
                     placeholder="Email address"
                 />
                 <InputError class="mt-2" :message="errors.email" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 max-[620px]:grid-cols-1">
+                <div class="grid gap-2">
+                    <Label for="office">{{ t('teamPage.office') }}</Label>
+                    <select
+                        id="office"
+                        name="office"
+                        class="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+                        :value="(user.office as string | null) ?? ''"
+                    >
+                        <option value="">—</option>
+                        <option value="japan">
+                            {{ t('teamPage.offices.japan') }}
+                        </option>
+                        <option value="pakistan">
+                            {{ t('teamPage.offices.pakistan') }}
+                        </option>
+                    </select>
+                    <InputError :message="errors.office" />
+                </div>
+                <div class="grid gap-2">
+                    <Label for="title">{{ t('teamPage.role') }}</Label>
+                    <Input
+                        id="title"
+                        name="title"
+                        maxlength="60"
+                        :default-value="(user.title as string | null) ?? ''"
+                    />
+                    <InputError :message="errors.title" />
+                </div>
             </div>
 
             <div v-if="mustVerifyEmail && !user.email_verified_at">

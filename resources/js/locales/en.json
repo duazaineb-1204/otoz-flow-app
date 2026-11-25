@@ -1327,5 +1327,22 @@
         "title": "Command palette",
         "addCar": "Add car",
         "nothing": "Nothing found."
+    },
+    "teamPage": {
+        "subtitle": "Everyone on the team, by office: role, who is online and what they are working on.",
+        "offices": {
+            "japan": "Japan office",
+            "pakistan": "Pakistan office"
+        },
+        "noOffice": "No office set",
+        "office": "Office",
+        "role": "Role",
+        "online": "Online",
+        "away": "Away",
+        "admin": "Admin",
+        "noTitle": "No role set",
+        "work": "{cars} cars · {tasks} open tasks",
+        "assign": "Assign task",
+        "note": "Set your office and role in Account → Profile. Team messages come in a later step."
     }
 }

@@ -8,6 +8,7 @@ export type NewTaskDraft = {
     carId?: number | null;
     title?: string;
     description?: string;
+    assignees?: number[];
 };
 
 const draft = ref<NewTaskDraft | null>(null);
