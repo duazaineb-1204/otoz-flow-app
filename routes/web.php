@@ -16,6 +16,7 @@ use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\OutcomesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReopenController;
+use App\Http\Controllers\ScanController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ShipmentsController;
 use App\Http\Controllers\StageFieldController;
@@ -48,6 +49,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('team', [TeamPageController::class, 'index'])->name('team');
     Route::inertia('help', 'help/Index')->name('help');
+    Route::get('scan', [ScanController::class, 'index'])->name('scan');
+    Route::post('scan/read', [ScanController::class, 'read'])->middleware('throttle:30,1')->name('scan.read');
     Route::get('search', SearchController::class)->middleware('throttle:120,1')->name('search');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.

@@ -22,6 +22,7 @@ import {
     help,
     intercom,
     outcomes,
+    scan,
     shipments,
     team,
 } from '@/routes';
@@ -61,7 +62,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'scan',
                     labelKey: 'nav.scan',
                     icon: ScanLine,
-                    href: null,
+                    href: scan(),
                 },
                 {
                     key: 'intercom',

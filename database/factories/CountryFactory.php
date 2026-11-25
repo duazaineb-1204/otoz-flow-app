@@ -18,7 +18,8 @@ class CountryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->country(),
+            // Suffixed so they never clash with real names a test creates.
+            'name' => fake()->unique()->country().' (test)',
             'inspection_required' => false,
             'is_active' => true,
         ];

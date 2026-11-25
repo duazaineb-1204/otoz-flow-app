@@ -1454,5 +1454,36 @@
         "blueprintNote": "Every step of this car: done, current, still to come or skipped, and what is left.",
         "left": "Left:",
         "skipped": "Does not apply to this car."
+    },
+    "scan": {
+        "subtitle": "Upload a document, check the values against the car, and apply them in one go.",
+        "drivers": {
+            "manual": "No OCR connected: type the values"
+        },
+        "steps": {
+            "upload": "1 Upload",
+            "reading": "2 Reading",
+            "review": "3 Review",
+            "applied": "4 Applied"
+        },
+        "car": "Car",
+        "change": "Change",
+        "findCar": "Find a car: folder or chassis…",
+        "createCar": "Create car",
+        "read": "Read the document",
+        "reading": "Reading the document…",
+        "manualNote": "No OCR service is connected yet, so nothing was read. Type the values from the document; they are checked like any other change.",
+        "field": "Field",
+        "saved": "Saved",
+        "document": "From the document",
+        "use": "Use",
+        "keep": "Keep saved",
+        "useDocument": "Use document",
+        "checked": "I checked it",
+        "apply": "Apply to car",
+        "appliedTitle": "Applied",
+        "notSaved": "Not saved",
+        "failed": "Could not be saved.",
+        "another": "Scan another"
     }
 }

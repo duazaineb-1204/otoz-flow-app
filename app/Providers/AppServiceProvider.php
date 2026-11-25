@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\Ocr\ManualDriver;
+use App\Services\Ocr\OcrDriver;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Scan & Fill: no OCR service yet (PLAN.md 5.2), so values are typed.
+        $this->app->bind(OcrDriver::class, ManualDriver::class);
     }
 
     /**
