@@ -1498,5 +1498,47 @@
         "newDirect": "メッセージを送る相手…",
         "empty": "まだメッセージはありません。",
         "write": "メッセージを入力"
+    },
+    "copilot": {
+        "subtitle": "車両・アラーム・入金・タスクについて質問できます。コパイロットは読み取りのみで、何も変更しません。",
+        "aboutCar": "{folder} について質問中。",
+        "intro": "質問を入力するか、下から選んでください。",
+        "thinking": "確認中…",
+        "lookedUp": "参照したデータ",
+        "openCar": "車両を開く",
+        "helpful": "役に立った",
+        "notHelpful": "役に立たなかった",
+        "placeholder": "コパイロットに質問",
+        "note": "回答はAIではなく、最新データの決まった照会から作られます。",
+        "chips": {
+            "carStatus": "この車両はどこで、何が遅れていますか？",
+            "stuck": "遅れている車両は？",
+            "unpaid": "入金が済んでいない車両は何台？",
+            "tasks": "期限切れのタスクは？",
+            "stages": "ステージごとの台数は？"
+        },
+        "answers": {
+            "car": "{folder} は {stage} に {days} 日間あり、状態は{lifecycle}、未解決のアラームは {alarms} 件です。",
+            "stuck": "アラームのある車両は {count} 台です: {cars}",
+            "unpaid": "入金が完了していない稼働中の車両は {count} 台です。",
+            "tasks": "期限を過ぎた未完了のタスクは {count} 件です。",
+            "stages": "稼働中の車両は {count} 台です。最も多いステージは {stage} で {n} 台です。",
+            "unknown": "車両（フォルダー・ロット・車台番号）、遅れている車両、入金、タスク、ステージについて答えられます。",
+            "error": "エラーが発生しました。もう一度お試しください。"
+        },
+        "trail": {
+            "car": "車両",
+            "stage": "ステージ",
+            "alarms": "アラーム",
+            "cars": "車両一覧",
+            "finance": "経理",
+            "tasks": "タスク"
+        },
+        "lifecycle": {
+            "active": "稼働中",
+            "partially_completed": "一部完了",
+            "fully_completed": "完全完了",
+            "cancelled": "キャンセル"
+        }
     }
 }

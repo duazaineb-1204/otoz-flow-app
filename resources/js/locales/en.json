@@ -1498,5 +1498,47 @@
         "newDirect": "Message someone…",
         "empty": "No messages yet.",
         "write": "Write a message"
+    },
+    "copilot": {
+        "subtitle": "Ask about cars, alarms, payments and tasks. Copilot only reads; it never changes anything.",
+        "aboutCar": "Asking about {folder}.",
+        "intro": "Ask a question, or pick one below.",
+        "thinking": "Looking it up…",
+        "lookedUp": "Looked up",
+        "openCar": "Open car",
+        "helpful": "Helpful",
+        "notHelpful": "Not helpful",
+        "placeholder": "Ask Copilot",
+        "note": "Answers come from fixed lookups on live data, not from an AI model.",
+        "chips": {
+            "carStatus": "Where is this car and what is late?",
+            "stuck": "Which cars are stuck?",
+            "unpaid": "How many cars are unpaid?",
+            "tasks": "Which tasks are overdue?",
+            "stages": "How many cars are in each stage?"
+        },
+        "answers": {
+            "car": "{folder} is in {stage} for {days} day(s), {lifecycle}, with {alarms} open alarm(s).",
+            "stuck": "{count} car(s) have open alarms: {cars}",
+            "unpaid": "{count} active car(s) are not fully paid.",
+            "tasks": "{count} open task(s) are past their due date.",
+            "stages": "{count} active car(s). The busiest stage is {stage} with {n}.",
+            "unknown": "I can answer about a car (type its folder, lot or chassis number), stuck cars, payments, tasks or stages.",
+            "error": "Something went wrong. Try again."
+        },
+        "trail": {
+            "car": "Car",
+            "stage": "Stage",
+            "alarms": "Alarms",
+            "cars": "Cars",
+            "finance": "Finance",
+            "tasks": "Tasks"
+        },
+        "lifecycle": {
+            "active": "active",
+            "partially_completed": "partially completed",
+            "fully_completed": "fully completed",
+            "cancelled": "cancelled"
+        }
     }
 }

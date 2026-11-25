@@ -7,6 +7,7 @@ use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\CarsController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\CopilotController;
 use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\FinanceChaseController;
@@ -49,6 +50,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('outcomes', [OutcomesController::class, 'index'])->name('outcomes');
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('team', [TeamPageController::class, 'index'])->name('team');
+    Route::get('copilot', [CopilotController::class, 'index'])->name('copilot');
+    Route::post('copilot/ask', [CopilotController::class, 'ask'])->middleware('throttle:30,1')->name('copilot.ask');
+    Route::post('copilot/feedback', [CopilotController::class, 'feedback'])->middleware('throttle:30,1')->name('copilot.feedback');
     Route::get('messages/{channel?}', [MessagesController::class, 'index'])->name('messages');
     Route::post('messages/{channel}', [MessagesController::class, 'store'])->middleware('throttle:60,1')->name('messages.store');
     Route::post('messages/direct/{person}', [MessagesController::class, 'direct'])->name('messages.direct');

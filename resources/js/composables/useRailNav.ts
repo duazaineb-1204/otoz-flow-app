@@ -17,6 +17,7 @@ import {
 import {
     alerts,
     analytics,
+    copilot,
     board,
     dashboard,
     help,
@@ -109,7 +110,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'copilot',
                     labelKey: 'nav.copilot',
                     icon: Sparkles,
-                    href: null,
+                    href: copilot(),
                 },
                 {
                     key: 'team',
