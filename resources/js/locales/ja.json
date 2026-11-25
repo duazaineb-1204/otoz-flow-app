@@ -279,7 +279,11 @@
             "shipping_agent_id": "船会社",
             "purchase_source": "仕入先",
             "has_shaken": "車検の有無",
-            "yard_id": "ヤード"
+            "yard_id": "ヤード",
+            "car_model_id": "車種",
+            "lot_no": "出品番号",
+            "pos_no": "POS番号",
+            "load_port_id": "積出港"
         },
         "car_sale": {
             "vehicle_check": "車両確認",
@@ -288,7 +292,8 @@
             "accessories_required": "付属品の要否",
             "customer_approval": "顧客承認",
             "auction_payment": "オークション支払い",
-            "car_purchased": "購入済み"
+            "car_purchased": "購入済み",
+            "proforma_invoice": "プロフォーマインボイス"
         },
         "inland": {
             "company_id": "陸送会社",
@@ -303,7 +308,11 @@
             "ec_expiry_date": "EC有効期限",
             "share_ec": "ECを買主に共有",
             "english_ec": "英文EC作成",
-            "in_land_transport": "陸送状況"
+            "in_land_transport": "陸送状況",
+            "insurance_status": "保険の状況",
+            "insurer": "保険会社",
+            "refund_amount": "返金額",
+            "application_id": "申請ID"
         },
         "insp_ship": {
             "apply_inspection": "検査申請",
@@ -318,7 +327,8 @@
             "re_inspection_requested": "再検査依頼",
             "re_inspection_cost": "再検査費用",
             "re_inspection_date": "再検査日",
-            "re_inspection_result": "再検査結果"
+            "re_inspection_result": "再検査結果",
+            "ic_validity_months": "ICの有効期間"
         },
         "forwarder": {
             "request_consignee_detail": "荷受人情報の依頼",
@@ -334,17 +344,22 @@
             "etd": "ETD",
             "eta": "ETA",
             "car_boarded": "船積済み",
-            "export_document": "輸出書類受領"
+            "export_document": "輸出書類受領",
+            "consignee_id": "荷受人ID",
+            "company_name": "会社名",
+            "bl_copy_issue_date": "コピーBL発行日"
         },
         "finance": {
             "share_final_invoice": "最終請求書の共有",
             "payment_status": "全額入金",
-            "send_docs_approval": "書類送付の承認"
+            "send_docs_approval": "書類送付の承認",
+            "payment_percentage": "入金率 (%)"
         },
         "bl_release": {
             "bl_dispatch_method": "BL送付方法",
             "bl_delivery_status": "配達状況",
-            "bl_courier_tracking_id": "宅配追跡番号"
+            "bl_courier_tracking_id": "宅配追跡番号",
+            "dispatch_date": "発送日"
         },
         "dispatch": {
             "export_certificate": "輸出抹消証明書を発送",
@@ -361,7 +376,8 @@
         "completed": {
             "recycle_fee": "リサイクル料金",
             "recycle_app_date": "リサイクル申請日",
-            "recycle_payment_received": "リサイクル料金受領"
+            "recycle_payment_received": "リサイクル料金受領",
+            "recycle_app_status": "リサイクル申請状況"
         }
     },
     "docs": {
@@ -474,8 +490,7 @@
             "ready": "すべて入力済みです。{stage}を完了にして次へ進みます。",
             "blockedBy": "ブロック：",
             "documents": "必要な書類（完了は妨げません）：",
-            "progress": "{total}件中{done}件完了",
-            "editingSoon": "ステージ項目の編集と完了操作は次のステップで追加されます。"
+            "progress": "{total}件中{done}件完了"
         },
         "details": {
             "title": "詳細",
@@ -518,5 +533,81 @@
         },
         "identitySaved": "{folder}を保存しました。",
         "comingSoon": "今後のステップで追加されます"
+    },
+    "opt": {
+        "yes": "はい",
+        "no": "いいえ",
+        "same_match": "いいえ（同等車両あり）",
+        "pending": "保留",
+        "verified": "確認済み",
+        "issues_found": "問題あり",
+        "sent": "送付済み",
+        "not_sent": "未送付",
+        "invoice_paid": "請求書支払済み",
+        "shared": "共有済み",
+        "not_shared": "未共有",
+        "done": "完了",
+        "not_yet": "未完了",
+        "no_need": "不要",
+        "in_progress": "進行中",
+        "claimed": "請求済み",
+        "cancelled": "キャンセル",
+        "pass": "合格",
+        "failed": "不合格",
+        "requested": "依頼済み",
+        "confirmed": "確定",
+        "email_sent": "メール送付済み",
+        "waiting": "返信待ち",
+        "provided": "受領済み",
+        "received": "受領",
+        "not_received": "未受領",
+        "approved": "承認",
+        "correction_needed": "修正が必要",
+        "not_paid": "未入金",
+        "partially_paid": "一部入金",
+        "fully_paid": "全額入金",
+        "courier": "宅配便",
+        "email_whatsapp": "メール／WhatsApp",
+        "surrender": "サレンダー",
+        "dispatched": "発送済み",
+        "delivered": "配達済み",
+        "surrendered": "サレンダー済み",
+        "not_started": "未開始",
+        "submitted": "提出済み",
+        "completed": "完了"
+    },
+    "stageWork": {
+        "groups": {
+            "jp": "日本チーム",
+            "pk": "パキスタンチーム",
+            "insurance": "保険（任意）"
+        },
+        "pkLocked": "日本側の完了後に開きます",
+        "required": "必須",
+        "alreadyFilled": "入力済み（{count}）",
+        "hiddenNote": "{count}件の項目は現在該当しないため非表示です。",
+        "choose": "選択…",
+        "months": "{count}か月 | {count}か月",
+        "yes": "はい",
+        "no": "いいえ",
+        "ticked": "はい",
+        "notTicked": "未完了",
+        "identityHint": "「識別情報を編集」から変更",
+        "saving": "保存中…",
+        "noFields": {
+            "inland": "陸送は依頼パネル（陸送会社、ヤード到着）から操作します。今後のステップで追加されます。",
+            "docs_dispatch": "書類発送は発送記録から入力されます。今後のステップで追加されます。"
+        },
+        "completeSoon": "ステージの完了操作は次のステップで追加されます。",
+        "locks": {
+            "car_closed": "この車両は終了しているため、ステージは変更できません。",
+            "identity": "「識別情報を編集」から変更してください。",
+            "stage_done": "完了済みです。変更するには管理者に再開を依頼してください。",
+            "stage_locked": "まだ開いていません。先に現在のステージを完了してください。",
+            "stage_skipped": "このステージはこの車両には該当しません。",
+            "not_fully_paid": "BLリリースは入金確認で全額入金後に開きます。",
+            "japan_side_first": "日本側の完了後に開きます。",
+            "hidden": "現在は該当しません。"
+        }
     }
 }

@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * One thing that happened to a car: a field changed, a stage completed, a
+ * document uploaded … (PLAN.md 3.5). Written once, never edited.
+ */
+#[Fillable(['user_id', 'type', 'stage', 'field', 'old_value', 'new_value'])]
+class ActivityLog extends Model
+{
+    public const UPDATED_AT = null;
+
+    public const TYPE_FIELD = 'field';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return ['created_at' => 'datetime'];
+    }
+
+    /** @return BelongsTo<Car, $this> */
+    public function car(): BelongsTo
+    {
+        return $this->belongsTo(Car::class);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}

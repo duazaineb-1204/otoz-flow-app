@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Flow\CarState;
+use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
 use App\Support\StageCatalog;
 
@@ -59,6 +60,40 @@ it('labels every requirement and expected document in English and Japanese', fun
 
     expect($missing)->toBe([])
         ->and(count(array_unique($keys)))->toBeGreaterThan(60);
+})->with(['en', 'ja']);
+
+it('labels every stage field and every choice it offers', function (string $lang) {
+    $labels = locale($lang);
+    $missing = [];
+
+    foreach (StageFields::definitions() as $fields) {
+        foreach ($fields as $field) {
+            [$scope, $name] = explode('.', $field['key'], 2);
+
+            if (! is_string($labels['req'][$scope][$name] ?? null)) {
+                $missing[] = $field['key'];
+            }
+
+            // IC validity months use the "months" plural; the rest opt.<value>.
+            if ($field['type'] === 'select' && $field['key'] !== 'insp_ship.ic_validity_months') {
+                foreach ($field['options'] as $option) {
+                    if (! is_string($labels['opt'][$option] ?? null)) {
+                        $missing[] = "{$field['key']} = {$option}";
+                    }
+                }
+            }
+        }
+    }
+
+    expect($missing)->toBe([]);
+})->with(['en', 'ja']);
+
+it('labels every lock reason, in the app and in the server messages', function (string $lang) {
+    $reasons = ['car_closed', 'identity', 'stage_done', 'stage_locked', 'stage_skipped', 'not_fully_paid', 'japan_side_first', 'hidden'];
+    $server = require lang_path("{$lang}/stage_locks.php");
+
+    expect(array_values(array_diff($reasons, array_keys(locale($lang)['stageWork']['locks']))))->toBe([])
+        ->and(array_values(array_diff($reasons, array_keys($server))))->toBe([]);
 })->with(['en', 'ja']);
 
 it('labels every stage, blocker and document type', function (string $lang) {

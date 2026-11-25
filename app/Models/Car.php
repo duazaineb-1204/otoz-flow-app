@@ -126,4 +126,56 @@ class Car extends Model
     {
         return $this->hasOne(CarSaleStage::class);
     }
+
+    /** @return HasOne<ExportCertStage, $this> */
+    public function exportCert(): HasOne
+    {
+        return $this->hasOne(ExportCertStage::class);
+    }
+
+    /** @return HasOne<InspectionStage, $this> */
+    public function inspection(): HasOne
+    {
+        return $this->hasOne(InspectionStage::class);
+    }
+
+    /** @return HasOne<ForwarderStage, $this> */
+    public function forwarder(): HasOne
+    {
+        return $this->hasOne(ForwarderStage::class);
+    }
+
+    /** @return HasOne<FinanceStage, $this> */
+    public function finance(): HasOne
+    {
+        return $this->hasOne(FinanceStage::class);
+    }
+
+    /** @return HasOne<BlReleaseStage, $this> */
+    public function blRelease(): HasOne
+    {
+        return $this->hasOne(BlReleaseStage::class);
+    }
+
+    /**
+     * The Accessories stage (sending the extras), not the ticked list.
+     *
+     * @return HasOne<AccessoriesStage, $this>
+     */
+    public function accessoriesStage(): HasOne
+    {
+        return $this->hasOne(AccessoriesStage::class);
+    }
+
+    /** @return HasOne<ClosingStage, $this> */
+    public function closing(): HasOne
+    {
+        return $this->hasOne(ClosingStage::class);
+    }
+
+    /** @return HasMany<ActivityLog, $this> */
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
 }

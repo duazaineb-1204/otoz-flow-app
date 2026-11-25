@@ -133,8 +133,11 @@ const label = (key: string) => {
                 </span>
             </div>
 
-            <p class="text-[11.5px] text-ink-3">
-                {{ t('drawer.work.editingSoon') }}
+            <p
+                v-if="report.status === 'current'"
+                class="text-[11.5px] text-ink-3"
+            >
+                {{ t('stageWork.completeSoon') }}
             </p>
         </template>
     </section>

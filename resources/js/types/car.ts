@@ -1,4 +1,5 @@
 import type { StepStatus } from '@/lib/carDrawer';
+import type { StageField } from '@/lib/stageWork';
 
 /** One stage in the rules' report (App\Services\Flow\StageRules::report). */
 export type StageReport = {
@@ -25,6 +26,9 @@ export type CarDetails = {
     target: number;
     late: boolean;
     report: StageReport[];
+    japanSideComplete: boolean;
+    /** Stage key => its fields (App\Services\Flow\StageFields::forCar). */
+    fields: Record<string, StageField[]>;
     vehicle: {
         year: number | null;
         month: number | null;

@@ -3,20 +3,22 @@
 namespace App\Services\Flow;
 
 use App\Models\Car;
-use App\Support\StageCatalog as S;
+use DateTimeInterface;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * Builds the rules' snapshot (CarState) from a car and its stage rows.
  *
- * Only Car Sale has a table so far; the other stages, documents, inland
- * requests, dispatches and completion records join here as their steps
- * land (PLAN.md section 6). Load the relations in RELATIONS first to avoid
- * a query per car.
+ * Stage rows come from StageFields::RELATIONS. Documents, inland requests,
+ * dispatches and completion records join here as their steps land
+ * (PLAN.md section 6). Eager-load RELATIONS for lists of cars.
  */
 final class CarStateBuilder
 {
     /** Relations a list of cars should eager-load before building states. */
-    public const RELATIONS = ['carSale'];
+    public const RELATIONS = [
+        'carSale', 'exportCert', 'inspection', 'forwarder', 'finance', 'blRelease', 'accessoriesStage', 'closing',
+    ];
 
     /** Car columns the rules read (requirement keys "car.<column>"). */
     private const CAR_FIELDS = [
@@ -26,16 +28,38 @@ final class CarStateBuilder
 
     public static function for(Car $car): CarState
     {
-        $carSale = $car->carSale;
+        $stages = [];
+
+        foreach (StageFields::RELATIONS as $stage => $relation) {
+            $stages[$stage] = self::values($car->{$relation});
+        }
 
         return CarState::make([
-            'car' => $car->only(self::CAR_FIELDS),
-            'stages' => [
-                S::CAR_SALE => $carSale?->only([
-                    'vehicle_check', 'import_rule', 'inspection_required', 'accessories_required',
-                    'customer_approval', 'proforma_invoice', 'auction_payment', 'car_purchased',
-                ]) ?? [],
-            ],
+            'car' => self::values($car, self::CAR_FIELDS),
+            'stages' => $stages,
         ]);
+    }
+
+    /**
+     * A row's values as the rules compare them: booleans as booleans,
+     * dates as Y-m-d.
+     *
+     * @param  list<string>|null  $columns  defaults to the model's fillable columns
+     * @return array<string, mixed>
+     */
+    public static function values(?Model $row, ?array $columns = null): array
+    {
+        if ($row === null) {
+            return [];
+        }
+
+        $values = [];
+
+        foreach ($columns ?? $row->getFillable() as $column) {
+            $value = $row->getAttribute($column);
+            $values[$column] = $value instanceof DateTimeInterface ? $value->format('Y-m-d') : $value;
+        }
+
+        return $values;
     }
 }

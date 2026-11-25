@@ -23,6 +23,7 @@ import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
 import StageSummary from '@/components/car/StageSummary.vue';
+import StageWorkFields from '@/components/car/StageWorkFields.vue';
 import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { useCarDrawer } from '@/composables/useCarDrawer';
@@ -314,6 +315,13 @@ const iconButton =
                             :stage="selectedStage"
                             :report="selectedReport"
                             :current="car.stage"
+                        />
+                        <StageWorkFields
+                            :car-id="car.id"
+                            :stage="selected"
+                            :fields="car.fields[selected] ?? []"
+                            :report="selectedReport"
+                            :japan-side-complete="car.japanSideComplete"
                         />
                     </template>
                     <CarDetailsTab

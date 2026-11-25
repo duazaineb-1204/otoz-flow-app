@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\StageFieldController;
+use App\Services\Flow\StageFields;
 use Illuminate\Support\Facades\Route;
 
 // No public landing page: signed-in users go to the dashboard, others to login.
@@ -29,6 +31,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // The car drawer opens on any page with ?car=<id> (shared prop `drawer`).
     Route::patch('cars/{car}/identity', [CarController::class, 'updateIdentity'])->name('cars.identity');
+
+    // One stage field at a time: { field, value } (StageFields).
+    Route::patch('cars/{car}/stages/{stage}', [StageFieldController::class, 'update'])
+        ->whereIn('stage', array_keys(StageFields::definitions()))
+        ->middleware('throttle:120,1')
+        ->name('cars.stages.update');
 });
 
 require __DIR__.'/settings.php';

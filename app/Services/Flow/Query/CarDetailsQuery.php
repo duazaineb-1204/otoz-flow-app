@@ -4,6 +4,7 @@ namespace App\Services\Flow\Query;
 
 use App\Models\Car;
 use App\Services\Flow\CarStateBuilder;
+use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
 use App\Support\StageCatalog;
 use App\Support\WorkingDays;
@@ -27,7 +28,8 @@ final class CarDetailsQuery
             'yard:id,name', 'shippingAgent:id,name', 'owner:id,name', 'accessories:id,car_id,accessory',
         ]);
 
-        $rules = StageRules::for(CarStateBuilder::for($car));
+        $state = CarStateBuilder::for($car);
+        $rules = StageRules::for($state);
         $stage = StageCatalog::get($rules->currentStage() ?? StageCatalog::COMPLETED);
         $days = WorkingDays::between($car->stage_entered_at ?? $car->created_at, now());
 
@@ -42,6 +44,9 @@ final class CarDetailsQuery
             'target' => $stage->targetWorkingDays,
             'late' => $days > $stage->targetWorkingDays,
             'report' => $rules->report(),
+            'japanSideComplete' => $rules->japanSideComplete(),
+            // Each stage's fields with value, choices, visibility and lock.
+            'fields' => StageFields::forCar($car, $rules, $state),
 
             'vehicle' => [
                 'year' => $car->registration_year,

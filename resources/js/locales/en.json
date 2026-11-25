@@ -279,7 +279,11 @@
             "shipping_agent_id": "Shipping partner",
             "purchase_source": "Purchase source",
             "has_shaken": "Has shaken",
-            "yard_id": "Yard"
+            "yard_id": "Yard",
+            "car_model_id": "Model",
+            "lot_no": "Lot no.",
+            "pos_no": "POS no.",
+            "load_port_id": "Port of loading"
         },
         "car_sale": {
             "vehicle_check": "Vehicle check",
@@ -288,7 +292,8 @@
             "accessories_required": "Accessories required",
             "customer_approval": "Customer approval",
             "auction_payment": "Auction payment",
-            "car_purchased": "Car purchased"
+            "car_purchased": "Car purchased",
+            "proforma_invoice": "Proforma invoice"
         },
         "inland": {
             "company_id": "Inland company",
@@ -303,7 +308,11 @@
             "ec_expiry_date": "EC expiry date",
             "share_ec": "EC shared with buyer",
             "english_ec": "English EC prepared",
-            "in_land_transport": "Inland transport"
+            "in_land_transport": "Inland transport",
+            "insurance_status": "Insurance status",
+            "insurer": "Insurance company",
+            "refund_amount": "Refund amount",
+            "application_id": "Application ID"
         },
         "insp_ship": {
             "apply_inspection": "Apply for inspection",
@@ -318,7 +327,8 @@
             "re_inspection_requested": "Re-inspection requested",
             "re_inspection_cost": "Re-inspection cost",
             "re_inspection_date": "Re-inspection date",
-            "re_inspection_result": "Re-inspection result"
+            "re_inspection_result": "Re-inspection result",
+            "ic_validity_months": "IC valid for"
         },
         "forwarder": {
             "request_consignee_detail": "Consignee details requested",
@@ -334,17 +344,22 @@
             "etd": "ETD",
             "eta": "ETA",
             "car_boarded": "Car boarded",
-            "export_document": "Export document received"
+            "export_document": "Export document received",
+            "consignee_id": "Consignee ID",
+            "company_name": "Company name",
+            "bl_copy_issue_date": "Copy BL issue date"
         },
         "finance": {
             "share_final_invoice": "Final invoice shared",
             "payment_status": "Fully paid",
-            "send_docs_approval": "Send-docs approval"
+            "send_docs_approval": "Send-docs approval",
+            "payment_percentage": "Paid (%)"
         },
         "bl_release": {
             "bl_dispatch_method": "BL dispatch method",
             "bl_delivery_status": "Delivery status",
-            "bl_courier_tracking_id": "Courier tracking ID"
+            "bl_courier_tracking_id": "Courier tracking ID",
+            "dispatch_date": "Dispatch date"
         },
         "dispatch": {
             "export_certificate": "Dispatch the Export Certificate",
@@ -361,7 +376,8 @@
         "completed": {
             "recycle_fee": "Recycle fee",
             "recycle_app_date": "Recycle application date",
-            "recycle_payment_received": "Recycle payment received"
+            "recycle_payment_received": "Recycle payment received",
+            "recycle_app_status": "Recycle application status"
         }
     },
     "docs": {
@@ -474,8 +490,7 @@
             "ready": "Everything is filled. Mark {stage} as completed to move on.",
             "blockedBy": "Blocked:",
             "documents": "Expected documents (they do not block completion):",
-            "progress": "{done} of {total} done",
-            "editingSoon": "Editing stage fields and marking stages completed come in the next steps."
+            "progress": "{done} of {total} done"
         },
         "details": {
             "title": "Details",
@@ -518,5 +533,81 @@
         },
         "identitySaved": "Saved {folder}.",
         "comingSoon": "Coming in a later step"
+    },
+    "opt": {
+        "yes": "Yes",
+        "no": "No",
+        "same_match": "No, but found a same match",
+        "pending": "Pending",
+        "verified": "Verified",
+        "issues_found": "Issues found",
+        "sent": "Sent",
+        "not_sent": "Not sent",
+        "invoice_paid": "Invoice paid",
+        "shared": "Shared",
+        "not_shared": "Not shared",
+        "done": "Done",
+        "not_yet": "Not yet",
+        "no_need": "No need",
+        "in_progress": "In progress",
+        "claimed": "Claimed",
+        "cancelled": "Cancelled",
+        "pass": "Pass",
+        "failed": "Failed",
+        "requested": "Requested",
+        "confirmed": "Confirmed",
+        "email_sent": "Email sent",
+        "waiting": "Waiting for response",
+        "provided": "Provided",
+        "received": "Received",
+        "not_received": "Not received",
+        "approved": "Approved",
+        "correction_needed": "Correction needed",
+        "not_paid": "Not paid",
+        "partially_paid": "Partially paid",
+        "fully_paid": "Fully paid",
+        "courier": "Courier",
+        "email_whatsapp": "Email / WhatsApp",
+        "surrender": "Surrender",
+        "dispatched": "Dispatched",
+        "delivered": "Delivered",
+        "surrendered": "Surrendered",
+        "not_started": "Not started",
+        "submitted": "Submitted",
+        "completed": "Completed"
+    },
+    "stageWork": {
+        "groups": {
+            "jp": "Japan team",
+            "pk": "Pakistan team",
+            "insurance": "Insurance (optional)"
+        },
+        "pkLocked": "Opens when the Japan side is done",
+        "required": "Required",
+        "alreadyFilled": "Already filled ({count})",
+        "hiddenNote": "{count} fields do not apply right now and are hidden.",
+        "choose": "Select…",
+        "months": "{count} month | {count} months",
+        "yes": "Yes",
+        "no": "No",
+        "ticked": "Yes",
+        "notTicked": "Not yet",
+        "identityHint": "Change with Edit identity",
+        "saving": "Saving…",
+        "noFields": {
+            "inland": "Inland is worked from its request panel (inland company, arrival at the yard), which comes in a later step.",
+            "docs_dispatch": "Docs Dispatch is filled from dispatch records, which come in a later step."
+        },
+        "completeSoon": "Marking the stage completed comes in the next step.",
+        "locks": {
+            "car_closed": "This car is closed, so its stages can no longer change.",
+            "identity": "Change this with Edit identity.",
+            "stage_done": "Completed. Ask an admin to reopen it to change it.",
+            "stage_locked": "Not open yet. Complete the current stage first.",
+            "stage_skipped": "This stage does not apply to this car.",
+            "not_fully_paid": "BL Release opens once Finance is fully paid.",
+            "japan_side_first": "Opens once the Japan side is done.",
+            "hidden": "Does not apply right now."
+        }
     }
 }
