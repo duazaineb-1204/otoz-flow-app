@@ -45,6 +45,8 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                // The bell's badge.
+                'unreadAlerts' => fn () => $request->user()?->unreadNotifications()->count() ?? 0,
                 'can' => [
                     'manageTeam' => (bool) $request->user()?->can('viewAny', Invitation::class),
                     'manageLookups' => (bool) $request->user()?->can('manage-lookups'),

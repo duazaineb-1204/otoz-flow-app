@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Link, usePage } from '@inertiajs/vue3';
 import { Bell, Menu, Moon, Search, Sun } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -6,6 +7,7 @@ import SegmentedControl from '@/components/flow/SegmentedControl.vue';
 import NewMenu from '@/components/shell/NewMenu.vue';
 import { usePreferences } from '@/composables/usePreferences';
 import type { Locale } from '@/i18n';
+import { alerts } from '@/routes';
 
 /**
  * Top bar (design `.top`). Search and the bell arrive with the command
@@ -21,6 +23,10 @@ const props = defineProps<{
 const emit = defineEmits<{ toggleMenu: [] }>();
 
 const { t } = useI18n();
+const page = usePage();
+const unread = computed(
+    () => (page.props.auth.unreadAlerts as number | undefined) ?? 0,
+);
 const { locale, setLocale, resolvedTheme, setTheme } = usePreferences();
 
 const language = computed<Locale>({
@@ -113,14 +119,18 @@ const iconButton =
             <Moon v-else class="size-5" />
         </button>
 
-        <button
-            type="button"
-            disabled
-            :class="iconButton"
+        <Link
+            :href="alerts()"
+            :class="[iconButton, 'relative']"
             :aria-label="t('shell.notifications')"
-            :title="t('shell.comingSoon')"
+            data-test="bell"
         >
             <Bell class="size-5" />
-        </button>
+            <span
+                v-if="unread > 0"
+                class="absolute top-1 right-1 grid min-w-4 place-items-center rounded-full bg-bad px-1 text-[10px] leading-4 font-bold text-white tabular-nums"
+                >{{ unread > 99 ? '99+' : unread }}</span
+            >
+        </Link>
     </header>
 </template>

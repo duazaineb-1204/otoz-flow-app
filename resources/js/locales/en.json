@@ -73,7 +73,8 @@
         "look": "Language & look",
         "team": "Team access",
         "description": "Your profile, how you sign in, and how Flow looks for you.",
-        "lists": "Lists"
+        "lists": "Lists",
+        "alerts": "Alerts"
     },
     "lists": {
         "title": "Lists",
@@ -1094,6 +1095,83 @@
             "created": "Task {number} sent.",
             "completed": "Task {number} completed.",
             "deleted": "Task {number} deleted."
+        }
+    },
+    "alerts": {
+        "subtitle": "Everyone gets every alert; filter to what matters to you. Alarms are checked every 15 minutes.",
+        "readAll": "Mark all read",
+        "settings": "Alert settings",
+        "empty": "No alerts in this filter.",
+        "unread": "Unread",
+        "open": "Open",
+        "reply": "Reply",
+        "filters": {
+            "all": "All",
+            "unread": "Unread",
+            "action": "Needs action",
+            "mention": "Mentions",
+            "deadline": "Deadlines",
+            "stage": "Stage changes"
+        },
+        "levels": {
+            "critical": "Critical",
+            "warning": "Warning",
+            "info": "Information",
+            "success": "Success"
+        },
+        "certificates": {
+            "ec": "Export Certificate",
+            "ic": "Inspection Certificate"
+        },
+        "names": {
+            "auction_sheet_missing": "Auction sheet",
+            "auction_invoice_missing": "Auction invoice",
+            "auction_invoice_payment": "Auction payment",
+            "inland_request_missing": "Inland request",
+            "inland_reply": "Inland reply",
+            "yard_photos": "Yard photos",
+            "consignee_missing": "Consignee missing",
+            "certificate_expiry": "Certificate expiry",
+            "document_receipt": "Document receipt",
+            "missing_documents": "Missing documents",
+            "important_documents": "Important document",
+            "task_deadline": "Task deadline",
+            "task_assigned": "New task",
+            "mention": "Mentioned you",
+            "stage_completed": "Stage completed"
+        },
+        "types": {
+            "auction_sheet_missing": "The auction sheet is still missing (12 h after purchase).",
+            "auction_invoice_missing": "The auction invoice is still missing (24 h after purchase).",
+            "auction_invoice_payment": "The auction invoice is not paid yet.",
+            "inland_request_missing": "No inland request yet. Choose a company and send it.",
+            "inland_reply": "No reply from {company} for 24 hours. Record the reply or choose another company.",
+            "yard_photos": "No yard photos {days} working days after arrival.",
+            "consignee_missing": "Consignee details are still missing. Ask the dealer.",
+            "certificate_expiry": "{certificate} expires in {days} days.",
+            "document_receipt": "Did the customer receive the courier dispatch {tracking}?",
+            "missing_documents": "{stage} was completed without: {documents}.",
+            "important_documents": "Important document missing: {document}.",
+            "task_deadline": "{number} · {title}: due in {days} day(s).",
+            "task_assigned": "{user} assigned you {number}: {title}",
+            "mention": "{user}: {text}",
+            "stage_completed": "{user} completed {stage}."
+        },
+        "settingsNote": "Choose which alerts reach you.",
+        "emailNote": "Email follows the same choices: critical alerts are also emailed. Alarm rules are the same for everyone.",
+        "prefs": {
+            "critical": {
+                "title": "Critical and warning alarms",
+                "description": "Missing documents and photos, expiring certificates, late replies."
+            },
+            "mentions": {
+                "title": "Mentions and tasks",
+                "description": "When someone @mentions you or assigns you an Intercom task."
+            },
+            "success": {
+                "title": "Success messages",
+                "description": "Stage completed, fully paid, approvals."
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlertController;
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\BoardController;
 use App\Http\Controllers\CarController;
@@ -50,6 +51,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Alerts: the page, mark read, and each person's alert settings.
+    Route::get('alerts', [AlertController::class, 'index'])->name('alerts');
+    Route::post('alerts/read-all', [AlertController::class, 'readAll'])->name('alerts.read-all');
+    Route::post('alerts/{alert}/read', [AlertController::class, 'read'])->whereUuid('alert')->name('alerts.read');
+    Route::get('settings/alerts', [AlertController::class, 'settings'])->name('alerts.settings');
+    Route::patch('settings/alerts', [AlertController::class, 'updateSettings'])->name('alerts.settings.update');
 
     // Intercom tasks.
     Route::get('intercom', [TaskController::class, 'index'])->name('intercom');

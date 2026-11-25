@@ -64,6 +64,9 @@ return [
     */
     'late_after_working_days' => (int) env('FLOW_LATE_AFTER_WORKING_DAYS', 3),
 
+    // Email safety: outside production all email goes to this address (or the log).
+    'mail_safe_to' => env('FLOW_MAIL_SAFE_TO'),
+
     // Certificate expiry (EC, IC): reminders this many days before (PLAN.md 4.5).
     'certificate_expiry' => [
         'reminder_days' => [7, 5, 3, 2, 1],

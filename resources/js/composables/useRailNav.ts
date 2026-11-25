@@ -14,7 +14,7 @@ import {
     Sparkles,
     Users,
 } from 'lucide-vue-next';
-import { board, dashboard, intercom } from '@/routes';
+import { alerts, board, dashboard, intercom } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
 import type { RailGroup } from '@/types';
 
@@ -79,7 +79,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'alerts',
                     labelKey: 'nav.alerts',
                     icon: Bell,
-                    href: null,
+                    href: alerts(),
                 },
                 {
                     key: 'analytics',

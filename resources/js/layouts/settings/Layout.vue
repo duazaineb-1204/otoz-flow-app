@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import PageHeader from '@/components/flow/PageHeader.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
+import { settings as alertSettings } from '@/routes/alerts';
 import { edit as editAppearance } from '@/routes/appearance';
 import { index as lookupsIndex } from '@/routes/lookups';
 import { edit as editProfile } from '@/routes/profile';
@@ -25,6 +26,7 @@ const tabs = computed<NavItem[]>(() => [
     { title: t('settings.profile'), href: editProfile() },
     { title: t('settings.security'), href: editSecurity() },
     { title: t('settings.look'), href: editAppearance() },
+    { title: t('settings.alerts'), href: alertSettings() },
     ...(page.props.auth.can.manageTeam
         ? [{ title: t('settings.team'), href: teamIndex() }]
         : []),

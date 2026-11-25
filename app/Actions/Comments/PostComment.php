@@ -6,6 +6,8 @@ use App\Models\ActivityLog;
 use App\Models\Car;
 use App\Models\Comment;
 use App\Models\User;
+use App\Notifications\FlowAlert;
+use App\Support\Alerts;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -39,6 +41,10 @@ class PostComment
 
             $mentioned = self::mentioned($body)->reject(fn (User $u) => $u->is($user));
             $comment->mentions()->sync($mentioned->pluck('id'));
+
+            Alerts::send('mention', FlowAlert::INFO, 'mention', $car->id, $car->folder_no, [
+                'user' => $user->name, 'text' => mb_strimwidth($body, 0, 140, '…'),
+            ], $mentioned);
 
             $car->activityLogs()->create([
                 'user_id' => $user->id,

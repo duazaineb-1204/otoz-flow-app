@@ -34,6 +34,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'two_factor_confirmed_at' => 'datetime',
             'is_admin' => 'boolean',
             'deactivated_at' => 'datetime',
+            'alert_preferences' => 'array',
         ];
     }
 

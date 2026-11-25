@@ -2,6 +2,7 @@
 
 use App\Actions\Inland\InlandRequests;
 use App\Models\Car;
+use App\Services\Flow\AlarmEngine;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -31,3 +32,10 @@ Artisan::command('flow:process-archives', function () {
 })->purpose('Stamp the archive date on closed cars that have none');
 
 Schedule::command('flow:process-archives')->everyFifteenMinutes()->withoutOverlapping();
+
+// Alarms (PLAN.md 4.5): every alarm worked out again; each milestone alerts once.
+Artisan::command('flow:process-alarms', function () {
+    $this->info(AlarmEngine::process().' alert(s) sent.');
+})->purpose('Check every alarm and send the alerts that are due');
+
+Schedule::command('flow:process-alarms')->everyFifteenMinutes()->withoutOverlapping();

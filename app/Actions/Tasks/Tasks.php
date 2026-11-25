@@ -5,6 +5,8 @@ namespace App\Actions\Tasks;
 use App\Models\Task;
 use App\Models\TaskAssignee;
 use App\Models\User;
+use App\Notifications\FlowAlert;
+use App\Support\Alerts;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -44,6 +46,10 @@ class Tasks
             }
 
             $task->events()->create(['user_id' => $user->id, 'event' => 'created']);
+
+            Alerts::send('task_assigned', FlowAlert::INFO, 'task', $task->car_id, $task->car?->folder_no, [
+                'user' => $user->name, 'number' => $task->number(), 'title' => $task->title,
+            ], Alerts::users(array_values(array_unique($input['assignees']))), except: $user);
 
             return $task;
         });

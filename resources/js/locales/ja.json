@@ -73,7 +73,8 @@
         "look": "言語と表示",
         "team": "チームアクセス",
         "description": "プロフィール、ログイン方法、表示設定を管理します。",
-        "lists": "リスト"
+        "lists": "リスト",
+        "alerts": "アラート"
     },
     "lists": {
         "title": "リスト",
@@ -1094,6 +1095,83 @@
             "created": "タスク{number}を送信しました。",
             "completed": "タスク{number}を完了しました。",
             "deleted": "タスク{number}を削除しました。"
+        }
+    },
+    "alerts": {
+        "subtitle": "すべてのアラートが全員に届きます。必要なものに絞り込んでください。アラームは15分ごとに確認されます。",
+        "readAll": "すべて既読にする",
+        "settings": "アラート設定",
+        "empty": "この条件のアラートはありません。",
+        "unread": "未読",
+        "open": "開く",
+        "reply": "返信",
+        "filters": {
+            "all": "すべて",
+            "unread": "未読",
+            "action": "要対応",
+            "mention": "メンション",
+            "deadline": "期限",
+            "stage": "ステージ変更"
+        },
+        "levels": {
+            "critical": "重大",
+            "warning": "警告",
+            "info": "お知らせ",
+            "success": "成功"
+        },
+        "certificates": {
+            "ec": "輸出抹消証明書",
+            "ic": "検査証明書"
+        },
+        "names": {
+            "auction_sheet_missing": "オークションシート",
+            "auction_invoice_missing": "オークション請求書",
+            "auction_invoice_payment": "オークション支払い",
+            "inland_request_missing": "陸送依頼",
+            "inland_reply": "陸送の返信",
+            "yard_photos": "ヤード写真",
+            "consignee_missing": "荷受人未登録",
+            "certificate_expiry": "証明書の期限",
+            "document_receipt": "書類の受領",
+            "missing_documents": "書類不足",
+            "important_documents": "重要書類",
+            "task_deadline": "タスク期限",
+            "task_assigned": "新しいタスク",
+            "mention": "メンション",
+            "stage_completed": "ステージ完了"
+        },
+        "types": {
+            "auction_sheet_missing": "オークションシートがまだありません（購入から12時間）。",
+            "auction_invoice_missing": "オークション請求書がまだありません（購入から24時間）。",
+            "auction_invoice_payment": "オークション請求書がまだ支払われていません。",
+            "inland_request_missing": "陸送依頼がまだありません。会社を選んで送ってください。",
+            "inland_reply": "{company}から24時間返信がありません。返信を記録するか別の会社を選んでください。",
+            "yard_photos": "到着から{days}営業日、ヤード写真がありません。",
+            "consignee_missing": "荷受人情報がまだありません。ディーラーに確認してください。",
+            "certificate_expiry": "{certificate}の期限まであと{days}日です。",
+            "document_receipt": "クーリエ発送{tracking}は顧客に届きましたか？",
+            "missing_documents": "{stage}が書類なしで完了しました: {documents}。",
+            "important_documents": "重要書類がありません: {document}。",
+            "task_deadline": "{number} · {title}: 期限まで{days}日。",
+            "task_assigned": "{user}が{number}を割り当てました: {title}",
+            "mention": "{user}: {text}",
+            "stage_completed": "{user}が{stage}を完了しました。"
+        },
+        "settingsNote": "受け取るアラートを選んでください。",
+        "emailNote": "メールも同じ設定に従い、重大なアラートはメールでも届きます。アラームのルールは全員共通です。",
+        "prefs": {
+            "critical": {
+                "title": "重大・警告アラーム",
+                "description": "書類や写真の不足、証明書の期限、返信の遅れ。"
+            },
+            "mentions": {
+                "title": "メンションとタスク",
+                "description": "@メンションされたとき、インターコムのタスクを割り当てられたとき。"
+            },
+            "success": {
+                "title": "成功メッセージ",
+                "description": "ステージ完了、全額入金、承認。"
+            }
         }
     }
 }

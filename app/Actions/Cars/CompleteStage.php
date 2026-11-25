@@ -6,8 +6,10 @@ use App\Models\ActivityLog;
 use App\Models\Car;
 use App\Models\StageHistory;
 use App\Models\User;
+use App\Notifications\FlowAlert;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageRules;
+use App\Support\Alerts;
 use App\Support\StageCatalog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -65,6 +67,10 @@ class CompleteStage
                 'stage' => $stage,
                 'new_value' => $next,
             ]);
+
+            Alerts::send('stage_completed', FlowAlert::SUCCESS, 'stage', $car->id, $car->folder_no, [
+                'stage' => $stage, 'next' => $next, 'user' => $user->name,
+            ], except: $user);
 
             // Through every stage: Fully or Partially Completed (PLAN.md 4.4).
             if ($next === null) {
