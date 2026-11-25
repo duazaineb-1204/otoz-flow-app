@@ -217,6 +217,7 @@ watch(
                                     <input
                                         type="text"
                                         readonly
+                                        :aria-label="t('a11y.setupKey')"
                                         :value="manualSetupKey"
                                         class="h-full w-full bg-background p-3 text-foreground"
                                     />

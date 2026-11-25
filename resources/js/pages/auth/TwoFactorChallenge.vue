@@ -113,6 +113,7 @@ const code = ref<string>('');
                     name="recovery_code"
                     type="text"
                     :placeholder="t('auth.twoFactor.recoveryPlaceholder')"
+                    :aria-label="t('auth.twoFactor.recoveryPlaceholder')"
                     :autofocus="showRecoveryInput"
                     required
                 />

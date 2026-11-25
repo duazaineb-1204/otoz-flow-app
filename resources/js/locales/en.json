@@ -1691,5 +1691,11 @@
             "deactivated": "Access removed.",
             "reactivated": "Access restored."
         }
+    },
+    "a11y": {
+        "currency": "Currency",
+        "setupKey": "Setup key",
+        "useValue": "{field}: which value to use",
+        "skip": "Skip to main content"
     }
 }

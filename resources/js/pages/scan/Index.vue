@@ -244,6 +244,7 @@ const savedText = (key: string) => {
                         v-model="search"
                         class="w-72 max-w-full"
                         :placeholder="t('scan.findCar')"
+                        :aria-label="t('scan.findCar')"
                         @input="find"
                     />
                     <Button variant="secondary" @click="openAddCar">{{
@@ -373,6 +374,7 @@ const savedText = (key: string) => {
                         <td class="py-2 pr-2">
                             <Input
                                 v-model="rows[key].value"
+                                :aria-label="t(fieldLabelKey(key))"
                                 :type="
                                     saved[key]?.type === 'date'
                                         ? 'date'
@@ -407,6 +409,11 @@ const savedText = (key: string) => {
                         <td class="py-2">
                             <select
                                 v-model="rows[key].use"
+                                :aria-label="
+                                    t('a11y.useValue', {
+                                        field: t(fieldLabelKey(key)),
+                                    })
+                                "
                                 class="h-9 rounded-[9px] border border-line-2 bg-surface px-2 text-sm"
                             >
                                 <option value="keep">

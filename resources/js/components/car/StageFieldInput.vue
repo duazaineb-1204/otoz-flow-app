@@ -224,6 +224,7 @@ const edge = computed(() => (props.required ? 'border-bad' : 'border-line-2'));
             />
             <select
                 v-model="money.currency"
+                :aria-label="t('a11y.currency')"
                 :class="[control, 'w-[88px] border-line-2']"
                 :disabled="locked"
                 @change="saveMoney"

@@ -168,6 +168,7 @@ const inputClass =
                     v-model="query"
                     type="search"
                     :placeholder="t('lists.search')"
+                    :aria-label="t('lists.search')"
                     class="pl-9"
                 />
             </label>

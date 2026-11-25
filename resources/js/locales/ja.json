@@ -1691,5 +1691,11 @@
             "deactivated": "アクセス権を削除しました。",
             "reactivated": "アクセス権を復元しました。"
         }
+    },
+    "a11y": {
+        "currency": "通貨",
+        "setupKey": "セットアップキー",
+        "useValue": "{field}：使用する値",
+        "skip": "メインコンテンツへ移動"
     }
 }

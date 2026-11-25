@@ -101,6 +101,11 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
                   : 'grid-cols-[232px_1fr]',
         ]"
     >
+        <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2 focus:text-[13px] focus:font-semibold focus:shadow-card"
+            >{{ t('a11y.skip') }}</a
+        >
         <AppRail
             v-if="showRail"
             :collapsed="collapsed"
