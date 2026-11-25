@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { usePage } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import {
+    Ban,
     Car as CarIcon,
     FileText,
     LayoutGrid,
@@ -20,10 +21,13 @@ import {
 } from 'reka-ui';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import LifecycleController from '@/actions/App/Http/Controllers/LifecycleController';
 import ActivityTab from '@/components/car/ActivityTab.vue';
+import CancelCarDialog from '@/components/car/CancelCarDialog.vue';
 import CarDetailsTab from '@/components/car/CarDetailsTab.vue';
 import CarStepper from '@/components/car/CarStepper.vue';
 import CertificateExpiryBanner from '@/components/car/CertificateExpiryBanner.vue';
+import ClaimsPanel from '@/components/car/ClaimsPanel.vue';
 import CompleteStageDialog from '@/components/car/CompleteStageDialog.vue';
 import DispatchPanel from '@/components/car/DispatchPanel.vue';
 import EditIdentityDialog from '@/components/car/EditIdentityDialog.vue';
@@ -61,6 +65,25 @@ const completeOpen = ref(false);
 const anotherOpen = ref(false);
 const saleOpen = ref(false);
 const dispatchOpen = ref(false);
+const cancelOpen = ref(false);
+const releasing = ref(false);
+
+function release(): void {
+    if (!car.value) {
+        return;
+    }
+
+    releasing.value = true;
+    router.post(
+        LifecycleController.release.url({ car: car.value.id }),
+        {},
+        {
+            preserveScroll: true,
+            preserveState: true,
+            onFinish: () => (releasing.value = false),
+        },
+    );
+}
 const { paymentOpen } = usePaymentDialog();
 
 /** A stage field's value from the drawer payload. */
@@ -104,6 +127,7 @@ const open = computed({
             !anotherOpen.value &&
             !saleOpen.value &&
             !dispatchOpen.value &&
+            !cancelOpen.value &&
             !paymentOpen.value
         ) {
             closeCar();
@@ -229,6 +253,16 @@ const iconButton =
                                 >
                                     {{ t(`drawer.lifecycle.${car.lifecycle}`) }}
                                 </Pill>
+                                <Button
+                                    v-if="car.closing.releasable"
+                                    size="sm"
+                                    variant="secondary"
+                                    :disabled="releasing"
+                                    data-test="release-cancellation"
+                                    @click="release"
+                                >
+                                    {{ t('closing.release') }}
+                                </Button>
                             </div>
                             <DialogDescription
                                 class="mt-[3px] text-[12.5px] text-ink-2"
@@ -362,6 +396,8 @@ const iconButton =
                             :current="car.stage"
                             :editable="car.lifecycle === 'active'"
                             :lifecycle="car.lifecycle"
+                            :cancellable="car.closing.cancellable"
+                            @cancel="cancelOpen = true"
                             @complete="completeOpen = true"
                         />
                         <CertificateExpiryBanner
@@ -379,6 +415,39 @@ const iconButton =
                             />
                             <span>{{ t('stageWork.surrender') }}</span>
                         </div>
+                        <div
+                            v-if="car.closing.cancel"
+                            class="flex items-start gap-2.5 rounded-xl bg-bad-bg px-3.5 py-2.5 text-[12.5px]"
+                            data-test="cancelled-banner"
+                        >
+                            <Ban class="mt-0.5 size-4 shrink-0 text-bad" />
+                            <div>
+                                <b>{{
+                                    t('closing.cancelledAt', {
+                                        stage: car.closing.cancel.stage
+                                            ? t(
+                                                  `stages.${car.closing.cancel.stage}`,
+                                              )
+                                            : '',
+                                    })
+                                }}</b>
+                                {{
+                                    t(
+                                        `closing.reasons.${car.closing.cancel.reason}`,
+                                    )
+                                }}<template v-if="car.closing.cancel.note">
+                                    · {{ car.closing.cancel.note }}</template
+                                >
+                            </div>
+                        </div>
+                        <ClaimsPanel
+                            v-if="
+                                selected === 'completed' && car.closing.claims
+                            "
+                            :car-id="car.id"
+                            :claims="car.closing.claims"
+                            :lifecycle="car.lifecycle"
+                        />
                         <DispatchPanel
                             v-if="selected === 'docs_dispatch' && car.dispatch"
                             :car-id="car.id"
@@ -434,6 +503,14 @@ const iconButton =
 
     <EditIdentityDialog v-if="car" v-model:open="editOpen" :car="car" />
     <CompleteStageDialog v-if="car" v-model:open="completeOpen" :car="car" />
+    <CancelCarDialog
+        v-if="car"
+        v-model:open="cancelOpen"
+        :car-id="car.id"
+        :folder-no="car.folderNo"
+        :reasons="car.closing.cancelReasons"
+        @cancelled="closeCar"
+    />
     <RecordDispatchDialog
         v-if="car?.dispatch"
         v-model:open="dispatchOpen"

@@ -30,4 +30,20 @@ class CarPolicy
     {
         return $user->isActive() && $car->lifecycle_status === Car::LIFECYCLE_ACTIVE;
     }
+
+    /**
+     * Internal claims (and the recycle claim) are worked while the car is
+     * active, and after it is Partially Completed.
+     */
+    public function workClaims(User $user, Car $car): bool
+    {
+        return $user->isActive()
+            && in_array($car->lifecycle_status, [Car::LIFECYCLE_ACTIVE, Car::LIFECYCLE_PARTIAL], true);
+    }
+
+    /** Releasing a cancellation (the action checks the stage). */
+    public function release(User $user, Car $car): bool
+    {
+        return $user->isActive() && $car->lifecycle_status === Car::LIFECYCLE_CANCELLED;
+    }
 }

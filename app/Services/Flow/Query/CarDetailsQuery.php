@@ -2,6 +2,7 @@
 
 namespace App\Services\Flow\Query;
 
+use App\Actions\Cars\UpdateClaim;
 use App\Models\ActivityLog;
 use App\Models\AuctionSite;
 use App\Models\Car;
@@ -17,6 +18,7 @@ use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageFields;
 use App\Services\Flow\StageRules;
 use App\Support\CertificateExpiry;
+use App\Support\InternalClaims;
 use App\Support\StageCatalog;
 use App\Support\WorkingDays;
 
@@ -113,6 +115,7 @@ final class CarDetailsQuery
                 'reason' => $car->inspection_override ? 'override' : 'country',
             ],
             'accessories' => $car->accessories->pluck('accessory')->values(),
+            'closing' => self::closing($car, $rules),
             'inspectionFailure' => self::inspectionFailure($car),
             'dispatch' => self::dispatch($car, $rules),
             // Export Certificate expiry (design banner on Export Cert).
@@ -188,6 +191,35 @@ final class CarDetailsQuery
                 ? Dealer::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
             'auctionSites' => $reauction?->status === ReauctionRecord::STATUS_REQUESTED
                 ? AuctionSite::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']) : [],
+        ];
+    }
+
+    /**
+     * Lifecycle: can the car be cancelled or released, why it was
+     * cancelled, and the internal claims checklist (design "Claims and
+     * fully-completed checklist") once the car reaches Completed.
+     *
+     * @return array<string, mixed>
+     */
+    private static function closing(Car $car, StageRules $rules): array
+    {
+        $atCompleted = $rules->status(StageCatalog::COMPLETED) !== StageRules::STATUS_LOCKED
+            || $car->lifecycle_status !== Car::LIFECYCLE_ACTIVE;
+
+        return [
+            'cancellable' => $car->lifecycle_status === Car::LIFECYCLE_ACTIVE && StageCatalog::isCancellable((int) $car->current_stage),
+            'releasable' => $car->lifecycle_status === Car::LIFECYCLE_CANCELLED
+                && StageCatalog::isCancellable((int) ($car->cancelled_at_stage ?? $car->current_stage)),
+            'cancel' => $car->lifecycle_status !== Car::LIFECYCLE_CANCELLED ? null : [
+                'reason' => $car->cancel_reason,
+                'note' => $car->cancel_note,
+                'at' => $car->cancelled_at?->toIso8601String(),
+                'stage' => $car->cancelled_at_stage === null ? null : StageCatalog::forNumber((int) $car->cancelled_at_stage)->key,
+            ],
+            'cancelReasons' => array_keys(config('flow.cancel_reasons')),
+            'claims' => $atCompleted && $car->lifecycle_status !== Car::LIFECYCLE_CANCELLED
+                ? [...InternalClaims::for($car)->summary(), 'editable' => UpdateClaim::open($car)]
+                : null,
         ];
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Actions\Inspection;
 
+use App\Actions\Cars\Lifecycle;
 use App\Models\ActivityLog;
 use App\Models\Car;
 use App\Models\ReauctionRecord;
@@ -34,6 +35,8 @@ use Illuminate\Validation\ValidationException;
  */
 class InspectionFailure
 {
+    public function __construct(private Lifecycle $lifecycle) {}
+
     public function decide(Car $car, string $decision, User $user): void
     {
         DB::transaction(function () use ($car, $decision, $user) {
@@ -194,15 +197,15 @@ class InspectionFailure
                 'recorded_by' => $user->id,
             ])->save();
 
-            // Sold: out of the flow at stage 9, partially completed, archived.
+            // Sold: out of the flow at stage 9; Partially Completed (or Fully,
+            // once the internal claims are done) and archived.
             $now = now();
             StageHistory::close($car, StageCatalog::INSP_SHIP, $now);
             $car->forceFill([
                 'current_stage' => StageCatalog::get(StageCatalog::COMPLETED)->number,
                 'stage_entered_at' => $now,
-                'lifecycle_status' => Car::LIFECYCLE_PARTIAL,
-                'archived_at' => $now,
             ])->save();
+            $this->lifecycle->refresh($car, $user);
 
             $this->log($car, $user, 'inspection.sold', $record->profit_loss === null
                 ? null

@@ -668,7 +668,14 @@
             "sent": "{user}が{documents}を{method}で発送",
             "received": "{user}が{documents}の到着を記録",
             "not_received": "{user}が{documents}の未着を記録"
-        }
+        },
+        "lifecycle": {
+            "cancelled": "{user}が車両をキャンセル: {reason}{note}",
+            "released": "{user}がキャンセルを解除",
+            "status": "車両は「{status}」になりました"
+        },
+        "claim": "{user}が{claim}を「{status}」に設定",
+        "claimCleared": "{user}が{claim}をクリア"
     },
     "inland": {
         "title": "陸送依頼",
@@ -863,5 +870,44 @@
             "not_received": "{folder}を未着にしました。5日後にもう一度確認します。"
         },
         "separator": "、"
+    },
+    "closing": {
+        "title": "請求と完了チェックリスト",
+        "cancel": "車両をキャンセル",
+        "keep": "キャンセルしない",
+        "cancelTitle": "{folder}をキャンセルしますか？",
+        "cancelNote": "車両購入からフォワーダーまでキャンセルできます。車両は結果 → キャンセルに移り、後でキャンセルを解除できます。",
+        "reason": "理由（必須）",
+        "note": "備考",
+        "cancelDocument": "キャンセル書類があれば「書類」タブからアップロードしてください。",
+        "cancelledAt": "{stage}でキャンセル:",
+        "release": "キャンセルを解除",
+        "reasons": {
+            "customer_withdrew": "顧客が取り下げ",
+            "auction_payment_failed": "オークション支払いの失敗",
+            "import_rule_not_met": "輸入規制を満たさない",
+            "duplicate_folder": "フォルダーの重複"
+        },
+        "claim": {
+            "recycle": "リサイクル請求",
+            "delay": "遅延請求",
+            "rebate": "リベート請求",
+            "shaken": "車検還付請求"
+        },
+        "status": {
+            "pending": "保留中",
+            "received": "受領済み",
+            "claimed": "請求済み",
+            "completed": "完了",
+            "not_applicable": "該当なし"
+        },
+        "noShaken": "車検還付請求なし: この車両には車検がありません。",
+        "stillOpen": "完全完了の前に残っている請求:",
+        "allClosed": "すべての請求が完了しました。このステージを完了すると車両は「完全完了」になります。",
+        "toast": {
+            "cancelled": "{folder}をキャンセルしました。",
+            "released": "{folder}をボードに戻しました。"
+        },
+        "fullyCompleted": "すべての請求が完了しました。車両は「完全完了」です。"
     }
 }

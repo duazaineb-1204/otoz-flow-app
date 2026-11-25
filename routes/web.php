@@ -6,6 +6,7 @@ use App\Http\Controllers\CarController;
 use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
+use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\StageFieldController;
 use App\Services\Flow\StageFields;
@@ -46,6 +47,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->whereIn('stage', StageCatalog::keys())
         ->middleware('throttle:30,1')
         ->name('cars.stages.complete');
+
+    // Lifecycle: cancel (Car Sale to Forwarder), release, internal claims.
+    Route::middleware('throttle:30,1')->group(function () {
+        Route::post('cars/{car}/cancel', [LifecycleController::class, 'cancel'])->name('cars.cancel');
+        Route::post('cars/{car}/release', [LifecycleController::class, 'release'])->name('cars.release');
+        Route::patch('cars/{car}/claims', [LifecycleController::class, 'claim'])->name('cars.claims');
+    });
 
     // Docs Dispatch: record a dispatch, then whether it arrived.
     Route::middleware('throttle:30,1')->scopeBindings()->group(function () {

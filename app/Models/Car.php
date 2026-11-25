@@ -35,6 +35,14 @@ class Car extends Model
     /** At Completed with claims still open, or sold at re-auction (PLAN.md 4.4). */
     public const LIFECYCLE_PARTIAL = 'partially_completed';
 
+    /** Through every stage with every internal claim done. */
+    public const LIFECYCLE_FULLY = 'fully_completed';
+
+    public const LIFECYCLE_CANCELLED = 'cancelled';
+
+    /** Internal claims columns (worked on the Completed stage). */
+    public const CLAIMS = ['delay', 'rebate', 'shaken'];
+
     /**
      * @return array<string, string>
      */

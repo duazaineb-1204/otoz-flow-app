@@ -26,7 +26,10 @@ class UpdateStageFieldRequest extends FormRequest
 
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->route('car'));
+        // Completed's claims stay open on a Partially Completed car.
+        $ability = $this->route('stage') === StageCatalog::COMPLETED ? 'workClaims' : 'update';
+
+        return $this->user()->can($ability, $this->route('car'));
     }
 
     /**

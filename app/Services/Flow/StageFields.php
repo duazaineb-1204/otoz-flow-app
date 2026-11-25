@@ -111,7 +111,10 @@ final class StageFields
     public static function lockReason(array $field, string $stage, Car $car, StageRules $rules, CarState $state): ?string
     {
         return match (true) {
-            $car->lifecycle_status !== Car::LIFECYCLE_ACTIVE => 'car_closed',
+            // Closed cars are read-only, except the recycle claim of a car sold
+            // at re-auction, which still closes at Completed (Partially Completed).
+            $car->lifecycle_status !== Car::LIFECYCLE_ACTIVE
+                && ! ($car->lifecycle_status === Car::LIFECYCLE_PARTIAL && $stage === S::COMPLETED) => 'car_closed',
             $field['type'] === 'identity' => 'identity',
             $rules->status($stage) !== StageRules::STATUS_CURRENT => 'stage_'.$rules->status($stage),
             // Open, but only through "Set by hand" (the reason is required).

@@ -34,6 +34,12 @@ class ActivityLog extends Model
     /** Docs Dispatch: sent (value: method) or receipt (value: status); `message` lists the documents. */
     public const TYPE_DISPATCH = 'dispatch';
 
+    /** Cancelled (value: reason, message: note), released, or the lifecycle status changing. */
+    public const TYPE_LIFECYCLE = 'lifecycle';
+
+    /** An internal claim's status (field: claim.delay / rebate / shaken). */
+    public const TYPE_CLAIM = 'claim';
+
     /**
      * @return array<string, string>
      */

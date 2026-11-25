@@ -668,7 +668,14 @@
             "sent": "{user} dispatched {documents} by {method}",
             "received": "{user} recorded that {documents} arrived",
             "not_received": "{user} recorded that {documents} did not arrive"
-        }
+        },
+        "lifecycle": {
+            "cancelled": "{user} cancelled the car: {reason}{note}",
+            "released": "{user} released the cancellation",
+            "status": "The car is now {status}"
+        },
+        "claim": "{user} set the {claim} to {status}",
+        "claimCleared": "{user} cleared the {claim}"
     },
     "inland": {
         "title": "Inland request",
@@ -863,5 +870,44 @@
             "not_received": "Marked as not received for {folder}. Flow asks again in 5 days."
         },
         "separator": ", "
+    },
+    "closing": {
+        "title": "Claims and fully-completed checklist",
+        "cancel": "Cancel car",
+        "keep": "Keep the car",
+        "cancelTitle": "Cancel {folder}?",
+        "cancelNote": "Allowed from Car Sale to Forwarder. The car moves to Outcomes → Cancelled and the cancellation can be released later.",
+        "reason": "Reason (required)",
+        "note": "Note",
+        "cancelDocument": "Upload a cancellation document from the Documents tab if there is one.",
+        "cancelledAt": "Cancelled at {stage}:",
+        "release": "Release cancellation",
+        "reasons": {
+            "customer_withdrew": "Customer withdrew",
+            "auction_payment_failed": "Auction payment failed",
+            "import_rule_not_met": "Import rule not met",
+            "duplicate_folder": "Duplicate folder"
+        },
+        "claim": {
+            "recycle": "Recycle claim",
+            "delay": "Delay claim",
+            "rebate": "Rebate claim",
+            "shaken": "Shaken claim"
+        },
+        "status": {
+            "pending": "Pending",
+            "received": "Received",
+            "claimed": "Claimed",
+            "completed": "Completed",
+            "not_applicable": "Not applicable"
+        },
+        "noShaken": "No shaken claim: this car had no shaken.",
+        "stillOpen": "Still open before Fully Completed:",
+        "allClosed": "Every claim is closed. Completing this stage makes the car Fully Completed.",
+        "toast": {
+            "cancelled": "{folder} cancelled.",
+            "released": "{folder} is back on the board."
+        },
+        "fullyCompleted": "Every claim is closed. The car is Fully Completed."
     }
 }

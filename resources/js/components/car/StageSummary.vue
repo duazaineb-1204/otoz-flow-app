@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleCheck, Lock } from 'lucide-vue-next';
+import { Ban, CircleCheck, Lock } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,11 @@ const props = defineProps<{
     editable: boolean;
     /** A closed car (cancelled, completed, re-auctioned) has nothing to do. */
     lifecycle: string;
+    /** Car Sale to Forwarder: the car can be cancelled from here. */
+    cancellable?: boolean;
 }>();
 
-const emit = defineEmits<{ complete: [] }>();
+const emit = defineEmits<{ complete: []; cancel: [] }>();
 
 const { t } = useI18n();
 
@@ -159,7 +161,10 @@ const label = (key: string) => {
                 </span>
             </div>
 
-            <div v-if="report.status === 'current' && editable">
+            <div
+                v-if="report.status === 'current' && editable"
+                class="flex flex-wrap items-center gap-2"
+            >
                 <Button
                     :disabled="!report.canComplete"
                     data-test="mark-completed"
@@ -167,6 +172,17 @@ const label = (key: string) => {
                 >
                     <CircleCheck class="size-4" />
                     {{ t('complete.button', { stage: name }) }}
+                </Button>
+                <Button
+                    v-if="cancellable"
+                    size="sm"
+                    variant="ghost"
+                    class="ml-auto text-bad hover:text-bad"
+                    data-test="cancel-car"
+                    @click="emit('cancel')"
+                >
+                    <Ban class="size-[14px]" />
+                    {{ t('closing.cancel') }}
                 </Button>
             </div>
         </template>

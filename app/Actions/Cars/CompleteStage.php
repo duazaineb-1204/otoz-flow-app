@@ -22,6 +22,8 @@ use Illuminate\Validation\ValidationException;
  */
 class CompleteStage
 {
+    public function __construct(private Lifecycle $lifecycle) {}
+
     public function handle(Car $car, string $stage, User $user): ?string
     {
         return DB::transaction(function () use ($car, $stage, $user) {
@@ -63,6 +65,11 @@ class CompleteStage
                 'stage' => $stage,
                 'new_value' => $next,
             ]);
+
+            // Through every stage: Fully or Partially Completed (PLAN.md 4.4).
+            if ($next === null) {
+                $this->lifecycle->refresh($car, $user);
+            }
 
             return $next;
         });

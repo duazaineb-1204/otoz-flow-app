@@ -66,7 +66,9 @@ const missing = computed(() => new Set(props.report.missing));
                     :car-id="carId"
                     :stage="stage"
                     :field="field"
-                    :required="missing.has(field.key)"
+                    :required="
+                        missing.has(field.key) && field.lock !== 'car_closed'
+                    "
                 />
             </div>
         </div>

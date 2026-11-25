@@ -32,13 +32,17 @@ export function filterActivity(
                 e.type === 'created' ||
                 e.type === 'inland' ||
                 e.type === 'inspection' ||
-                e.type === 'dispatch',
+                e.type === 'dispatch' ||
+                e.type === 'lifecycle',
         );
     }
 
     if (filter === 'fields') {
         return entries.filter(
-            (e) => e.type === 'field' || e.type === 'payment',
+            (e) =>
+                e.type === 'field' ||
+                e.type === 'payment' ||
+                e.type === 'claim',
         );
     }
 
@@ -107,6 +111,40 @@ export function activityText(
                 method: t(`dispatch.methods.${entry.new}`),
             },
         );
+    }
+
+    // Cancelled (reason, note), released, or the lifecycle status changing.
+    if (entry.type === 'lifecycle') {
+        if (entry.field === 'lifecycle.cancelled') {
+            return t('activity.lifecycle.cancelled', {
+                user,
+                reason: t(`closing.reasons.${entry.new}`),
+                note: entry.message ? ` · ${entry.message}` : '',
+            });
+        }
+
+        if (entry.field === 'lifecycle.released') {
+            return t('activity.lifecycle.released', { user });
+        }
+
+        return t('activity.lifecycle.status', {
+            status: t(`drawer.lifecycle.${entry.new}`),
+        });
+    }
+
+    // An internal claim's status.
+    if (entry.type === 'claim') {
+        const claim = t(
+            `closing.claim.${(entry.field ?? '').replace('claim.', '')}`,
+        );
+
+        return entry.new === null
+            ? t('activity.claimCleared', { user, claim })
+            : t('activity.claim', {
+                  user,
+                  claim,
+                  status: t(`closing.status.${entry.new}`),
+              });
     }
 
     // Payment set by hand, with the reason.

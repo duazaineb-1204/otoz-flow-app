@@ -1,6 +1,7 @@
 import type { ActivityEntry } from '@/lib/activity';
 import type { StepStatus } from '@/lib/carDrawer';
 import type { CertificateExpirySummary } from '@/lib/certificateExpiry';
+import type { ClosingData } from '@/lib/closing';
 import type { DispatchData } from '@/lib/dispatch';
 import type { InlandPanelData } from '@/lib/inland';
 import type { InspectionFailureData } from '@/lib/inspection';
@@ -80,6 +81,8 @@ export type CarDetails = {
     owner: { id: number; name: string } | null;
     inspection: { required: boolean; reason: 'override' | 'country' };
     accessories: string[];
+    /** Cancel / release, and the claims checklist at Completed. */
+    closing: ClosingData;
     /** Docs Dispatch records (null when it does not apply and nothing was sent). */
     dispatch: DispatchData | null;
     /** Inspection failed · next action (null if the inspection never failed). */

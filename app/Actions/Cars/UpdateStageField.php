@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
  */
 class UpdateStageField
 {
+    public function __construct(private Lifecycle $lifecycle) {}
+
     /**
      * @param  array<string, mixed>  $field  from StageFields
      * @param  mixed  $value  validated; for money: ['amount' => …, 'currency' => …]
@@ -51,6 +53,11 @@ class UpdateStageField
                 'old_value' => $old,
                 'new_value' => $this->describe($owner->getAttribute($column), $field, $owner, $car),
             ]);
+
+            // The recycle claim on a Partially Completed car can close it.
+            if ($car->lifecycle_status === Car::LIFECYCLE_PARTIAL) {
+                $this->lifecycle->refresh($car, $user);
+            }
         });
 
         $car->refresh();

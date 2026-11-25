@@ -92,4 +92,26 @@ assert.equal(
 assert.ok(activityText({ ...sent, field: 'dispatch.receipt', new: 'not_received' }, t, te).startsWith('activity.dispatch.not_received'));
 assert.equal(filterActivity([sent], 'stages').length, 1);
 
+// Lifecycle: cancelled with reason and note, released, the status changing.
+const life = (field, extra) => entry('lifecycle', { field, ...extra });
+assert.equal(
+    activityText(life('lifecycle.cancelled', { new: 'customer_withdrew', message: 'Buyer backed out' }), t, te),
+    'activity.lifecycle.cancelled{"user":"Aiko Sato","reason":"closing.reasons.customer_withdrew","note":" · Buyer backed out"}',
+);
+assert.equal(activityText(life('lifecycle.released', {}), t, te), 'activity.lifecycle.released{"user":"Aiko Sato"}');
+assert.equal(
+    activityText(life('lifecycle.status', { new: 'fully_completed', user: null }), t, te),
+    'activity.lifecycle.status{"status":"drawer.lifecycle.fully_completed"}',
+);
+assert.equal(filterActivity([life('lifecycle.released', {})], 'stages').length, 1);
+
+// Internal claims.
+const claimEntry = entry('claim', { field: 'claim.delay', new: 'received' });
+assert.equal(
+    activityText(claimEntry, t, te),
+    'activity.claim{"user":"Aiko Sato","claim":"closing.claim.delay","status":"closing.status.received"}',
+);
+assert.ok(activityText({ ...claimEntry, new: null }, t, te).startsWith('activity.claimCleared'));
+assert.equal(filterActivity([claimEntry], 'fields').length, 1);
+
 console.log('activityRegression: ok');
