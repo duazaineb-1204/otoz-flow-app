@@ -13,6 +13,7 @@ use App\Http\Controllers\FinanceChaseController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LifecycleController;
+use App\Http\Controllers\MessagesController;
 use App\Http\Controllers\OutcomesController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReopenController;
@@ -48,6 +49,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('outcomes', [OutcomesController::class, 'index'])->name('outcomes');
     Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('team', [TeamPageController::class, 'index'])->name('team');
+    Route::get('messages/{channel?}', [MessagesController::class, 'index'])->name('messages');
+    Route::post('messages/{channel}', [MessagesController::class, 'store'])->middleware('throttle:60,1')->name('messages.store');
+    Route::post('messages/direct/{person}', [MessagesController::class, 'direct'])->name('messages.direct');
     Route::inertia('help', 'help/Index')->name('help');
     Route::get('scan', [ScanController::class, 'index'])->name('scan');
     Route::post('scan/read', [ScanController::class, 'read'])->middleware('throttle:30,1')->name('scan.read');

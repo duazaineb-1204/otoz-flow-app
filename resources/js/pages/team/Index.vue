@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import MessagesController from '@/actions/App/Http/Controllers/MessagesController';
 import PageHeader from '@/components/flow/PageHeader.vue';
 import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { useInitials } from '@/composables/useInitials';
 import { useNewTask } from '@/composables/useNewTask';
+import { messages } from '@/routes';
 
 defineOptions({ inheritAttrs: false });
 
@@ -48,7 +50,13 @@ const offices = computed(() =>
         <PageHeader
             :title="t('nav.team')"
             :description="t('teamPage.subtitle')"
-        />
+        >
+            <template #actions>
+                <Button variant="secondary" as-child>
+                    <Link :href="messages()">{{ t('messages.title') }}</Link>
+                </Button>
+            </template>
+        </PageHeader>
 
         <section
             v-for="group in offices"
@@ -98,6 +106,18 @@ const offices = computed(() =>
                             }}
                         </span>
                     </span>
+                    <Button
+                        size="sm"
+                        variant="secondary"
+                        @click="
+                            router.post(
+                                MessagesController.direct.url({
+                                    person: person.id,
+                                }),
+                            )
+                        "
+                        >{{ t('teamPage.message') }}</Button
+                    >
                     <Button
                         size="sm"
                         variant="secondary"

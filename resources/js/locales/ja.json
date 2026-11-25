@@ -1159,7 +1159,8 @@
             "stage_completed": "ステージ完了",
             "reopen_requested": "再オープン依頼",
             "reopen_approved": "再オープン承認",
-            "reopen_refused": "再オープン却下"
+            "reopen_refused": "再オープン却下",
+            "direct_message": "ダイレクトメッセージ"
         },
         "types": {
             "auction_sheet_missing": "オークションシートがまだありません（購入から12時間）。",
@@ -1179,7 +1180,8 @@
             "stage_completed": "{user}が{stage}を完了しました。",
             "reopen_requested": "{user}が{stage}の再オープンを依頼: {reason}",
             "reopen_approved": "{stage}の再オープン依頼が承認されました。",
-            "reopen_refused": "{stage}の再オープン依頼が却下されました: {reason}"
+            "reopen_refused": "{stage}の再オープン依頼が却下されました: {reason}",
+            "direct_message": "{user}: {text}"
         },
         "settingsNote": "受け取るアラートを選んでください。",
         "emailNote": "メールも同じ設定に従い、重大なアラートはメールでも届きます。アラームのルールは全員共通です。",
@@ -1343,7 +1345,8 @@
         "noTitle": "役割未設定",
         "work": "車両{cars}台 · 未完了タスク{tasks}件",
         "assign": "タスクを割り当て",
-        "note": "拠点と役割はアカウント → プロフィールで設定します。チームメッセージは後のステップで追加されます。"
+        "note": "オフィスと役職はアカウント → プロフィールで設定します。",
+        "message": "メッセージ"
     },
     "help": {
         "subtitle": "車両がFlowをどう進むか、Flowが確認するルール、用語集。",
@@ -1485,5 +1488,15 @@
         "notSaved": "未保存",
         "failed": "保存できませんでした。",
         "another": "別の書類を読み取る"
+    },
+    "messages": {
+        "title": "メッセージ",
+        "subtitle": "チームのチャンネルとダイレクトメッセージ。",
+        "people": "メンバー",
+        "channels": "チャンネル",
+        "direct": "ダイレクトメッセージ",
+        "newDirect": "メッセージを送る相手…",
+        "empty": "まだメッセージはありません。",
+        "write": "メッセージを入力"
     }
 }

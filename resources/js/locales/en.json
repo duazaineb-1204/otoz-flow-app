@@ -1159,7 +1159,8 @@
             "stage_completed": "Stage completed",
             "reopen_requested": "Reopen request",
             "reopen_approved": "Reopen approved",
-            "reopen_refused": "Reopen refused"
+            "reopen_refused": "Reopen refused",
+            "direct_message": "Direct message"
         },
         "types": {
             "auction_sheet_missing": "The auction sheet is still missing (12 h after purchase).",
@@ -1179,7 +1180,8 @@
             "stage_completed": "{user} completed {stage}.",
             "reopen_requested": "{user} asked to reopen {stage}: {reason}",
             "reopen_approved": "Your request to reopen {stage} was approved.",
-            "reopen_refused": "Your request to reopen {stage} was refused: {reason}"
+            "reopen_refused": "Your request to reopen {stage} was refused: {reason}",
+            "direct_message": "{user}: {text}"
         },
         "settingsNote": "Choose which alerts reach you.",
         "emailNote": "Email follows the same choices: critical alerts are also emailed. Alarm rules are the same for everyone.",
@@ -1343,7 +1345,8 @@
         "noTitle": "No role set",
         "work": "{cars} cars · {tasks} open tasks",
         "assign": "Assign task",
-        "note": "Set your office and role in Account → Profile. Team messages come in a later step."
+        "note": "Set your office and role in Account → Profile.",
+        "message": "Message"
     },
     "help": {
         "subtitle": "How a car moves through Flow, the rules it checks, and the words we use.",
@@ -1485,5 +1488,15 @@
         "notSaved": "Not saved",
         "failed": "Could not be saved.",
         "another": "Scan another"
+    },
+    "messages": {
+        "title": "Messages",
+        "subtitle": "Team channels and direct messages.",
+        "people": "People",
+        "channels": "Channels",
+        "direct": "Direct messages",
+        "newDirect": "Message someone…",
+        "empty": "No messages yet.",
+        "write": "Write a message"
     }
 }
