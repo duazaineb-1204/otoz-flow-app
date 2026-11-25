@@ -17,6 +17,7 @@ import { japanToday } from '@/lib/inland';
 import type { TaskRow } from '@/lib/tasks';
 import { daysUntil } from '@/lib/tasks';
 import { board, intercom } from '@/routes';
+import { chase as financeChase } from '@/routes/finance';
 
 defineOptions({ inheritAttrs: false });
 
@@ -86,7 +87,11 @@ const tiles = computed(() => [
     { key: 'late', value: props.summary.late, href: board() },
     { key: 'waiting', value: props.summary.waiting, href: intercom() },
     { key: 'intercom', value: props.summary.intercom, href: intercom() },
-    { key: 'financeChase', value: props.summary.financeChase, href: board() },
+    {
+        key: 'financeChase',
+        value: props.summary.financeChase,
+        href: financeChase(),
+    },
 ]);
 </script>
 

@@ -8,11 +8,13 @@ use App\Http\Controllers\CarsController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\FinanceChaseController;
 use App\Http\Controllers\InlandController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LifecycleController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReopenController;
+use App\Http\Controllers\ShipmentsController;
 use App\Http\Controllers\StageFieldController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TodayController;
@@ -36,6 +38,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('board', [BoardController::class, 'index'])->name('board');
     Route::get('cars', [CarsController::class, 'index'])->name('cars.index');
+    Route::get('finance-chase', [FinanceChaseController::class, 'index'])->name('finance.chase');
+    Route::get('shipments', [ShipmentsController::class, 'index'])->name('shipments');
 
     // Add Car: the form's options (JSON, so it opens from any page) and create.
     Route::get('cars/create', [CarController::class, 'create'])->name('cars.create');

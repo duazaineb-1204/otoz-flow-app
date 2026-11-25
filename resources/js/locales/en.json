@@ -1260,5 +1260,25 @@
         "prev": "Previous",
         "next": "Next",
         "page": "Page {page} of {pages}"
+    },
+    "financeChase": {
+        "subtitle": "{count} cars at Finance, longest waiting first.",
+        "paid": "Paid",
+        "waiting": "Waiting",
+        "invoice": "Final invoice",
+        "shared": "Shared",
+        "notShared": "Not shared yet",
+        "ask": "Ask Finance",
+        "askTitle": "Is payment confirmed for {folder}?",
+        "empty": "No car is waiting at Finance.",
+        "byHandBanner": "{count} car is marked Fully Paid by hand. Check it against the bank. | {count} cars are marked Fully Paid by hand. Check them against the bank."
+    },
+    "shipmentsPage": {
+        "subtitle": "{count} cars at Forwarder or later, by vessel.",
+        "empty": "No car at Forwarder or later yet.",
+        "noVessel": "No vessel yet",
+        "eta": "ETA {date}",
+        "cars": "{count} car | {count} cars",
+        "boarded": "Boarded"
     }
 }

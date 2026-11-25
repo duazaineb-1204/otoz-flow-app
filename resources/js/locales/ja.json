@@ -1260,5 +1260,25 @@
         "prev": "前へ",
         "next": "次へ",
         "page": "{pages}ページ中{page}ページ"
+    },
+    "financeChase": {
+        "subtitle": "入金確認中の車両{count}台（待ちの長い順）。",
+        "paid": "入金",
+        "waiting": "待ち日数",
+        "invoice": "最終請求書",
+        "shared": "共有済み",
+        "notShared": "未共有",
+        "ask": "経理に確認",
+        "askTitle": "{folder}の入金は確認できましたか？",
+        "empty": "入金確認待ちの車両はありません。",
+        "byHandBanner": "{count}台が手動で全額入金になっています。銀行の記録と照合してください。 | {count}台が手動で全額入金になっています。銀行の記録と照合してください。"
+    },
+    "shipmentsPage": {
+        "subtitle": "フォワーダー以降の車両{count}台（船ごと）。",
+        "empty": "フォワーダー以降の車両はまだありません。",
+        "noVessel": "船名未定",
+        "eta": "ETA {date}",
+        "cars": "{count}台 | {count}台",
+        "boarded": "船積済み"
     }
 }

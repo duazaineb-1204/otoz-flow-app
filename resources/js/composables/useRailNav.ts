@@ -14,8 +14,9 @@ import {
     Sparkles,
     Users,
 } from 'lucide-vue-next';
-import { alerts, board, dashboard, intercom } from '@/routes';
+import { alerts, board, dashboard, intercom, shipments } from '@/routes';
 import { index as carsIndex } from '@/routes/cars';
+import { chase as financeChase } from '@/routes/finance';
 import { edit as editProfile } from '@/routes/profile';
 import type { RailGroup } from '@/types';
 
@@ -62,13 +63,13 @@ export function useRailNav(): RailGroup[] {
                     key: 'finance',
                     labelKey: 'nav.finance',
                     icon: JapaneseYen,
-                    href: null,
+                    href: financeChase(),
                 },
                 {
                     key: 'shipments',
                     labelKey: 'nav.shipments',
                     icon: Ship,
-                    href: null,
+                    href: shipments(),
                 },
                 {
                     key: 'outcomes',
