@@ -14,7 +14,14 @@ import {
     Sparkles,
     Users,
 } from 'lucide-vue-next';
-import { alerts, board, dashboard, intercom, shipments } from '@/routes';
+import {
+    alerts,
+    board,
+    dashboard,
+    intercom,
+    outcomes,
+    shipments,
+} from '@/routes';
 import { index as carsIndex } from '@/routes/cars';
 import { chase as financeChase } from '@/routes/finance';
 import { edit as editProfile } from '@/routes/profile';
@@ -75,7 +82,7 @@ export function useRailNav(): RailGroup[] {
                     key: 'outcomes',
                     labelKey: 'nav.outcomes',
                     icon: Flag,
-                    href: null,
+                    href: outcomes(),
                 },
             ],
         },

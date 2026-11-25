@@ -1280,5 +1280,22 @@
         "eta": "ETA {date}",
         "cars": "{count} car | {count} cars",
         "boarded": "Boarded"
+    },
+    "outcomes": {
+        "subtitle": "How cars ended up: cancelled, re-auctioned, claims still to recover, missing tax papers, completed and archived.",
+        "tabs": {
+            "cancelled": "Cancelled",
+            "reauction": "Re-auction",
+            "openClaims": "Open claims",
+            "taxDocs": "Tax docs 200+ days",
+            "fully": "Fully Completed",
+            "archive": "Archive"
+        },
+        "empty": "Nothing here.",
+        "waitingSale": "Waiting for the sale",
+        "toRecover": "Still to recover:",
+        "missingDocs": "Missing {docs}",
+        "bought": "bought {date} ({days} days)",
+        "archiveNote": "Archived cars of the last {months} months. Rows are never deleted."
     }
 }

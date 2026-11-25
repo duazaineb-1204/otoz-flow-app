@@ -1280,5 +1280,22 @@
         "eta": "ETA {date}",
         "cars": "{count}台 | {count}台",
         "boarded": "船積済み"
+    },
+    "outcomes": {
+        "subtitle": "車両の結果: キャンセル、再オークション、回収待ちの請求、税務書類の不足、完了、アーカイブ。",
+        "tabs": {
+            "cancelled": "キャンセル",
+            "reauction": "再オークション",
+            "openClaims": "未回収の請求",
+            "taxDocs": "税務書類 200日超",
+            "fully": "完全完了",
+            "archive": "アーカイブ"
+        },
+        "empty": "該当はありません。",
+        "waitingSale": "売却待ち",
+        "toRecover": "回収待ち:",
+        "missingDocs": "{docs}なし",
+        "bought": "購入日 {date}（{days}日）",
+        "archiveNote": "過去{months}か月にアーカイブされた車両。データは削除されません。"
     }
 }
