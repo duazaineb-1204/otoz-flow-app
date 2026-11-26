@@ -76,6 +76,8 @@ export default defineConfigWithVueTs(
     },
     {
         ignores: [
+            // Agent harness scripts (CommonJS tooling, see HARNESS.md).
+            '.claude',
             'vendor',
             'node_modules',
             'public',

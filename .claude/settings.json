@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "permissions": {
+        "deny": [
+            "Edit(//C:/Projects/otoz-ops/otoz-ops/**)",
+            "Write(//C:/Projects/otoz-ops/otoz-ops/**)",
+            "MultiEdit(//C:/Projects/otoz-ops/otoz-ops/**)",
+            "NotebookEdit(//C:/Projects/otoz-ops/otoz-ops/**)",
+            "Edit(//C:/Projects/otoz-ops/artifact/**)",
+            "Write(//C:/Projects/otoz-ops/artifact/**)",
+            "MultiEdit(//C:/Projects/otoz-ops/artifact/**)",
+            "NotebookEdit(//C:/Projects/otoz-ops/artifact/**)",
+            "Edit(//c/Projects/otoz-ops/otoz-ops/**)",
+            "Write(//c/Projects/otoz-ops/otoz-ops/**)",
+            "Edit(//c/Projects/otoz-ops/artifact/**)",
+            "Write(//c/Projects/otoz-ops/artifact/**)",
+            "Bash(git push:*)",
+            "Bash(git push)",
+            "Bash(git * --force*)",
+            "Bash(git * --force-with-lease*)",
+            "Bash(git reset --hard*)",
+            "PowerShell(git push*)",
+            "Read(./.env)",
+            "Read(./.env.local)",
+            "Read(./.env.production)",
+            "Read(./.env.backup)",
+            "Read(./.env.testing)",
+            "Bash(cat .env)",
+            "Bash(cat ./.env)",
+            "Bash(type .env)",
+            "Bash(printenv:*)"
+        ]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Edit|Write|MultiEdit|NotebookEdit|Read|Bash|PowerShell|mcp__mysql__.*|mcp__laravel-boost__database-query",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.cjs\""
+                    }
+                ]
+            },
+            {
+                "matcher": "Bash|PowerShell",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/ci-before-commit.cjs\"",
+                        "timeout": 900
+                    }
+                ]
+            }
+        ]
+    }
+}
