@@ -32,9 +32,6 @@ use Illuminate\Support\Facades\Route;
 // No public landing page: signed-in users go to the dashboard, others to login.
 Route::redirect('/', '/dashboard')->name('home');
 
-// Liveness probe for load balancers and uptime checks (public, no throttle).
-Route::get('health', fn () => response()->json(['status' => 'ok']))->name('health');
-
 // Invite-only sign-up (there is no open registration).
 Route::middleware('guest')->group(function () {
     Route::get('invite/{token}', [InvitationController::class, 'show'])->name('invitation.show');

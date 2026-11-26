@@ -16,7 +16,7 @@ uses(RefreshDatabase::class);
 /** Routes a guest may use: sign-in, password reset, invitations, health. */
 const PUBLIC_ROUTES = [
     '/', 'login', 'logout', 'forgot-password', 'reset-password', 'reset-password/{token}',
-    'two-factor-challenge', 'invite/{token}', 'up', 'health',
+    'two-factor-challenge', 'invite/{token}', 'up',
 ];
 
 it('refuses guests on every other route', function () {
