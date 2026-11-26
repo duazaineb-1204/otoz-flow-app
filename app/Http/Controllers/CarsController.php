@@ -32,9 +32,18 @@ class CarsController extends Controller
 
         $searched = Car::query()->when($q !== '', fn (Builder $query) => self::search($query, $q, $mode));
 
-        $counts = [];
+        // Lifecycle chips in one grouped query (DECISIONS.md D4); re-auction
+        // and archive need their own conditions.
+        $byLifecycle = (clone $searched)->toBase()->selectRaw('lifecycle_status, count(*) as n')
+            ->groupBy('lifecycle_status')->pluck('n', 'lifecycle_status');
+
+        $counts = ['all' => (int) $byLifecycle->sum()];
         foreach (self::CHIPS as $key) {
-            $counts[$key] = self::chip(clone $searched, $key)->count();
+            $counts[$key] = match ($key) {
+                'all' => $counts['all'],
+                'reauction', 'archive' => self::chip(clone $searched, $key)->count(),
+                default => (int) ($byLifecycle[$key] ?? 0),
+            };
         }
 
         $cars = self::chip($searched, $chip)

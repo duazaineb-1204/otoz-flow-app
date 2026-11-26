@@ -141,3 +141,36 @@ Fixed:
 - **`.env.example` completed** with the `FLOW_*` settings (with their real
   defaults, because an empty value would mean 0) and a commented
   `SESSION_SECURE_COOKIE`.
+
+## D4. Performance with the 40 demo cars
+
+Measured on the local MySQL demo data (queries per page and server time,
+in-process, one warm run):
+
+| Page | Before | After | Time |
+| --- | --- | --- | --- |
+| Today | 40 | 40 | ~140–290 ms |
+| Board | 30 | 29 | ~145 ms |
+| Cars | 24 | 19 | ~110 ms |
+| Finance chase | 37 | 36 | ~130 ms |
+| Analytics | 32 | 31 | ~140 ms |
+| Car drawer (26-915) | 75 | 70 | ~210 ms |
+
+- **No N+1 queries found.** Every list page already eager-loads what it
+  shows; no query repeats once per car. `tests/Feature/PerformanceTest.php`
+  now guards this: each page must run no more queries with 15 cars than
+  with 3, and the drawer no more with 10 history lines than with 2.
+- **Cars chips:** the five lifecycle counts are one grouped query instead
+  of five.
+- **Unread alerts** are counted once per request (the bell and the rail
+  badge shared nothing before), kept on the request rather than on the
+  middleware object.
+- **Index** `notifications (notifiable_type, notifiable_id, read_at)`: the
+  unread count runs on every page and a person's notifications only grow.
+  Other hot filters were already indexed (cars by lifecycle and stage,
+  tasks by status and due date, alarms by status, documents and comments
+  by car).
+- The drawer's ~70 queries are a fixed cost (one or two per panel: stages,
+  documents, chat, activity, payments, inland, dispatch…). Merging them
+  would mean one large hand-written query per panel for a 0.2 s page;
+  not worth the risk now.

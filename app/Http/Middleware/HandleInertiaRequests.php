@@ -48,7 +48,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
                 // The bell's badge.
-                'unreadAlerts' => fn () => $request->user()?->unreadNotifications()->count() ?? 0,
+                'unreadAlerts' => fn () => $this->unreadAlerts($request),
                 'can' => [
                     'manageTeam' => (bool) $request->user()?->can('viewAny', Invitation::class),
                     'manageLookups' => (bool) $request->user()?->can('manage-lookups'),
@@ -108,7 +108,20 @@ class HandleInertiaRequests extends Middleware
             'intercom' => TaskAssignee::query()->where('user_id', $user->id)
                 ->where('status', '!=', TaskAssignee::COMPLETED)
                 ->whereHas('task', fn ($q) => $q->where('status', Task::OPEN))->count(),
-            'alerts' => $user->unreadNotifications()->count(),
+            'alerts' => $this->unreadAlerts($request),
         ];
+    }
+
+    /**
+     * Counted once per request: the bell and the rail badge share it
+     * (DECISIONS.md D4). Kept on the request, not on this object.
+     */
+    private function unreadAlerts(Request $request): int
+    {
+        if (! $request->attributes->has('flow.unreadAlerts')) {
+            $request->attributes->set('flow.unreadAlerts', $request->user()?->unreadNotifications()->count() ?? 0);
+        }
+
+        return (int) $request->attributes->get('flow.unreadAlerts');
     }
 }
