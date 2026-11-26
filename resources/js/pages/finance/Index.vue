@@ -27,9 +27,35 @@ type Row = {
     finalInvoice: boolean;
 };
 
-defineProps<{ cars: Row[]; fullyPaidByHand: number }>();
+type Reversal = { carId: number; folderNo: string; since: string };
+type HistoryLine = {
+    id: number;
+    carId: number;
+    folderNo: string;
+    kind: 'payment' | 'reversal' | 'resolved';
+    after: string | null;
+    percentage: number | null;
+    reason: string;
+    user: string | null;
+    at: string;
+};
 
-const { t } = useI18n();
+defineProps<{
+    cars: Row[];
+    fullyPaidByHand: number;
+    reversals: Reversal[];
+    history: HistoryLine[];
+}>();
+
+const { t, locale } = useI18n();
+
+const when = (iso: string) =>
+    new Date(iso).toLocaleString(locale.value === 'ja' ? 'ja-JP' : 'en-GB', {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+    });
 const { openCar } = useCarDrawer();
 const { openNewTask } = useNewTask();
 
@@ -49,6 +75,28 @@ function ask(car: Row): void {
             :title="t('nav.finance')"
             :description="t('financeChase.subtitle', { count: cars.length })"
         />
+
+        <div
+            v-for="reversal in reversals"
+            :key="reversal.carId"
+            class="flex items-start gap-2.5 rounded-xl bg-bad-bg px-3.5 py-2.5 text-[12.5px]"
+            role="alert"
+            data-test="reversal-banner"
+        >
+            <AlertTriangle class="mt-0.5 size-4 shrink-0 text-bad" />
+            <div class="flex-1">
+                <b>{{
+                    t('payments.reversedBanner', { folder: reversal.folderNo })
+                }}</b>
+                {{ t('payments.reversedHint') }}
+            </div>
+            <Button
+                size="sm"
+                variant="secondary"
+                @click="openCar(reversal.carId)"
+                >{{ t('financeChase.openCar') }}</Button
+            >
+        </div>
 
         <div
             v-if="fullyPaidByHand > 0"
@@ -155,6 +203,50 @@ function ask(car: Row): void {
             >
                 {{ t('financeChase.empty') }}
             </p>
+        </section>
+
+        <section
+            class="rounded-2xl bg-surface px-4 py-3.5 shadow-card"
+            data-test="payment-history"
+        >
+            <h2 class="mb-2 text-[15px] font-[650]">
+                {{ t('payments.recent') }}
+            </h2>
+            <p v-if="!history.length" class="text-[12.5px] text-ink-2">
+                {{ t('payments.empty') }}
+            </p>
+            <ul v-else>
+                <li
+                    v-for="line in history"
+                    :key="line.id"
+                    class="flex flex-wrap items-center gap-2 border-t border-line py-2 text-[12.5px] first:border-t-0"
+                >
+                    <Pill
+                        :tone="
+                            line.kind === 'reversal'
+                                ? 'bad'
+                                : line.kind === 'resolved'
+                                  ? 'ok'
+                                  : 'info'
+                        "
+                        >{{ t(`payments.kinds.${line.kind}`) }}</Pill
+                    >
+                    <button
+                        type="button"
+                        class="font-mono font-semibold text-navy hover:underline"
+                        @click="openCar(line.carId)"
+                    >
+                        {{ line.folderNo }}
+                    </button>
+                    <span class="min-w-0 flex-1 text-ink-2">{{
+                        line.reason
+                    }}</span>
+                    <span class="text-[11.5px] whitespace-nowrap text-ink-3"
+                        >{{ line.user ?? t('activity.someone') }} ·
+                        {{ when(line.at) }}</span
+                    >
+                </li>
+            </ul>
         </section>
     </div>
 </template>

@@ -4,6 +4,7 @@ namespace App\Actions\Finance;
 
 use App\Models\ActivityLog;
 use App\Models\Car;
+use App\Models\PaymentEvent;
 use App\Models\User;
 use App\Services\Flow\CarStateBuilder;
 use App\Services\Flow\StageRules;
@@ -43,7 +44,19 @@ class SetPaymentByHand
                 'payment_reason' => $reason,
                 'payment_set_by' => $user->id,
                 'payment_set_at' => now(),
+                // Fully Paid again lifts a reversal hold.
+                'reversal_open_at' => $status === StageRules::FULLY_PAID ? null : $finance->reversal_open_at,
             ])->save();
+
+            $car->paymentEvents()->create([
+                'kind' => PaymentEvent::PAYMENT,
+                'status_before' => $before,
+                'status_after' => $status,
+                'percentage_after' => $status === StageRules::FULLY_PAID ? 100 : $percentage,
+                'reason' => $reason,
+                'user_id' => $user->id,
+                'occurred_at' => now(),
+            ]);
 
             $car->activityLogs()->create([
                 'user_id' => $user->id,

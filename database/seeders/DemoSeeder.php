@@ -8,6 +8,7 @@ use App\Actions\Cars\Lifecycle;
 use App\Actions\Comments\PostComment;
 use App\Actions\Dispatch\DocumentDispatches;
 use App\Actions\Documents\Documents;
+use App\Actions\Finance\PaymentReversals;
 use App\Actions\Finance\SetPaymentByHand;
 use App\Actions\Inland\InlandRequests;
 use App\Actions\Tasks\Tasks;
@@ -126,6 +127,7 @@ class DemoSeeder extends Seeder
         private PostComment $comments,
         private Tasks $tasks,
         private Lifecycle $lifecycle,
+        private PaymentReversals $reversals,
     ) {}
 
     public function run(): void
@@ -138,6 +140,7 @@ class DemoSeeder extends Seeder
 
         // Stage-completed and task alerts from the walk-through would flood
         // the bell; the alarm run at the end makes the real alerts.
+        $notifications = Notification::getFacadeRoot();
         Notification::fake();
 
         $this->seedPeopleAndLists();
@@ -186,6 +189,10 @@ class DemoSeeder extends Seeder
 
             Carbon::setTestNow();
         }
+
+        // Real alerts again, so the reversals below reach the bell.
+        Notification::swap($notifications);
+        $this->reversedPayments();
 
         $this->command?->info('Demo data added: 8 people (password: password) and 40 cars.');
     }
@@ -473,6 +480,26 @@ class DemoSeeder extends Seeder
                 'assignees' => [$owner->id],
             ], $lead);
         }
+    }
+
+    /**
+     * Two reversed payments (DECISIONS.md D1): one still open on the car at
+     * BL Release (the design's "Receipt reversed after Fully Paid"), one
+     * resolved on the car at Docs Dispatch.
+     */
+    private function reversedPayments(): void
+    {
+        $finance = $this->team[6];
+        $open = Car::query()->where('folder_no', '26-915')->firstOrFail();
+        $resolved = Car::query()->where('folder_no', '26-916')->firstOrFail();
+
+        Carbon::setTestNow(now()->subDays(2));
+        $this->reversals->reverse($resolved, 0, 'KurumaBook reversed receipt R-20418: transfer bounced.', $finance);
+        Carbon::setTestNow(now()->addDay());
+        $this->reversals->resolve($resolved, 'Paid again by bank transfer, ledger ref R-20433.', $finance);
+        Carbon::setTestNow();
+
+        $this->reversals->reverse($open, 60, 'KurumaBook reversed receipt R-20502: dealer disputed the final invoice.', $finance);
     }
 
     /** The design's seeded random numbers, so every run gives the same cars. */

@@ -133,6 +133,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('cars/{car}/finance/payment', [PaymentController::class, 'store'])
         ->middleware('throttle:30,1')
         ->name('cars.finance.payment');
+    Route::post('cars/{car}/finance/reversal', [PaymentController::class, 'reverse'])
+        ->middleware('throttle:30,1')
+        ->name('cars.finance.reversal');
+    Route::post('cars/{car}/finance/reversal/resolve', [PaymentController::class, 'resolve'])
+        ->middleware('throttle:30,1')
+        ->name('cars.finance.reversal.resolve');
 
     // Inspection failed: decision, repair cycle, re-inspection, re-auction sale.
     Route::middleware('throttle:60,1')->prefix('cars/{car}/inspection')->name('cars.inspection.')->group(function () {

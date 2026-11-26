@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Actions\Finance\SetPaymentByHand;
 use App\Models\Car;
 use App\Models\FinanceStage;
+use App\Models\PaymentEvent;
 use App\Services\Flow\Query\BoardQuery;
 use App\Support\StageCatalog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,6 +43,35 @@ class FinanceChaseController extends Controller
             ->whereHas('finance', fn ($q) => $q->where('payment_source', SetPaymentByHand::SOURCE_MANUAL)->where('payment_status', 'fully_paid'))
             ->count();
 
-        return Inertia::render('finance/Index', ['cars' => $rows, 'fullyPaidByHand' => $byHand]);
+        // Reversals after Fully Paid that still hold BL Release (DECISIONS.md D1).
+        $reversals = FinanceStage::query()->whereNotNull('reversal_open_at')
+            ->whereHas('car', fn ($q) => $q->where('lifecycle_status', Car::LIFECYCLE_ACTIVE))
+            ->with('car:id,folder_no')->orderBy('reversal_open_at')->get()
+            ->map(fn (FinanceStage $f) => [
+                'carId' => $f->car_id,
+                'folderNo' => $f->car->folder_no,
+                'since' => Carbon::parse($f->reversal_open_at)->toIso8601String(),
+            ])->values();
+
+        $history = PaymentEvent::query()->with(['user:id,name', 'car:id,folder_no'])
+            ->latest('occurred_at')->latest('id')->limit(15)->get()
+            ->map(fn (PaymentEvent $e) => [
+                'id' => $e->id,
+                'carId' => $e->car_id,
+                'folderNo' => $e->car?->folder_no,
+                'kind' => $e->kind,
+                'after' => $e->status_after,
+                'percentage' => $e->percentage_after,
+                'reason' => $e->reason,
+                'user' => $e->user?->name,
+                'at' => $e->occurred_at->toIso8601String(),
+            ])->values();
+
+        return Inertia::render('finance/Index', [
+            'cars' => $rows,
+            'fullyPaidByHand' => $byHand,
+            'reversals' => $reversals,
+            'history' => $history,
+        ]);
     }
 }

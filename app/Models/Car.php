@@ -162,6 +162,12 @@ class Car extends Model
         return $this->hasOne(FinanceStage::class);
     }
 
+    /** Payment history, newest first (DECISIONS.md D1). @return HasMany<PaymentEvent, $this> */
+    public function paymentEvents(): HasMany
+    {
+        return $this->hasMany(PaymentEvent::class)->latest('occurred_at')->latest('id');
+    }
+
     /** @return HasOne<BlReleaseStage, $this> */
     public function blRelease(): HasOne
     {

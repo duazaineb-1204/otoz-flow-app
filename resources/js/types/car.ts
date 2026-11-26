@@ -91,6 +91,8 @@ export type CarDetails = {
     documents: DocumentsData;
     /** Docs Dispatch records (null when it does not apply and nothing was sent). */
     dispatch: DispatchData | null;
+    /** Payment history and the reversal hold on BL Release (DECISIONS.md D1). */
+    payments: PaymentsData;
     /** Inspection failed · next action (null if the inspection never failed). */
     inspectionFailure: InspectionFailureData | null;
     /** Export Certificate expiry (null until the expiry date is set). */
@@ -109,4 +111,23 @@ export type StageStretch = {
     exitedAt: string | null;
     workingDays: number;
     target: number;
+};
+
+export type PaymentEventData = {
+    id: number;
+    kind: 'payment' | 'reversal' | 'resolved';
+    before: string | null;
+    after: string | null;
+    percentage: number | null;
+    reason: string;
+    user: string | null;
+    at: string;
+};
+
+export type PaymentsData = {
+    reversalOpen: boolean;
+    reversalSince: string | null;
+    status: string | null;
+    percentage: number | null;
+    events: PaymentEventData[];
 };

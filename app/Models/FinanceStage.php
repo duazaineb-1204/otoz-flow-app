@@ -11,7 +11,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * Stage 5, Finance. One row per car; values are plain keys (see StageFields).
  */
 #[Table('stage_finances')]
-#[Fillable(['share_final_invoice', 'payment_status', 'payment_percentage', 'send_docs_approval'])]
+// reversal_open_at is listed so the rules can read it (CarStateBuilder reads
+// fillable columns); only PaymentReversals and SetPaymentByHand write it.
+#[Fillable(['share_final_invoice', 'payment_status', 'payment_percentage', 'send_docs_approval', 'reversal_open_at'])]
 class FinanceStage extends Model
 {
     /**

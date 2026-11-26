@@ -491,7 +491,8 @@
         "finance_not_fully_paid": "全額入金待ち",
         "reauction_chosen": "再出品を選択済み：売却を記録してください",
         "re_inspection_failed": "再検査不合格：再度判断してください",
-        "reauction_in_progress": "再出品中のため保留"
+        "reauction_in_progress": "再出品中のため保留",
+        "payment_reversed": "入金取消: BLリリース前に解決が必要"
     },
     "board": {
         "title": "ボード",
@@ -928,7 +929,9 @@
         "byHand": "手動設定",
         "why": "理由: {reason}",
         "toast": {
-            "saved": "{folder}の入金状況を手動設定として保存しました。"
+            "saved": "{folder}の入金状況を手動設定として保存しました。",
+            "reversed": "{folder} の取消を記録しました。",
+            "resolved": "{folder} は再び完全入金になりました。"
         },
         "status": "入金状況"
     },
@@ -1230,7 +1233,8 @@
             "reopen_requested": "再オープン依頼",
             "reopen_approved": "再オープン承認",
             "reopen_refused": "再オープン却下",
-            "direct_message": "ダイレクトメッセージ"
+            "direct_message": "ダイレクトメッセージ",
+            "payment_reversed": "入金取消"
         },
         "types": {
             "auction_sheet_missing": "オークションシートがまだありません（購入から12時間）。",
@@ -1251,7 +1255,8 @@
             "reopen_requested": "{user}が{stage}の再オープンを依頼: {reason}",
             "reopen_approved": "{stage}の再オープン依頼が承認されました。",
             "reopen_refused": "{stage}の再オープン依頼が却下されました: {reason}",
-            "direct_message": "{user}: {text}"
+            "direct_message": "{user}: {text}",
+            "payment_reversed": "{user}が完全入金後の入金取消を記録しました: {reason}。BLリリース前に確認してください。"
         },
         "settingsNote": "受け取るアラートを選んでください。",
         "emailNote": "メールも同じ設定に従い、重大なアラートはメールでも届きます。アラームのルールは全員共通です。",
@@ -1343,7 +1348,8 @@
         "ask": "経理に確認",
         "askTitle": "{folder}の入金は確認できましたか？",
         "empty": "入金確認待ちの車両はありません。",
-        "byHandBanner": "{count}台が手動で全額入金になっています。銀行の記録と照合してください。 | {count}台が手動で全額入金になっています。銀行の記録と照合してください。"
+        "byHandBanner": "{count}台が手動で全額入金になっています。銀行の記録と照合してください。 | {count}台が手動で全額入金になっています。銀行の記録と照合してください。",
+        "openCar": "車両を開く"
     },
     "shipmentsPage": {
         "subtitle": "フォワーダー以降の車両{count}台（船ごと）。",
@@ -1728,5 +1734,29 @@
         "sent": "新しい確認リンクをメールアドレスに送信しました。",
         "save": "保存",
         "saved": "保存しました。"
+    },
+    "payments": {
+        "title": "入金履歴",
+        "empty": "入金の記録はまだありません。",
+        "recent": "最近の入金履歴",
+        "fullyPaid": "完全入金",
+        "partly": "{percentage}%入金",
+        "unpaid": "未入金",
+        "reverse": "取消を記録",
+        "resolve": "再入金",
+        "reverseHelp": "会計台帳で入金が取り消されました。残っている入金割合と理由を記録してください。完全入金だった場合はBLリリースが保留され、全員に重大アラートが届きます。",
+        "resolveHelp": "再度入金されました。完全入金に戻し、BLリリースの保留を解除します。",
+        "stillPaid": "残りの入金",
+        "reason": "理由（確認者・台帳の参照番号）",
+        "confirmReverse": "取消を記録",
+        "confirmResolve": "再入金を記録",
+        "cancel": "キャンセル",
+        "reversedBanner": "完全入金の後に入金が取り消されました · {folder}。",
+        "reversedHint": "KurumaBookは取消を自動で反映しません。BLが既に出ていないか確認し、本日中に経理と次の対応を決めてください。",
+        "kinds": {
+            "payment": "入金",
+            "reversal": "取消",
+            "resolved": "解決"
+        }
     }
 }

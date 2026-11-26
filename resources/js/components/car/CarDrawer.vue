@@ -39,6 +39,7 @@ import InlandAnotherDialog from '@/components/car/InlandAnotherDialog.vue';
 import InlandPanel from '@/components/car/InlandPanel.vue';
 import InspectionFailurePanel from '@/components/car/InspectionFailurePanel.vue';
 import PaymentDialog from '@/components/car/PaymentDialog.vue';
+import PaymentHistoryPanel from '@/components/car/PaymentHistoryPanel.vue';
 import ReauctionSaleDialog from '@/components/car/ReauctionSaleDialog.vue';
 import RecordDispatchDialog from '@/components/car/RecordDispatchDialog.vue';
 import ReopenBanner from '@/components/car/ReopenBanner.vue';
@@ -478,6 +479,17 @@ const iconButton =
                             :car-id="car.id"
                             :claims="car.closing.claims"
                             :lifecycle="car.lifecycle"
+                        />
+                        <PaymentHistoryPanel
+                            v-if="
+                                selected === 'finance' ||
+                                selected === 'bl_release' ||
+                                car.payments.reversalOpen
+                            "
+                            :car-id="car.id"
+                            :folder-no="car.folderNo"
+                            :payments="car.payments"
+                            :active="car.lifecycle === 'active'"
                         />
                         <DispatchPanel
                             v-if="selected === 'docs_dispatch' && car.dispatch"

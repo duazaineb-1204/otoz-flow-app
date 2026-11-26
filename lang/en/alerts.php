@@ -3,6 +3,7 @@
 // Alert texts for email (the app translates in the browser).
 return [
     'open' => 'Open in OTOZ Flow',
+    'payment_reversed' => 'A payment was reversed after Fully Paid (:reason). Check the BL before release.',
     'auction_sheet_missing' => 'The auction sheet is still missing.',
     'auction_invoice_missing' => 'The auction invoice is still missing.',
     'auction_invoice_payment' => 'The auction invoice is not paid yet.',

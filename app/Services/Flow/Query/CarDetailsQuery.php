@@ -13,6 +13,7 @@ use App\Models\Document;
 use App\Models\DocumentDispatch;
 use App\Models\InlandCompany;
 use App\Models\InlandRequest;
+use App\Models\PaymentEvent;
 use App\Models\ReauctionRecord;
 use App\Models\ReopenRequest;
 use App\Models\RepairCycle;
@@ -27,6 +28,7 @@ use App\Support\DocumentCatalog;
 use App\Support\InternalClaims;
 use App\Support\StageCatalog;
 use App\Support\WorkingDays;
+use Illuminate\Support\Carbon;
 
 /**
  * Everything the car drawer shows (design `drawer()` and `detailsTab()`):
@@ -126,6 +128,7 @@ final class CarDetailsQuery
             'comments' => self::comments($car),
             'inspectionFailure' => self::inspectionFailure($car),
             'dispatch' => self::dispatch($car, $rules),
+            'payments' => self::payments($car),
             // Export Certificate expiry (design banner on Export Cert).
             'ecExpiry' => CertificateExpiry::summary($car->exportCert?->ec_expiry_date),
             'inland' => $stage->key === StageCatalog::INLAND || $car->inlandRequest !== null ? self::inland($car) : null,
@@ -327,6 +330,34 @@ final class CarDetailsQuery
      *
      * @return array<string, mixed>|null
      */
+    /**
+     * Payment history and whether a reversal holds BL Release (DECISIONS.md D1).
+     *
+     * @return array{reversalOpen: bool, reversalSince: string|null, status: string|null, percentage: int|null, events: list<array<string, mixed>>}
+     */
+    private static function payments(Car $car): array
+    {
+        $finance = $car->finance;
+
+        return [
+            'reversalOpen' => $finance?->reversal_open_at !== null,
+            'reversalSince' => $finance?->reversal_open_at === null ? null : Carbon::parse($finance->reversal_open_at)->toIso8601String(),
+            'status' => $finance?->payment_status,
+            'percentage' => $finance?->payment_percentage,
+            'events' => $car->paymentEvents()->with('user:id,name')->limit(50)->get()
+                ->map(fn (PaymentEvent $e) => [
+                    'id' => $e->id,
+                    'kind' => $e->kind,
+                    'before' => $e->status_before,
+                    'after' => $e->status_after,
+                    'percentage' => $e->percentage_after,
+                    'reason' => $e->reason,
+                    'user' => $e->user?->name,
+                    'at' => $e->occurred_at->toIso8601String(),
+                ])->values()->all(),
+        ];
+    }
+
     private static function dispatch(Car $car, StageRules $rules): ?array
     {
         $records = $car->dispatches()->orderBy('dispatched_on')->orderBy('id')->get();

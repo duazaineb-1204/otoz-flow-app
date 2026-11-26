@@ -3,6 +3,7 @@
 // メール用のアラート文（アプリ内はブラウザで翻訳）。
 return [
     'open' => 'OTOZ Flowで開く',
+    'payment_reversed' => '完全入金の後に入金が取り消されました（:reason）。BLリリース前に確認してください。',
     'auction_sheet_missing' => 'オークションシートがまだありません。',
     'auction_invoice_missing' => 'オークション請求書がまだありません。',
     'auction_invoice_payment' => 'オークション請求書がまだ支払われていません。',

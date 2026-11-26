@@ -491,7 +491,8 @@
         "finance_not_fully_paid": "Waiting for full payment",
         "reauction_chosen": "Re-auction chosen: record the sale",
         "re_inspection_failed": "Re-inspection failed: decide again",
-        "reauction_in_progress": "Held while the re-auction runs"
+        "reauction_in_progress": "Held while the re-auction runs",
+        "payment_reversed": "Payment reversed: resolve before BL Release"
     },
     "board": {
         "title": "Board",
@@ -928,7 +929,9 @@
         "byHand": "set by hand",
         "why": "Why: {reason}",
         "toast": {
-            "saved": "Payment saved as set by hand for {folder}."
+            "saved": "Payment saved as set by hand for {folder}.",
+            "reversed": "Reversal recorded for {folder}.",
+            "resolved": "{folder} is fully paid again."
         },
         "status": "Payment status"
     },
@@ -1230,7 +1233,8 @@
             "reopen_requested": "Reopen request",
             "reopen_approved": "Reopen approved",
             "reopen_refused": "Reopen refused",
-            "direct_message": "Direct message"
+            "direct_message": "Direct message",
+            "payment_reversed": "Payment reversed"
         },
         "types": {
             "auction_sheet_missing": "The auction sheet is still missing (12 h after purchase).",
@@ -1251,7 +1255,8 @@
             "reopen_requested": "{user} asked to reopen {stage}: {reason}",
             "reopen_approved": "Your request to reopen {stage} was approved.",
             "reopen_refused": "Your request to reopen {stage} was refused: {reason}",
-            "direct_message": "{user}: {text}"
+            "direct_message": "{user}: {text}",
+            "payment_reversed": "{user} recorded a reversed receipt after Fully Paid: {reason}. Check the BL before release."
         },
         "settingsNote": "Choose which alerts reach you.",
         "emailNote": "Email follows the same choices: critical alerts are also emailed. Alarm rules are the same for everyone.",
@@ -1343,7 +1348,8 @@
         "ask": "Ask Finance",
         "askTitle": "Is payment confirmed for {folder}?",
         "empty": "No car is waiting at Finance.",
-        "byHandBanner": "{count} car is marked Fully Paid by hand. Check it against the bank. | {count} cars are marked Fully Paid by hand. Check them against the bank."
+        "byHandBanner": "{count} car is marked Fully Paid by hand. Check it against the bank. | {count} cars are marked Fully Paid by hand. Check them against the bank.",
+        "openCar": "Open car"
     },
     "shipmentsPage": {
         "subtitle": "{count} cars at Forwarder or later, by vessel.",
@@ -1728,5 +1734,29 @@
         "sent": "A new verification link has been sent to your email address.",
         "save": "Save",
         "saved": "Saved."
+    },
+    "payments": {
+        "title": "Payment history",
+        "empty": "No payments recorded yet.",
+        "recent": "Recent payment history",
+        "fullyPaid": "Fully paid",
+        "partly": "{percentage}% paid",
+        "unpaid": "Not paid",
+        "reverse": "Record reversal",
+        "resolve": "Paid again",
+        "reverseHelp": "The accounting ledger reversed a receipt. Record how much is still paid and why. If the car was Fully Paid, BL Release is held and everyone gets a critical alert.",
+        "resolveHelp": "The money is in again. This sets Fully Paid and lifts the BL Release hold.",
+        "stillPaid": "Still paid",
+        "reason": "Reason (who confirmed it, ledger reference)",
+        "confirmReverse": "Record reversal",
+        "confirmResolve": "Mark paid again",
+        "cancel": "Cancel",
+        "reversedBanner": "Receipt reversed after Fully Paid · {folder}.",
+        "reversedHint": "KurumaBook never applies a reversal by itself. Check whether the BL is already out and agree the next step with Finance today.",
+        "kinds": {
+            "payment": "Payment",
+            "reversal": "Reversal",
+            "resolved": "Resolved"
+        }
     }
 }

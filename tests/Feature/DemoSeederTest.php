@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Car;
+use App\Models\FinanceStage;
+use App\Models\PaymentEvent;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Database\Seeders\LookupSeeder;
@@ -26,4 +28,8 @@ it('walks the 40 design cars through their stages once', function () {
         ->and($shipped->completions()->count())->toBeGreaterThan(4)
         ->and($shipped->comments()->count())->toBe(2)
         ->and($shipped->owner_id)->not->toBeNull();
+
+    // Two reversed payments: one open (holds BL Release), one resolved.
+    expect(PaymentEvent::query()->where('kind', PaymentEvent::REVERSAL)->distinct()->count('car_id'))->toBe(2)
+        ->and(FinanceStage::query()->whereNotNull('reversal_open_at')->count())->toBe(1);
 });

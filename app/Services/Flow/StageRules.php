@@ -50,6 +50,9 @@ final class StageRules
     // Blocker codes (the UI explains each).
     public const BLOCK_NOT_FULLY_PAID = 'finance_not_fully_paid';
 
+    /** A payment was reversed after Fully Paid and is not resolved (DECISIONS.md D1). */
+    public const BLOCK_PAYMENT_REVERSED = 'payment_reversed';
+
     public const BLOCK_REAUCTION_CHOSEN = 'reauction_chosen';
 
     public const BLOCK_REINSPECTION_FAILED = 're_inspection_failed';
@@ -269,7 +272,9 @@ final class StageRules
             $blockers[] = self::BLOCK_REAUCTION_IN_PROGRESS;
         }
 
-        if ($stage === S::BL_RELEASE && ! $this->fullyPaid()) {
+        if ($stage === S::BL_RELEASE && $this->car->field(S::FINANCE, 'reversal_open_at') !== null) {
+            $blockers[] = self::BLOCK_PAYMENT_REVERSED;
+        } elseif ($stage === S::BL_RELEASE && ! $this->fullyPaid()) {
             $blockers[] = self::BLOCK_NOT_FULLY_PAID;
         }
 
