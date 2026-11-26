@@ -36,13 +36,13 @@ class AnalyticsController extends Controller
                 'days' => $card['days'],
                 'target' => $card['target'],
                 'late' => $card['late'],
-                'purchased' => $cars[$card['id']]?->purchase_date?->format('Y-m-d'),
-                'sale' => $cars[$card['id']]?->sale_price === null ? null
+                'purchased' => $cars->get($card['id'])?->purchase_date?->format('Y-m-d'),
+                'sale' => $cars->get($card['id'])?->sale_price === null ? null
                     : ['amount' => (float) $cars[$card['id']]->sale_price, 'currency' => $cars[$card['id']]->sale_currency],
-                'paidPercent' => (int) ($finance[$card['id']]?->payment_percentage ?? 0),
-                'fullyPaid' => $finance[$card['id']]?->payment_status === 'fully_paid',
+                'paidPercent' => (int) ($finance->get($card['id'])?->payment_percentage ?? 0),
+                'fullyPaid' => $finance->get($card['id'])?->payment_status === 'fully_paid',
             ])->values(),
-            'stages' => collect(StageCatalog::all())->map(fn ($stage) => ['key' => $stage->key, 'target' => $stage->targetWorkingDays])->values(),
+            'stageTargets' => collect(StageCatalog::all())->map(fn ($stage) => ['key' => $stage->key, 'target' => $stage->targetWorkingDays])->values(),
         ]);
     }
 }

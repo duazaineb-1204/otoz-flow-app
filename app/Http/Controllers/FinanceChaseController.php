@@ -31,10 +31,10 @@ class FinanceChaseController extends Controller
             'dealer' => $car['dealer'],
             'days' => $car['days'],
             'late' => $car['late'],
-            'status' => $finance[$car['id']]?->payment_status,
-            'percentage' => $finance[$car['id']]?->payment_percentage,
-            'byHand' => $finance[$car['id']]?->payment_source === SetPaymentByHand::SOURCE_MANUAL,
-            'finalInvoice' => (bool) $finance[$car['id']]?->share_final_invoice,
+            'status' => $finance->get($car['id'])?->payment_status,
+            'percentage' => $finance->get($car['id'])?->payment_percentage,
+            'byHand' => $finance->get($car['id'])?->payment_source === SetPaymentByHand::SOURCE_MANUAL,
+            'finalInvoice' => (bool) $finance->get($car['id'])?->share_final_invoice,
         ])->sortByDesc('days')->values();
 
         $byHand = Car::query()->where('lifecycle_status', Car::LIFECYCLE_ACTIVE)

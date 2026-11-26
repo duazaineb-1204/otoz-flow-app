@@ -28,7 +28,7 @@ defineOptions({ inheritAttrs: false });
  */
 const props = defineProps<{
     cars: AnalyticsCar[];
-    stages: { key: string; target: number }[];
+    stageTargets: { key: string; target: number }[];
 }>();
 
 const { t, locale } = useI18n();
@@ -42,7 +42,7 @@ const filters = reactive<AnalyticsFilters>({
 
 const shown = computed(() => filterCars(props.cars, filters));
 const figures = computed(() => tiles(shown.value));
-const byStage = computed(() => perStage(shown.value, props.stages));
+const byStage = computed(() => perStage(shown.value, props.stageTargets));
 const oldest = computed(() => aging(shown.value, japanToday()));
 const sales = computed(() => fullyPaidSales(shown.value));
 const toCollect = computed(() => stillToCollect(shown.value));
@@ -104,7 +104,7 @@ const select =
                 :aria-label="t('analytics.stage')"
             >
                 <option value="">{{ t('analytics.allStages') }}</option>
-                <option v-for="s in stages" :key="s.key" :value="s.key">
+                <option v-for="s in stageTargets" :key="s.key" :value="s.key">
                     {{ t(`stages.${s.key}`) }}
                 </option>
             </select>
@@ -146,7 +146,7 @@ const select =
                 {{ t('analytics.chartTitle') }}
             </h2>
             <svg
-                :viewBox="`0 0 ${40 + stages.length * 64} 210`"
+                :viewBox="`0 0 ${40 + stageTargets.length * 64} 210`"
                 class="h-auto w-full"
                 role="img"
                 :aria-label="t('analytics.chartTitle')"
@@ -154,7 +154,7 @@ const select =
             >
                 <line
                     x1="30"
-                    :x2="40 + stages.length * 64"
+                    :x2="40 + stageTargets.length * 64"
                     y1="170"
                     y2="170"
                     stroke="var(--line-2)"

@@ -65,7 +65,13 @@ function applyTheme(theme: Appearance): void {
  * Called once at start-up with the server's values, and again on every
  * Inertia navigation so a change made on another device is picked up.
  */
-export function syncPreferences(preferences: Preferences): void {
+export function syncPreferences(preferences: Preferences | undefined): void {
+    // Error pages and partial reloads can come without preferences: keep
+    // what we have rather than setting the language to undefined.
+    if (!preferences?.locale) {
+        return;
+    }
+
     state.locale = preferences.locale;
     state.theme = preferences.theme;
     state.uiMode = preferences.uiMode;

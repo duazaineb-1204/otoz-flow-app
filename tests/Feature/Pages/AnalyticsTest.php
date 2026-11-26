@@ -19,5 +19,5 @@ it('sends the active cars with sale, payment and age, and the stage targets', fu
             ->where('cars.0.purchased', '2026-10-01')
             ->where('cars.0.sale', ['amount' => 1000000, 'currency' => 'JPY'])
             ->where('cars.0.paidPercent', 40)
-            ->has('stages', 11));
+            ->has('stageTargets', 11));
 });

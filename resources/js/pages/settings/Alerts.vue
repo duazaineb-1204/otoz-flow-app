@@ -14,11 +14,11 @@ defineOptions({ inheritAttrs: false });
  */
 type Prefs = { critical: boolean; mentions: boolean; success: boolean };
 
-const props = defineProps<{ preferences: Prefs }>();
+const props = defineProps<{ alertPreferences: Prefs }>();
 
 const { t } = useI18n();
 const { show } = useToast();
-const prefs = reactive({ ...props.preferences });
+const prefs = reactive({ ...props.alertPreferences });
 
 function save(): void {
     router.patch(

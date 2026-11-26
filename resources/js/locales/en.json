@@ -1061,7 +1061,7 @@
     },
     "chat": {
         "title": "Chat",
-        "hint": "Type @ and a name to mention someone; they get an alert.",
+        "hint": "Type {'@'} and a name to mention someone; they get an alert.",
         "reply": "Reply",
         "replies": "{count} reply | {count} replies",
         "assignTask": "Assign as task",
@@ -1069,7 +1069,7 @@
         "quickTitle": "Quick questions",
         "replying": "Replying",
         "cancelReply": "Cancel reply",
-        "write": "Write a comment… use @Aiko to mention",
+        "write": "Write a comment… use {'@'}Aiko to mention",
         "writeReply": "Write a reply…",
         "send": "Send",
         "quick": {
@@ -1262,7 +1262,7 @@
             },
             "mentions": {
                 "title": "Mentions and tasks",
-                "description": "When someone @mentions you or assigns you an Intercom task."
+                "description": "When someone {'@'}mentions you or assigns you an Intercom task."
             },
             "success": {
                 "title": "Success messages",
@@ -1697,5 +1697,27 @@
         "setupKey": "Setup key",
         "useValue": "{field}: which value to use",
         "skip": "Skip to main content"
+    },
+    "bell": {
+        "labelUnread": "Notifications, {count} unread",
+        "markAll": "Mark all read",
+        "markOne": "Mark as read",
+        "read": "Read",
+        "loading": "Loading…",
+        "failed": "Could not load alerts. Try again.",
+        "empty": "No alerts yet.",
+        "seeAll": "See all alerts"
+    },
+    "profilePage": {
+        "head": "Profile settings",
+        "title": "Profile information",
+        "description": "Update your name and email address",
+        "name": "Name",
+        "email": "Email address",
+        "unverified": "Your email address is unverified.",
+        "resend": "Click here to resend the verification email.",
+        "sent": "A new verification link has been sent to your email address.",
+        "save": "Save",
+        "saved": "Saved."
     }
 }

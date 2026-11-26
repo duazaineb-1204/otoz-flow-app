@@ -35,6 +35,12 @@ for (const [key, english] of en) {
     assert.ok(english.trim() !== '', `${key} (en) is empty`);
     assert.ok(japanese.trim() !== '', `${key} (ja) is empty`);
     assert.deepEqual(placeholders(japanese), placeholders(english), `${key}: placeholders differ`);
+
+    // vue-i18n reads a bare @ as a link to another message and fails to
+    // render the whole component; write it as {'@'}.
+    for (const [lang, text] of [['en', english], ['ja', japanese]]) {
+        assert.ok(!/@/.test(text.replaceAll("{'@'}", '')), `${key} (${lang}): write @ as {'@'}`);
+    }
 }
 
 console.log(`localeParityRegression: ok (${en.size} strings)`);

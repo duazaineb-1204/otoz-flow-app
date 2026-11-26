@@ -1,25 +1,57 @@
-# Laravel + Vue Starter Kit
+# OTOZ Flow
 
-## Introduction
+Operations app for exporting used cars from Japan: every car (folder) moves
+through the stages Car Sale, Data Entry, Inland, Export Cert, Insp & Ship,
+Forwarder, Finance, BL Release, Docs Dispatch, Accessories and Completed,
+with documents, comments, tasks, alarms and team messages around it.
 
-Our Vue starter kit provides a robust, modern starting point for building Laravel applications with a Vue frontend using [Inertia](https://inertiajs.com).
+Laravel 13 · Inertia 3 · Vue 3.5 + TypeScript · Tailwind 4 · MySQL ·
+English and Japanese. See `PLAN.md` for the full build plan.
 
-Inertia allows you to build modern, single-page Vue applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Vue combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+## Setup (local)
 
-This Vue starter kit utilizes Vue 3 and the Composition API, TypeScript, Tailwind, and the [shadcn-vue](https://www.shadcn-vue.com) component library.
+```bash
+composer install
+npm install
+cp .env.example .env        # set DB_* to your own local MySQL database
+php artisan key:generate
+php artisan migrate:fresh --seed
+composer run dev
+```
 
-## Official Documentation
+This app uses its **own local database only**, never the shared otoz
+database.
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
+### Demo data
 
-## Contributing
+On a local machine, `php artisan migrate:fresh --seed` also loads fictional
+demo data from the design file (`DemoSeeder`):
 
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- 8 team members. Sign in as `firstname.lastname@demo.test` (for example
+  `aiko.sato@demo.test`) with password `password`. Dua Zaineb is the admin.
+  There is also `test@example.com` / `password`.
+- 40 sample cars (folders 26-890 to 26-929), walked through their stages
+  with the app's own actions: inland requests, certificate dates,
+  inspection, payment, BL, courier dispatch, documents, comments and tasks.
+  Some are cancelled, partially completed or fully completed, and one failed
+  inspection.
 
-## Code of Conduct
+Run `php artisan flow:process-alarms` afterwards to raise alarms for them.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Checks
 
-## License
+```bash
+composer run ci:check   # Pint, ESLint, Prettier, vue-tsc and the Pest tests
+```
 
-The Laravel + Vue starter kit is open-sourced software licensed under the MIT license.
+Scheduled commands (every 15 minutes): `flow:inland-timeouts`,
+`flow:process-archives`, `flow:process-alarms`.
+
+## Known limitations
+
+- **Reversed payments** are not tracked. Payments are set by hand (Finance →
+  "Set by hand"); a reversal needs a payment ledger, which is not built.
+- **OCR is not connected.** Scan & Fill uses the manual driver: you upload
+  the document and type its values. A real OCR service can be added by
+  binding another `App\Services\Ocr\OcrDriver` in `AppServiceProvider`.
+- Copilot answers from fixed, read-only lookups, not from an AI model.
