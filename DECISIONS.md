@@ -207,3 +207,15 @@ Fixed:
 The temporary clone lives in the session's scratch folder. The
 `otoz_flow_install` database was left in place; drop it with
 `DROP DATABASE otoz_flow_install;` when no longer needed.
+
+## D6. Backup
+
+- A git bundle of every branch and tag is written to
+  `C:\Projects\otoz-ops\backups\otoz-flow-app.bundle`, outside the
+  repository (`C:\Projects\otoz-ops` itself is not a git repository, so
+  the folder is in no repo at all). Nothing was pushed anywhere.
+- It is made after the last commit of this work, so it includes the
+  handover, and checked with `git bundle verify`.
+- To restore: `git clone otoz-flow-app.bundle otoz-flow-app`.
+- The bundle holds the code and history only. The local database, `.env`
+  and uploaded documents are not in it (they are not in git).
