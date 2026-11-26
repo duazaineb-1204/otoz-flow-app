@@ -10,6 +10,21 @@ English and Japanese. See `PLAN.md` for the full build plan.
 
 ## Setup (local)
 
+You need PHP 8.3 (with the `pdo_mysql`, `pdo_sqlite` (tests), `mbstring`,
+`fileinfo`, `gd`, `intl` and `zip` extensions), Composer 2, Node.js 22 with
+npm, and MySQL 8.
+
+Create an empty database and a user for it, for example in the MySQL shell
+(choose your own password):
+
+```sql
+CREATE DATABASE otoz_flow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'otoz_flow'@'localhost' IDENTIFIED BY 'choose-a-password';
+GRANT ALL PRIVILEGES ON otoz_flow.* TO 'otoz_flow'@'localhost';
+```
+
+Then:
+
 ```bash
 composer install
 npm install
@@ -18,6 +33,10 @@ php artisan key:generate
 php artisan migrate:fresh --seed
 composer run dev
 ```
+
+`composer run dev` starts the app at http://127.0.0.1:8000 together with
+Vite and the queue worker. Use `PORT=8001 composer run dev` if port 8000 is
+taken (Vite moves to the next free port by itself).
 
 This app uses its **own local database only**, never the shared otoz
 database.

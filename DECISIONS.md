@@ -174,3 +174,36 @@ in-process, one warm run):
   documents, chat, activity, payments, inland, dispatch…). Merging them
   would mean one large hand-written query per panel for a 0.2 s page;
   not worth the risk now.
+
+## D5. Clean-install proof
+
+Cloned the repository into a temporary folder and followed only the
+README, with a new empty database (`otoz_flow_install`) so the working
+database was not touched.
+
+| Step | Result |
+| --- | --- |
+| `composer install` | OK (about 5 min on this machine) |
+| `npm install` | OK (about 1.5 min) |
+| `cp .env.example .env`, set `DB_*`, `php artisan key:generate` | OK |
+| `php artisan migrate:fresh --seed` | OK (36 s, 40 demo cars) |
+| `composer run ci:check` | **failed**, then OK after the fixes below: 568 tests |
+| `composer run dev` (on port 8001) | OK: app answered, Vite ready |
+
+Fixed:
+
+- **`ci:check` on a fresh clone failed lint (46 errors) and would have
+  failed types**: the Wayfinder route helpers (`resources/js/actions`,
+  `resources/js/routes`) are generated and gitignored, and only Vite
+  created them. `ci:check` now runs `php artisan wayfinder:generate
+  --with-form` first.
+- **115 tests failed without built assets** ("Vite manifest not found"):
+  the base `TestCase` now calls `withoutVite()`, so tests never need
+  `npm run build`.
+- **README** now lists the prerequisites (PHP 8.3 and its extensions,
+  Composer 2, Node.js 22, MySQL 8), how to create the database and user,
+  the app address, and how to change the port.
+
+The temporary clone lives in the session's scratch folder. The
+`otoz_flow_install` database was left in place; drop it with
+`DROP DATABASE otoz_flow_install;` when no longer needed.
