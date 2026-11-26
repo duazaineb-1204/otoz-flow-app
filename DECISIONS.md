@@ -87,3 +87,57 @@ Left as they are, on purpose:
 - **Light mode** was not compared side by side this time (the design file
   keeps its own theme setting); no colours changed in this pass, so the
   earlier light-mode check still holds.
+
+## D3. Security review of our own code
+
+Checked, and already sound (now covered by `tests/Feature/SecurityTest.php`
+or existing tests):
+
+- **Authentication on every route.** Only sign-in, password reset,
+  two-factor, invitations and `/up` are public. A test calls every other
+  route (90 of them) as a guest and expects 401.
+- **Authorization.** Car changes go through the car policy (`update` needs
+  an active user and an active car); admin-only actions (team access,
+  reference lists, reopen decisions) check admin rights; tasks can be
+  edited only by their creator and worked only by assignees; direct
+  messages only by their two people; alerts only by their owner. Nested
+  URLs (`cars/{car}/documents/{document}`, dispatches) use scoped bindings,
+  so a document must belong to the car in the URL. A deactivated user is
+  signed out on their next request.
+- **Validation.** Every write validates its input; query-string filters
+  are matched against fixed lists.
+- **Mass assignment.** Every model lists its fillable columns; workflow
+  and lifecycle columns (stage, lifecycle, owner, creator) are not
+  fillable and change only through actions.
+- **CSRF.** No route is excluded; the app's own `fetch` calls send the
+  XSRF token.
+- **Rate limits.** Login and two-factor: 5 a minute per email and address
+  (Fortify). Copilot: 30 a minute. Scan & Fill reading: 30 a minute. Plus
+  limits on invitations, search, comments, messages and uploads.
+- **Uploads.** Type checked by content (JPG, PNG, GIF, WebP, PDF), 30 MB
+  each, at most 20 files at once; stored on the private disk and served
+  only through the authorized document controller with `nosniff` and a
+  strict content security policy.
+- **Secrets.** No key, password or `.env` file in git history (checked
+  with `git log -p --all`). The Claude key and document contents are never
+  logged.
+
+Fixed:
+
+- **Local disk file serving turned off** (`config/filesystems.php`,
+  `serve => false`). It registered a public `storage/{path}` route (signed
+  URLs only, but nothing in the app uses it), so there is now one way to
+  read a document: the authorized controller.
+- **Security headers** on every web response: `X-Frame-Options: DENY`,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+  strict-origin-when-cross-origin`, and a `Permissions-Policy` that turns
+  off camera, microphone and location.
+- **Debug forced off in production.** If `APP_DEBUG=true` is left on with
+  `APP_ENV=production`, the app switches it off at boot and logs a
+  warning. (`config/app.php` already defaults to off.)
+- **HTTPS-only session cookie in production** by default
+  (`SESSION_SECURE_COOKIE` can still override it).
+- **Rate limit on the bell's `alerts/latest`** endpoint (60 a minute).
+- **`.env.example` completed** with the `FLOW_*` settings (with their real
+  defaults, because an empty value would mean 0) and a commented
+  `SESSION_SECURE_COOKIE`.

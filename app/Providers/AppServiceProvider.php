@@ -10,6 +10,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        self::enforceProductionSafety();
 
         // Email safety (PLAN.md 4.5): outside production every email goes to
         // one safe address, or only to the log when none is set.
@@ -67,5 +69,17 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Never show debug pages in production, even if APP_DEBUG was left on
+     * (DECISIONS.md D3): error pages would expose code and settings.
+     */
+    public static function enforceProductionSafety(): void
+    {
+        if (app()->isProduction() && config('app.debug')) {
+            config(['app.debug' => false]);
+            Log::warning('APP_DEBUG was on in production and has been switched off.');
+        }
     }
 }

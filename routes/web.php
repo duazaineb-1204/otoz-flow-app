@@ -86,7 +86,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Alerts: the page, mark read, and each person's alert settings.
     Route::get('alerts', [AlertController::class, 'index'])->name('alerts');
-    Route::get('alerts/latest', [AlertController::class, 'latest'])->name('alerts.latest');
+    Route::get('alerts/latest', [AlertController::class, 'latest'])->middleware('throttle:60,1')->name('alerts.latest');
     Route::post('alerts/read-all', [AlertController::class, 'readAll'])->name('alerts.read-all');
     Route::post('alerts/{alert}/read', [AlertController::class, 'read'])->whereUuid('alert')->name('alerts.read');
     Route::get('settings/alerts', [AlertController::class, 'settings'])->name('alerts.settings');

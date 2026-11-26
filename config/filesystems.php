@@ -33,7 +33,9 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Off: documents are streamed only through DocumentController,
+            // which checks the car policy (DECISIONS.md D3).
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
