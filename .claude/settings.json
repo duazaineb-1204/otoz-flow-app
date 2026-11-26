@@ -1,6 +1,23 @@
 {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
     "permissions": {
+        "allow": [
+            "Bash(php scripts/ci-check.php)",
+            "Bash(php artisan test:*)",
+            "Bash(php artisan route:list:*)",
+            "Bash(php artisan wayfinder:generate:*)",
+            "Bash(vendor/bin/pint:*)",
+            "Bash(git status:*)",
+            "Bash(git diff:*)",
+            "Bash(git log:*)",
+            "Bash(git show:*)",
+            "Bash(node .claude/hooks/test-guardrails.cjs)",
+            "Bash(node .claude/hooks/check-mcp.cjs:*)",
+            "Bash(node tests/js/localeParityRegression.mjs)",
+            "Bash(npx eslint:*)",
+            "Bash(npx prettier:*)",
+            "Bash(npx vue-tsc:*)"
+        ],
         "deny": [
             "Edit(//C:/Projects/otoz-ops/otoz-ops/**)",
             "Write(//C:/Projects/otoz-ops/otoz-ops/**)",

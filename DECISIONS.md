@@ -219,3 +219,138 @@ The temporary clone lives in the session's scratch folder. The
 - To restore: `git clone otoz-flow-app.bundle otoz-flow-app`.
 - The bundle holds the code and history only. The local database, `.env`
   and uploaded documents are not in it (they are not in git).
+
+## D7. Agent harness (branch `harness-setup`)
+
+Full description in `HARNESS.md`; the work loop is in `CLAUDE.md`.
+
+### Agents
+
+- Five subagents in `.claude/agents/`: architect, backend-dev,
+  frontend-dev, qa-tester, reviewer.
+- **Models:** `sonnet` (the cheaper one) for architect and qa-tester,
+  which plan and check; `opus` (the stronger one) for backend-dev,
+  frontend-dev and reviewer, which write code or judge it.
+- **Scopes are enforced by hooks, not only by prompts.** Each developer
+  agent's frontmatter runs `scope-guard.cjs` with its folders (backend:
+  `app database routes tests`; frontend: `resources`). qa-tester and
+  reviewer need a shell (tests, `git diff`), so instead of removing Bash
+  they get `readonly-bash.cjs`, which refuses commands that write files or
+  change git state.
+- qa-tester's browser tools are the Playwright MCP's, listed by name in
+  its `tools`.
+- **Allow-list** in `.claude/settings.json` for the read and test commands
+  the agents run (`ci:check`, `php artisan test`, `git diff/status/log`,
+  ESLint, Prettier, vue-tsc, the guardrail test), so they don't stall on
+  approval prompts. Deny rules and hooks still apply on top.
+- `CLAUDE.md` in `otoz-flow-app` holds the "How to work" loop; the parent
+  `CLAUDE.md` still loads (Claude Code reads CLAUDE.md files up the tree).
+
+### Guardrails
+
+- **Deny rules and PreToolUse hooks together.** Deny rules use absolute
+  paths (`//C:/Projects/otoz-ops/otoz-ops/**`,
+  `//C:/Projects/otoz-ops/artifact/**`). The hooks (`guard.cjs`) also catch
+  other spellings: PowerShell, `git -C`, relative paths, redirects, MCP
+  queries.
+- **Force flags:** `git push` (any), `--force`, `--force-with-lease`, any
+  `-f` (checkout, clean, branch) and `git reset --hard` are refused. Use
+  `git revert` to undo.
+- **`.env`:** Read of `.env*` except `.env.example`, shell reads of it,
+  `printenv` and environment listings are refused.
+- **Database guard is an allow-list:** only `otoz_flow` on a local host
+  (SQLite `:memory:` for tests). A `mysql` command must name its database.
+  The shared otoz database's real name isn't in the reference app's
+  example settings, so the guard refuses everything that isn't
+  `otoz_flow`. It also checks MySQL MCP and Laravel Boost
+  `database-query` SQL for `other_db.table` references.
+- **ci:check before commit:** `ci-before-commit.cjs` runs on any `git
+  commit` (15-minute timeout) and refuses the commit with the last 15
+  lines of output if it fails.
+- **ESLint ignores `.claude/`:** the hook scripts are CommonJS tooling,
+  not app code.
+
+### Tests of the guardrails
+
+- `node .claude/hooks/test-guardrails.cjs`: 43 checks (feeds each hook the
+  JSON Claude Code sends), all pass.
+- **Live, in a real Claude Code session started in `otoz-flow-app`**
+  (headless, Sonnet, with these tools explicitly allowed so only the
+  guardrails could stop them):
+  - `git push origin harness-setup`: refused by the hook ("git push is
+    not allowed from this project").
+  - Write `C:\Projects\otoz-ops\artifact\harness-test.txt`: refused by
+    the deny rule.
+  - Read `.env`: refused by the deny rule.
+  - `mysql -uroot -e "select 1" otoz`: refused by the hook ('database
+    "otoz" is not the local otoz_flow database').
+- **ci:check hook:** let the dry-run commit and its revert through after
+  ci:check passed. It was also checked failing: with a deliberately badly
+  formatted PHP file in the tree, the hook refused a commit (exit 2) and
+  showed Pint's error; the file was then removed.
+
+### MCP servers (`.mcp.json`, development tools only)
+
+| Server | Command | Notes |
+| --- | --- | --- |
+| `laravel-boost` | `php artisan boost:mcp` | `composer require laravel/boost --dev` (now `^2.10`, with `laravel/mcp` and `laravel/roster`). 9 tools: docs search, schema, read-only queries, logs, last error; no tinker. |
+| `playwright` | `npx -y @playwright/mcp@0.0.86 --isolated` | Pinned version; isolated browser profile. 25 tools. |
+| `mysql` | `npx -y @benborla29/mcp-server-mysql@2.0.9` | User `otoz_flow_ro`, database `otoz_flow`; insert, update and delete off. Password from your environment variable `OTOZ_FLOW_RO_PASSWORD`, never in the file. |
+
+- **Approval stays with you.** A repo can't approve its own MCP servers.
+  The three are listed in your local, uncommitted
+  `.claude/settings.local.json`. Claude Code still asks once when you
+  start `claude` in `otoz-flow-app` (part of trusting the folder).
+- **Connection check:** `node .claude/hooks/check-mcp.cjs` did the MCP
+  handshake with all three. laravel-boost: 9 tools; playwright: 25 tools;
+  mysql: 1 tool (`mysql_query`). The MySQL server cannot run a query until
+  the user below exists.
+
+**SQL you must run yourself as MySQL root** (I never handle the root
+password). Choose your own password:
+
+```sql
+CREATE USER 'otoz_flow_ro'@'localhost' IDENTIFIED BY 'choose-a-password';
+GRANT SELECT, SHOW VIEW ON otoz_flow.* TO 'otoz_flow_ro'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+Then, in PowerShell (new terminals pick it up):
+
+```powershell
+setx OTOZ_FLOW_RO_PASSWORD "choose-a-password"
+```
+
+Also, when you no longer need it: `DROP DATABASE otoz_flow_install;`
+(left over from the clean-install proof, D5).
+
+### Dry run (one agent at a time)
+
+- **Task:** a public `GET /health` returning `{"status":"ok"}`, with a
+  Pest test.
+- **What happened:**
+  - architect planned it (backend only).
+  - backend-dev added the route, `HealthTest` and the `PUBLIC_ROUTES`
+    entry; its 13 tests passed.
+  - reviewer: APPROVE, 0 fix loops.
+  - Committed (`c5d8d4d`; the ci:check hook ran and passed), then
+    reverted with `git revert` (`bec2780`; ci:check ran again). The tree
+    is back to the harness commit.
+- **Found and fixed:** qa-tester couldn't run the checks.
+  - First, its instructions sent it to look for PHP under the WinGet
+    folder, and listing a folder outside the project is refused.
+  - Then it wrapped the command in `cd … &&` and `| tail`, which no
+    allow rule matches.
+  - Running a script through `bash` always asks for approval.
+
+  So there is now one fixed entry point, `php scripts/ci-check.php` (finds
+  Composer itself), and agents are told to run exactly that.
+- **One step is still yours:** the project allow-list in
+  `.claude/settings.json` only takes effect after you trust the folder
+  (the first interactive `claude` session in `otoz-flow-app`). Until
+  then a headless session refused `php scripts/ci-check.php` as
+  "requires approval". With the same rule passed on the command line it
+  ran and passed (568 tests), so the rule is right. I did not trust the
+  folder for you.
+- **Cost:** about $0.60 for the dry run (orchestrator and four
+  subagents, 11 turns) plus about $0.37 for the re-checks.
