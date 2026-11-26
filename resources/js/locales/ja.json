@@ -135,7 +135,7 @@
         "afternoon": "こんにちは、{name}さん",
         "evening": "こんばんは、{name}さん",
         "addCar": "車両を追加",
-        "summary": "ボード上の車両{cars}台 · 遅延{late}台 · ブロック{blocked}台。",
+        "summary": "{late}台がステージ目標超過、{waiting}台がOps外の対応待ち、あなたのインターコムタスクは{tasks}件です。",
         "tiles": {
             "late": "遅延車両",
             "waiting": "相手の対応待ち",
@@ -148,7 +148,20 @@
         "waitingOn": "相手の対応待ち",
         "leaving": "今週出港",
         "noneLeaving": "今後7日間に出港する車両はありません。",
-        "etd": "ETD {date}"
+        "etd": "ETD {date}",
+        "scan": "書類をスキャン",
+        "tour": "ツアーを見る",
+        "tileSubs": {
+            "late": "がステージ目標超過",
+            "waiting": "入金・otoz.ai・検査",
+            "intercom": "あなたの未完了タスク",
+            "financeChase": "台が全額入金前"
+        },
+        "introTitle": "新しいレイアウト。",
+        "introBody": "旧ボードの機能はすべてここにあります: ステージ、ドロワー、インターコム、結果。各車両に次にやることと止まっている理由が表示されます。",
+        "dismiss": "閉じる",
+        "japan": "日本",
+        "pakistan": "パキスタン"
     },
     "settings": {
         "profile": "プロフィール",
@@ -1300,7 +1313,7 @@
         }
     },
     "carsPage": {
-        "subtitle": "全{count}台（すべての状態）。行をクリックすると車両を開きます。",
+        "subtitle": "すべてのライフサイクルの車両を一か所に。",
         "search": "車両を検索…",
         "searchIn": "検索対象",
         "sort": "並び順",
@@ -1330,8 +1343,11 @@
             "car": "車両",
             "chassis": "車台番号",
             "destination": "仕向地",
-            "status": "ステージ / 状態",
-            "owner": "担当"
+            "status": "ステータス",
+            "owner": "担当",
+            "dealer": "ディーラー",
+            "payment": "入金",
+            "days": "ステージ日数"
         },
         "empty": "該当する車両はありません。",
         "prev": "前へ",
@@ -1339,7 +1355,7 @@
         "page": "{pages}ページ中{page}ページ"
     },
     "financeChase": {
-        "subtitle": "入金確認中の車両{count}台（待ちの長い順）。",
+        "subtitle": "入金確認の車両は、KurumaBookが全額入金を報告するまでBLリリースに進めません。入金率の低い車両から優先してフォローしてください。",
         "paid": "入金",
         "waiting": "待ち日数",
         "invoice": "最終請求書",
@@ -1349,10 +1365,13 @@
         "askTitle": "{folder}の入金は確認できましたか？",
         "empty": "入金確認待ちの車両はありません。",
         "byHandBanner": "{count}台が手動で全額入金になっています。銀行の記録と照合してください。 | {count}台が手動で全額入金になっています。銀行の記録と照合してください。",
-        "openCar": "車両を開く"
+        "openCar": "車両を開く",
+        "buyer": "買主",
+        "payment": "入金",
+        "action": "操作"
     },
     "shipmentsPage": {
-        "subtitle": "フォワーダー以降の車両{count}台（船ごと）。",
+        "subtitle": "フォワーダー段階の本船・ETD・ETAで車両をまとめて表示。",
         "empty": "フォワーダー以降の車両はまだありません。",
         "noVessel": "船名未定",
         "eta": "ETA {date}",
@@ -1360,7 +1379,7 @@
         "boarded": "船積済み"
     },
     "outcomes": {
-        "subtitle": "車両の結果: キャンセル、再オークション、回収待ちの請求、税務書類の不足、完了、アーカイブ。",
+        "subtitle": "通常フローを外れた車両と、回収待ちの金額。",
         "tabs": {
             "cancelled": "キャンセル",
             "reauction": "再オークション",
@@ -1377,7 +1396,7 @@
         "archiveNote": "過去{months}か月にアーカイブされた車両。データは削除されません。"
     },
     "analytics": {
-        "subtitle": "稼働中の車両: 現在の位置、目標に対する所要日数、金額。",
+        "subtitle": "車両がどこで滞留し、どれだけのコストになっているか。棒や数字をクリックすると該当車両を表示します。",
         "dealer": "ディーラー",
         "destination": "仕向地",
         "stage": "ステージ",
@@ -1404,7 +1423,10 @@
     "palette": {
         "title": "コマンドパレット",
         "addCar": "車両を追加",
-        "nothing": "見つかりません。"
+        "nothing": "見つかりません。",
+        "cars": "車両",
+        "actions": "操作",
+        "keys": "↑↓ で移動 · Enter で開く · Esc で閉じる"
     },
     "teamPage": {
         "subtitle": "チーム全員（拠点ごと）: 役割、オンライン状況、担当中の仕事。",
@@ -1425,7 +1447,7 @@
         "message": "メッセージ"
     },
     "help": {
-        "subtitle": "車両がFlowをどう進むか、Flowが確認するルール、用語集。",
+        "subtitle": "車両の流れ、略語の意味、Flowが確認するルール。",
         "tour": "ツアーを見る",
         "done": "完了",
         "howTitle": "車両の流れ",
@@ -1597,10 +1619,10 @@
         "note": "回答はAIではなく、最新データの決まった照会から作られます。",
         "chips": {
             "carStatus": "この車両はどこで、何が遅れていますか？",
-            "stuck": "遅れている車両は？",
-            "unpaid": "入金が済んでいない車両は何台？",
-            "tasks": "期限切れのタスクは？",
-            "stages": "ステージごとの台数は？"
+            "late": "遅れている車両は？",
+            "unpaid": "入金待ちの車両は？",
+            "stages": "パイプラインを要約",
+            "tasks": "期限切れのタスクは？"
         },
         "answers": {
             "car": "{folder} は {stage} に {days} 日間あり、状態は{lifecycle}、未解決のアラームは {alarms} 件です。",
@@ -1624,7 +1646,10 @@
             "partially_completed": "一部完了",
             "fully_completed": "完全完了",
             "cancelled": "キャンセル"
-        }
+        },
+        "newChat": "新しいチャット",
+        "pilot": "パイロット · オン",
+        "ask": "コパイロットに質問"
     },
     "security": {
         "head": "セキュリティ設定",

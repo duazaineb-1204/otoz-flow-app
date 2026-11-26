@@ -114,7 +114,7 @@ function ask(car: Row): void {
         </div>
 
         <section class="overflow-x-auto rounded-2xl bg-surface shadow-card">
-            <table class="w-full min-w-[640px] text-[13px]">
+            <table class="w-full min-w-[820px] text-[13px]">
                 <thead class="text-left text-[11.5px] text-ink-3">
                     <tr>
                         <th class="px-4 py-2 font-semibold">
@@ -122,6 +122,12 @@ function ask(car: Row): void {
                         </th>
                         <th class="px-2 py-2 font-semibold">
                             {{ t('carsPage.cols.car') }}
+                        </th>
+                        <th class="px-2 py-2 font-semibold">
+                            {{ t('financeChase.buyer') }}
+                        </th>
+                        <th class="px-2 py-2 font-semibold">
+                            {{ t('financeChase.payment') }}
                         </th>
                         <th class="px-2 py-2 font-semibold">
                             {{ t('financeChase.paid') }}
@@ -132,7 +138,9 @@ function ask(car: Row): void {
                         <th class="px-2 py-2 font-semibold">
                             {{ t('financeChase.invoice') }}
                         </th>
-                        <th class="px-2 py-2"></th>
+                        <th class="px-2 py-2 text-right font-semibold">
+                            {{ t('financeChase.action') }}
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -152,10 +160,21 @@ function ask(car: Row): void {
                             </button>
                         </td>
                         <td class="px-2 py-2">
-                            {{ car.title
-                            }}<span v-if="car.dealer" class="text-ink-3">
-                                · {{ car.dealer }}</span
-                            >
+                            {{ car.title }}
+                        </td>
+                        <td class="px-2 py-2 text-ink-2">
+                            {{ car.dealer ?? '—' }}
+                        </td>
+                        <td class="px-2 py-2">
+                            {{
+                                car.status === 'fully_paid'
+                                    ? t('payments.fullyPaid')
+                                    : car.status
+                                      ? t('payments.partly', {
+                                            percentage: car.percentage ?? 0,
+                                        })
+                                      : t('payments.unpaid')
+                            }}
                         </td>
                         <td class="px-2 py-2">
                             <Pill

@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { watchDebounced } from '@vueuse/core';
+import { Plus } from 'lucide-vue-next';
 import { reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Chip from '@/components/flow/Chip.vue';
 import PageHeader from '@/components/flow/PageHeader.vue';
 import Pill from '@/components/flow/Pill.vue';
 import SegmentedControl from '@/components/flow/SegmentedControl.vue';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useAddCar } from '@/composables/useAddCar';
 import { useCarDrawer } from '@/composables/useCarDrawer';
 import { index as carsIndex } from '@/routes/cars';
 
@@ -26,6 +29,11 @@ type Row = {
     lifecycle: string;
     stage: string;
     owner: string | null;
+    dealer: string | null;
+    payment: string | null;
+    paid: number | null;
+    reversed: boolean;
+    days: number | null;
     purchaseDate: string | null;
 };
 type Mode = 'all' | 'folder' | 'chassis' | 'country';
@@ -53,6 +61,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const { openAddCar } = useAddCar();
 const { openCar } = useCarDrawer();
 const form = reactive({ ...props.filters });
 const chips: Chip[] = [
@@ -92,7 +101,13 @@ const lifecycleTone = (lifecycle: string) =>
         <PageHeader
             :title="t('nav.cars')"
             :description="t('carsPage.subtitle', { count: cars.total })"
-        />
+        >
+            <template #actions>
+                <Button data-test="cars-add-car" @click="openAddCar">
+                    <Plus class="size-4" />{{ t('today.addCar') }}
+                </Button>
+            </template>
+        </PageHeader>
 
         <div class="flex flex-wrap items-center gap-2">
             <Input
@@ -149,16 +164,19 @@ const lifecycleTone = (lifecycle: string) =>
                             {{ t('carsPage.cols.car') }}
                         </th>
                         <th class="px-2 py-2 font-semibold">
-                            {{ t('carsPage.cols.chassis') }}
+                            {{ t('carsPage.cols.status') }}
                         </th>
                         <th class="px-2 py-2 font-semibold">
                             {{ t('carsPage.cols.destination') }}
                         </th>
                         <th class="px-2 py-2 font-semibold">
-                            {{ t('carsPage.cols.status') }}
+                            {{ t('carsPage.cols.dealer') }}
                         </th>
                         <th class="px-2 py-2 font-semibold">
-                            {{ t('carsPage.cols.owner') }}
+                            {{ t('carsPage.cols.payment') }}
+                        </th>
+                        <th class="px-2 py-2 text-right font-semibold">
+                            {{ t('carsPage.cols.days') }}
                         </th>
                     </tr>
                 </thead>
@@ -173,11 +191,13 @@ const lifecycleTone = (lifecycle: string) =>
                         <td class="px-4 py-2 font-mono font-semibold text-navy">
                             {{ car.folderNo }}
                         </td>
-                        <td class="px-2 py-2">{{ car.title }}</td>
-                        <td class="px-2 py-2 font-mono text-[12px]">
-                            {{ car.chassisNo }}
+                        <td class="px-2 py-2">
+                            {{ car.title }}
+                            <span
+                                class="block font-mono text-[11px] text-ink-3"
+                                >{{ car.chassisNo }}</span
+                            >
                         </td>
-                        <td class="px-2 py-2">{{ car.destination ?? '—' }}</td>
                         <td class="px-2 py-2">
                             <Pill :tone="lifecycleTone(car.lifecycle)">{{
                                 car.lifecycle === 'active'
@@ -185,8 +205,25 @@ const lifecycleTone = (lifecycle: string) =>
                                     : t(`drawer.lifecycle.${car.lifecycle}`)
                             }}</Pill>
                         </td>
+                        <td class="px-2 py-2">{{ car.destination ?? '—' }}</td>
                         <td class="px-2 py-2 text-ink-2">
-                            {{ car.owner ?? '—' }}
+                            {{ car.dealer ?? '—' }}
+                        </td>
+                        <td class="px-2 py-2">
+                            <Pill v-if="car.reversed" tone="bad">{{
+                                t('payments.kinds.reversal')
+                            }}</Pill>
+                            <Pill
+                                v-else-if="car.payment"
+                                :tone="
+                                    car.payment === 'fully_paid' ? 'ok' : 'warn'
+                                "
+                                >{{ car.paid ?? 0 }}%</Pill
+                            >
+                            <span v-else class="text-ink-3">—</span>
+                        </td>
+                        <td class="px-2 py-2 text-right tabular-nums">
+                            {{ car.days ?? '—' }}
                         </td>
                     </tr>
                 </tbody>

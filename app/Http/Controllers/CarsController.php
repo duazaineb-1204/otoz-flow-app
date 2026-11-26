@@ -38,7 +38,7 @@ class CarsController extends Controller
         }
 
         $cars = self::chip($searched, $chip)
-            ->with(['make:id,name', 'carModel:id,name', 'destinationCountry:id,name', 'destinationPort:id,name', 'owner:id,name'])
+            ->with(['make:id,name', 'carModel:id,name', 'destinationCountry:id,name', 'destinationPort:id,name', 'owner:id,name', 'dealer:id,name', 'finance:id,car_id,payment_status,payment_percentage,reversal_open_at'])
             ->when($sort === 'newest', fn ($query) => $query->latest('id'))
             ->when($sort === 'oldest', fn ($query) => $query->oldest('id'))
             ->when($sort === 'folder', fn ($query) => $query->orderBy('folder_no'))
@@ -54,6 +54,12 @@ class CarsController extends Controller
                 'lifecycle' => $car->lifecycle_status,
                 'stage' => StageCatalog::forNumber((int) $car->current_stage)->key,
                 'owner' => $car->owner?->name,
+                'dealer' => $car->dealer?->name,
+                'payment' => $car->finance?->payment_status,
+                'paid' => $car->finance?->payment_percentage,
+                'reversed' => $car->finance?->reversal_open_at !== null,
+                'days' => $car->lifecycle_status === Car::LIFECYCLE_ACTIVE && $car->stage_entered_at
+                    ? (int) $car->stage_entered_at->diffInDays(now()) : null,
                 'purchaseDate' => $car->purchase_date?->format('Y-m-d'),
             ]);
 

@@ -18,8 +18,13 @@ class SearchController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
 
+        // An empty or one-letter query lists the first active cars (design:
+        // the palette opens on its Cars section).
         if (mb_strlen($q) < 2) {
-            return response()->json(['cars' => []]);
+            return response()->json(['cars' => Car::query()
+                ->where('lifecycle_status', Car::LIFECYCLE_ACTIVE)->orderBy('folder_no')->limit(6)
+                ->with(['make:id,name', 'carModel:id,name'])->get()
+                ->map(fn (Car $car) => self::row($car))]);
         }
 
         $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
@@ -32,15 +37,23 @@ class SearchController extends Controller
                 ->orWhereHas('carModel', fn ($m) => $m->where('name', 'like', $like)))
             ->with(['make:id,name', 'carModel:id,name'])
             ->orderByRaw('folder_no like ? desc', [$q.'%'])->latest('id')->limit(8)->get()
-            ->map(fn (Car $car) => [
-                'id' => $car->id,
-                'folderNo' => $car->folder_no,
-                'title' => trim(($car->make?->name ?? '').' '.($car->carModel?->name ?? '')),
-                'chassisNo' => $car->chassis_no,
-                'lifecycle' => $car->lifecycle_status,
-                'stage' => StageCatalog::forNumber((int) $car->current_stage)->key,
-            ]);
+            ->map(fn (Car $car) => self::row($car));
 
         return response()->json(['cars' => $cars]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function row(Car $car): array
+    {
+        return [
+            'id' => $car->id,
+            'folderNo' => $car->folder_no,
+            'title' => trim(($car->make?->name ?? '').' '.($car->carModel?->name ?? '')),
+            'chassisNo' => $car->chassis_no,
+            'lifecycle' => $car->lifecycle_status,
+            'stage' => StageCatalog::forNumber((int) $car->current_stage)->key,
+        ];
     }
 }

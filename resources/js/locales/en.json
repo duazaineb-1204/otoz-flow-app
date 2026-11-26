@@ -135,7 +135,7 @@
         "afternoon": "Good afternoon, {name}",
         "evening": "Good evening, {name}",
         "addCar": "Add car",
-        "summary": "{cars} cars on the board · {late} late · {blocked} blocked.",
+        "summary": "{late} cars are past their stage target, {waiting} are waiting on someone outside Ops, and you have {tasks} Intercom tasks.",
         "tiles": {
             "late": "Late cars",
             "waiting": "Waiting on others",
@@ -148,7 +148,20 @@
         "waitingOn": "Waiting on others",
         "leaving": "Leaving port this week",
         "noneLeaving": "No car sails in the next 7 days.",
-        "etd": "ETD {date}"
+        "etd": "ETD {date}",
+        "scan": "Scan a document",
+        "tour": "Take the tour",
+        "tileSubs": {
+            "late": "past their stage target",
+            "waiting": "payment, otoz.ai, inspection",
+            "intercom": "open tasks for you",
+            "financeChase": "cars not Fully Paid"
+        },
+        "introTitle": "New layout.",
+        "introBody": "Everything from the old board is here: stages, drawer, Intercom, outcomes. Cars now show what to do next and why they are blocked.",
+        "dismiss": "Dismiss",
+        "japan": "Japan",
+        "pakistan": "Pakistan"
     },
     "settings": {
         "profile": "Profile",
@@ -1300,7 +1313,7 @@
         }
     },
     "carsPage": {
-        "subtitle": "{count} cars, every lifecycle. Click a row to open the car.",
+        "subtitle": "Every car in every lifecycle, in one place.",
         "search": "Search cars…",
         "searchIn": "Search in",
         "sort": "Sort",
@@ -1330,8 +1343,11 @@
             "car": "Car",
             "chassis": "Chassis",
             "destination": "Destination",
-            "status": "Stage / status",
-            "owner": "Owner"
+            "status": "Status",
+            "owner": "Owner",
+            "dealer": "Dealer",
+            "payment": "Payment",
+            "days": "Days in stage"
         },
         "empty": "No car matches.",
         "prev": "Previous",
@@ -1339,7 +1355,7 @@
         "page": "Page {page} of {pages}"
     },
     "financeChase": {
-        "subtitle": "{count} cars at Finance, longest waiting first.",
+        "subtitle": "Cars at Finance cannot reach BL Release until KurumaBook reports Fully Paid. Chase the lowest paid share first.",
         "paid": "Paid",
         "waiting": "Waiting",
         "invoice": "Final invoice",
@@ -1349,10 +1365,13 @@
         "askTitle": "Is payment confirmed for {folder}?",
         "empty": "No car is waiting at Finance.",
         "byHandBanner": "{count} car is marked Fully Paid by hand. Check it against the bank. | {count} cars are marked Fully Paid by hand. Check them against the bank.",
-        "openCar": "Open car"
+        "openCar": "Open car",
+        "buyer": "Buyer",
+        "payment": "Payment",
+        "action": "Action"
     },
     "shipmentsPage": {
-        "subtitle": "{count} cars at Forwarder or later, by vessel.",
+        "subtitle": "Cars grouped by vessel, from the Forwarder stage's vessel, ETD and ETA.",
         "empty": "No car at Forwarder or later yet.",
         "noVessel": "No vessel yet",
         "eta": "ETA {date}",
@@ -1360,7 +1379,7 @@
         "boarded": "Boarded"
     },
     "outcomes": {
-        "subtitle": "How cars ended up: cancelled, re-auctioned, claims still to recover, missing tax papers, completed and archived.",
+        "subtitle": "Where cars go when they leave the normal flow, and money still to recover.",
         "tabs": {
             "cancelled": "Cancelled",
             "reauction": "Re-auction",
@@ -1377,7 +1396,7 @@
         "archiveNote": "Archived cars of the last {months} months. Rows are never deleted."
     },
     "analytics": {
-        "subtitle": "Active cars: where they are, how long they take against each target, and the money.",
+        "subtitle": "Where cars wait and what that costs. Click any bar or number to see the cars behind it.",
         "dealer": "Dealer",
         "destination": "Destination",
         "stage": "Stage",
@@ -1404,7 +1423,10 @@
     "palette": {
         "title": "Command palette",
         "addCar": "Add car",
-        "nothing": "Nothing found."
+        "nothing": "Nothing found.",
+        "cars": "Cars",
+        "actions": "Actions",
+        "keys": "↑↓ to move · Enter to open · Esc to close"
     },
     "teamPage": {
         "subtitle": "Everyone on the team, by office: role, who is online and what they are working on.",
@@ -1425,7 +1447,7 @@
         "message": "Message"
     },
     "help": {
-        "subtitle": "How a car moves through Flow, the rules it checks, and the words we use.",
+        "subtitle": "How a car moves, what the short words mean, and the rules Flow checks for you.",
         "tour": "Take the tour",
         "done": "Done",
         "howTitle": "How a car moves",
@@ -1597,10 +1619,10 @@
         "note": "Answers come from fixed lookups on live data, not from an AI model.",
         "chips": {
             "carStatus": "Where is this car and what is late?",
-            "stuck": "Which cars are stuck?",
-            "unpaid": "How many cars are unpaid?",
-            "tasks": "Which tasks are overdue?",
-            "stages": "How many cars are in each stage?"
+            "late": "Which cars are late?",
+            "unpaid": "Which cars need payment?",
+            "stages": "Summarise the pipeline",
+            "tasks": "Which tasks are overdue?"
         },
         "answers": {
             "car": "{folder} is in {stage} for {days} day(s), {lifecycle}, with {alarms} open alarm(s).",
@@ -1624,7 +1646,10 @@
             "partially_completed": "partially completed",
             "fully_completed": "fully completed",
             "cancelled": "cancelled"
-        }
+        },
+        "newChat": "New chat",
+        "pilot": "Pilot · on",
+        "ask": "Ask Copilot"
     },
     "security": {
         "head": "Security settings",

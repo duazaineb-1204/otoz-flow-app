@@ -5,6 +5,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CopilotController from '@/actions/App/Http/Controllers/CopilotController';
 import PageHeader from '@/components/flow/PageHeader.vue';
+import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCarDrawer } from '@/composables/useCarDrawer';
@@ -31,9 +32,7 @@ const question = ref('');
 const turns = ref<Turn[]>([]);
 const busy = ref(false);
 
-const chips = props.car
-    ? ['carStatus']
-    : ['stuck', 'unpaid', 'tasks', 'stages'];
+const chips = props.car ? ['carStatus'] : ['late', 'unpaid', 'stages', 'tasks'];
 
 function xsrf(): string {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -128,7 +127,18 @@ async function vote(turn: Turn, helpful: boolean): Promise<void> {
                     ? t('copilot.aboutCar', { folder: car.folder_no })
                     : t('copilot.subtitle')
             "
-        />
+        >
+            <template #actions>
+                <Pill tone="ok">{{ t('copilot.pilot') }}</Pill>
+                <Button
+                    variant="secondary"
+                    :disabled="turns.length === 0"
+                    data-test="copilot-new-chat"
+                    @click="turns = []"
+                    >{{ t('copilot.newChat') }}</Button
+                >
+            </template>
+        </PageHeader>
 
         <section
             class="flex min-h-[420px] flex-col rounded-2xl bg-surface shadow-card"

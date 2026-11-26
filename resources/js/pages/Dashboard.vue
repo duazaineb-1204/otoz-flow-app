@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { AlertTriangle, Clock, Lock, Plus } from 'lucide-vue-next';
-import { computed } from 'vue';
+import {
+    AlertTriangle,
+    Clock,
+    Info,
+    Lock,
+    Play,
+    Plus,
+    ScanLine,
+    X,
+} from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PageHeader from '@/components/flow/PageHeader.vue';
 import Pill from '@/components/flow/Pill.vue';
@@ -16,7 +25,7 @@ import { nextActionText } from '@/lib/board';
 import { japanToday } from '@/lib/inland';
 import type { TaskRow } from '@/lib/tasks';
 import { daysUntil } from '@/lib/tasks';
-import { board, intercom } from '@/routes';
+import { board, help, intercom, scan } from '@/routes';
 import { chase as financeChase } from '@/routes/finance';
 
 defineOptions({ inheritAttrs: false });
@@ -65,13 +74,46 @@ const greetingKey = computed(() => {
           ? 'today.afternoon'
           : 'today.evening';
 });
-const dateLine = computed(() =>
-    new Date().toLocaleDateString(locale.value === 'ja' ? 'ja-JP' : 'en-GB', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-    }),
-);
+// Design: "FRIDAY 20 NOVEMBER · JAPAN 18:00 · PAKISTAN 14:00".
+const dateLine = computed(() => {
+    const lang = locale.value === 'ja' ? 'ja-JP' : 'en-GB';
+    const clock = (timeZone: string) =>
+        new Date().toLocaleTimeString(lang, {
+            timeZone,
+            hour: '2-digit',
+            minute: '2-digit',
+        });
+
+    return [
+        new Date().toLocaleDateString(lang, {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+        }),
+        `${t('today.japan')} ${clock('Asia/Tokyo')}`,
+        `${t('today.pakistan')} ${clock('Asia/Karachi')}`,
+    ].join(' · ');
+});
+
+// The "New layout" banner with the tour, until dismissed (per browser).
+const INTRO_KEY = 'flow.introDismissed';
+const showIntro = ref(true);
+
+try {
+    showIntro.value = localStorage.getItem(INTRO_KEY) !== '1';
+} catch {
+    // Storage blocked: keep showing the banner.
+}
+
+function dismissIntro(): void {
+    showIntro.value = false;
+
+    try {
+        localStorage.setItem(INTRO_KEY, '1');
+    } catch {
+        // Nothing to remember it in.
+    }
+}
 
 function due(task: TaskRow): string {
     const days = daysUntil(task.dueOn, today);
@@ -83,16 +125,35 @@ function due(task: TaskRow): string {
           : t('tasks.inDays', { days });
 }
 
-const tiles = computed(() => [
-    { key: 'late', value: props.summary.late, href: board() },
-    { key: 'waiting', value: props.summary.waiting, href: intercom() },
-    { key: 'intercom', value: props.summary.intercom, href: intercom() },
-    {
-        key: 'financeChase',
-        value: props.summary.financeChase,
-        href: financeChase(),
-    },
-]);
+const tiles = computed(
+    () =>
+        [
+            {
+                key: 'late',
+                value: props.summary.late,
+                href: board(),
+                tone: 'bad',
+            },
+            {
+                key: 'waiting',
+                value: props.summary.waiting,
+                href: intercom(),
+                tone: 'warn',
+            },
+            {
+                key: 'intercom',
+                value: props.summary.intercom,
+                href: intercom(),
+                tone: 'info',
+            },
+            {
+                key: 'financeChase',
+                value: props.summary.financeChase,
+                href: financeChase(),
+                tone: 'ok',
+            },
+        ] as const,
+);
 </script>
 
 <template>
@@ -104,9 +165,9 @@ const tiles = computed(() => [
             :title="t(greetingKey, { name: firstName })"
             :description="
                 t('today.summary', {
-                    cars: summary.cars,
                     late: summary.late,
-                    blocked: summary.blocked,
+                    waiting: summary.waiting,
+                    tasks: summary.intercom,
                 })
             "
         >
@@ -116,11 +177,40 @@ const tiles = computed(() => [
                         ><Clock class="size-4" />{{ t('tasks.brief') }}</Link
                     >
                 </Button>
+                <Button variant="secondary" as-child>
+                    <Link :href="scan()"
+                        ><ScanLine class="size-4" />{{ t('today.scan') }}</Link
+                    >
+                </Button>
                 <Button data-test="today-add-car" @click="openAddCar">
                     <Plus class="size-4" />{{ t('today.addCar') }}
                 </Button>
             </template>
         </PageHeader>
+
+        <div
+            v-if="showIntro"
+            class="flex items-start gap-2.5 rounded-xl bg-info-bg px-3.5 py-2.5 text-[12.5px]"
+            data-test="intro-banner"
+        >
+            <Info class="mt-0.5 size-4 shrink-0 text-info" />
+            <div class="flex-1">
+                <b>{{ t('today.introTitle') }}</b> {{ t('today.introBody') }}
+                <Button size="sm" variant="secondary" class="ml-1.5" as-child>
+                    <Link :href="help({ query: { tour: 1 } })"
+                        ><Play class="size-3.5" />{{ t('today.tour') }}</Link
+                    >
+                </Button>
+            </div>
+            <button
+                type="button"
+                class="rounded-md p-1 text-ink-3 hover:bg-surface"
+                :aria-label="t('today.dismiss')"
+                @click="dismissIntro"
+            >
+                <X class="size-4" />
+            </button>
+        </div>
 
         <div
             v-for="alert in critical"
@@ -155,9 +245,8 @@ const tiles = computed(() => [
                 :href="tile.href"
                 :label="t(`today.tiles.${tile.key}`)"
                 :value="tile.value"
-                :tone="
-                    tile.key === 'late' && tile.value > 0 ? 'bad' : 'neutral'
-                "
+                :sub="t(`today.tileSubs.${tile.key}`)"
+                :tone="tile.tone"
                 :data-test="`tile-${tile.key}`"
             />
         </div>

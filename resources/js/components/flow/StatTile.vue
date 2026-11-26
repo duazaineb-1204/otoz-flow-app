@@ -12,10 +12,12 @@ withDefaults(
     defineProps<{
         value: string | number;
         label: string;
+        /** Small line under the number (design: "past their stage target"). */
+        sub?: string;
         tone?: Tone;
         href?: NonNullable<InertiaLinkProps['href']>;
     }>(),
-    { tone: 'neutral', href: undefined },
+    { tone: 'neutral', href: undefined, sub: undefined },
 );
 
 const edge: Record<Tone, string> = {
@@ -38,10 +40,11 @@ const edge: Record<Tone, string> = {
             edge[tone],
         ]"
     >
+        <span class="text-[12.5px] font-[550] text-ink-2">{{ label }}</span>
         <span class="text-[26px] font-[650] tracking-[-0.02em] tabular-nums">{{
             value
         }}</span>
-        <span class="text-[12.5px] font-[550] text-ink-2">{{ label }}</span>
+        <span v-if="sub" class="text-[11.5px] text-ink-3">{{ sub }}</span>
         <slot />
     </component>
 </template>

@@ -37,7 +37,7 @@ class FinanceChaseController extends Controller
             'percentage' => $finance->get($car['id'])?->payment_percentage,
             'byHand' => $finance->get($car['id'])?->payment_source === SetPaymentByHand::SOURCE_MANUAL,
             'finalInvoice' => (bool) $finance->get($car['id'])?->share_final_invoice,
-        ])->sortByDesc('days')->values();
+        ])->sortBy([['percentage', 'asc'], ['days', 'desc']])->values();
 
         $byHand = Car::query()->where('lifecycle_status', Car::LIFECYCLE_ACTIVE)
             ->whereHas('finance', fn ($q) => $q->where('payment_source', SetPaymentByHand::SOURCE_MANUAL)->where('payment_status', 'fully_paid'))

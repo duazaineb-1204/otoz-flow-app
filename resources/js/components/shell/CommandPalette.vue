@@ -40,7 +40,7 @@ type CarHit = {
     lifecycle: string;
     stage: string;
 };
-type Item = { key: string; label: string; hint?: string; run: () => void };
+type Item = { key: string; label: string; sub?: string; run: () => void };
 
 const { t } = useI18n();
 const { open } = useCommandPalette();
@@ -69,11 +69,19 @@ whenever(
     () => (open.value = true),
 );
 
+async function search(q: string): Promise<void> {
+    const response = await fetch(SearchController.url({ query: { q } }), {
+        headers: { Accept: 'application/json' },
+    });
+    cars.value = (await response.json()).cars;
+}
+
 watch(open, (value) => {
     if (value) {
         query.value = '';
         cars.value = [];
         active.value = 0;
+        void search('');
     }
 });
 
@@ -82,16 +90,7 @@ watchDebounced(
     async (q) => {
         active.value = 0;
 
-        if (q.trim().length < 2) {
-            cars.value = [];
-
-            return;
-        }
-
-        const response = await fetch(SearchController.url({ query: { q } }), {
-            headers: { Accept: 'application/json' },
-        });
-        cars.value = (await response.json()).cars;
+        await search(q.trim().length < 2 ? '' : q);
     },
     { debounce: 200 },
 );
@@ -117,10 +116,14 @@ const items = computed<Item[]>(() => {
     const carItems = cars.value.map((car) => ({
         key: `car-${car.id}`,
         label: `${car.folderNo} · ${car.title}`,
-        hint:
+        sub: [
+            car.chassisNo,
             car.lifecycle === 'active'
                 ? t(`stages.${car.stage}`)
                 : t(`drawer.lifecycle.${car.lifecycle}`),
+        ]
+            .filter(Boolean)
+            .join(' · '),
         run: () => openCar(car.id),
     }));
 
@@ -174,28 +177,47 @@ function onKey(e: KeyboardEvent): void {
                 />
             </div>
             <ul class="max-h-[50vh] overflow-auto py-1" role="listbox">
-                <li
-                    v-for="(item, index) in items"
-                    :key="item.key"
-                    role="option"
-                    :aria-selected="index === active"
-                    class="flex cursor-pointer items-center gap-2 px-4 py-2 text-[13px] aria-selected:bg-surface-2"
-                    @mouseenter="active = index"
-                    @click="run(item)"
-                >
-                    <Car
-                        v-if="item.key.startsWith('car-')"
-                        class="size-4 text-ink-3"
-                    />
-                    <span class="flex-1 truncate">{{ item.label }}</span>
-                    <span v-if="item.hint" class="text-[11.5px] text-ink-3">{{
-                        item.hint
-                    }}</span>
-                    <CornerDownLeft
-                        v-if="index === active"
-                        class="size-3.5 text-ink-3"
-                    />
-                </li>
+                <template v-for="(item, index) in items" :key="item.key">
+                    <li
+                        v-if="
+                            index === 0 ||
+                            item.key.startsWith('car-') !==
+                                items[index - 1].key.startsWith('car-')
+                        "
+                        role="presentation"
+                        class="px-4 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide text-ink-3 uppercase"
+                    >
+                        {{
+                            item.key.startsWith('car-')
+                                ? t('palette.cars')
+                                : t('palette.actions')
+                        }}
+                    </li>
+                    <li
+                        role="option"
+                        :aria-selected="index === active"
+                        class="flex cursor-pointer items-center gap-2 px-4 py-2 text-[13px] aria-selected:bg-surface-2"
+                        @mouseenter="active = index"
+                        @click="run(item)"
+                    >
+                        <Car
+                            v-if="item.key.startsWith('car-')"
+                            class="size-4 text-ink-3"
+                        />
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate">{{ item.label }}</span>
+                            <span
+                                v-if="item.sub"
+                                class="block truncate text-[11.5px] text-ink-3"
+                                >{{ item.sub }}</span
+                            >
+                        </span>
+                        <CornerDownLeft
+                            v-if="index === active"
+                            class="size-3.5 text-ink-3"
+                        />
+                    </li>
+                </template>
                 <li
                     v-if="items.length === 0"
                     class="px-4 py-6 text-center text-[13px] text-ink-2"
@@ -203,6 +225,9 @@ function onKey(e: KeyboardEvent): void {
                     {{ t('palette.nothing') }}
                 </li>
             </ul>
+            <p class="border-t border-line px-4 py-2 text-[11px] text-ink-3">
+                {{ t('palette.keys') }}
+            </p>
         </DialogContent>
     </Dialog>
 </template>

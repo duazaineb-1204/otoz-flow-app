@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { router, usePage } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { useEventListener, useMediaQuery } from '@vueuse/core';
+import { Sparkles } from 'lucide-vue-next';
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CarDrawer from '@/components/car/CarDrawer.vue';
@@ -13,6 +14,7 @@ import CommandPalette from '@/components/shell/CommandPalette.vue';
 import NewTaskDialog from '@/components/tasks/NewTaskDialog.vue';
 import { useAddCar } from '@/composables/useAddCar';
 import { useToast } from '@/composables/useToast';
+import { copilot } from '@/routes';
 
 /**
  * The signed-in app shell (design `.app`): rail on the left (232px, or 68px
@@ -140,6 +142,13 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
     <AppTabBar @open-menu="railOpen = true" />
     <AddCarDialog />
     <NewTaskDialog />
+    <Link
+        v-if="!page.url.startsWith('/copilot')"
+        :href="copilot()"
+        class="fixed right-5 bottom-5 z-40 flex items-center gap-1.5 rounded-full bg-navy px-4 py-2.5 text-[13px] font-semibold text-navy-ink shadow-card hover:opacity-90 max-[620px]:hidden"
+        data-test="ask-copilot"
+        ><Sparkles class="size-4" />{{ t('copilot.ask') }}</Link
+    >
     <CommandPalette />
     <CarDrawer />
     <ToastHost />

@@ -4,6 +4,8 @@ namespace App\Http\Middleware;
 
 use App\Models\Car;
 use App\Models\Invitation;
+use App\Models\Task;
+use App\Models\TaskAssignee;
 use App\Services\Flow\Query\CarDetailsQuery;
 use App\Support\Preferences;
 use App\Support\StageCatalog;
@@ -56,6 +58,8 @@ class HandleInertiaRequests extends Middleware
             // The 11 steps (StageCatalog is the only definition).
             'stages' => StageCatalog::toArray(),
             'railCollapsed' => $request->cookie('rail_collapsed') === 'true',
+            // The rail's count badges (design): a few small counts.
+            'railCounts' => fn () => $this->railCounts($request),
             // The car drawer: open on any page whose URL has ?car=<id>.
             'drawer' => fn () => $this->drawer($request),
             // A one-off message for the toast: {key, params}, translated in the browser.
@@ -83,5 +87,28 @@ class HandleInertiaRequests extends Middleware
         $car = Car::find((int) $id);
 
         return $car !== null && $user->can('view', $car) ? CarDetailsQuery::for($car) : null;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function railCounts(Request $request): array
+    {
+        $user = $request->user();
+
+        if ($user === null) {
+            return [];
+        }
+
+        $active = Car::query()->where('lifecycle_status', Car::LIFECYCLE_ACTIVE);
+
+        return [
+            'board' => (clone $active)->count(),
+            'finance' => (clone $active)->where('current_stage', StageCatalog::get(StageCatalog::FINANCE)->number)->count(),
+            'intercom' => TaskAssignee::query()->where('user_id', $user->id)
+                ->where('status', '!=', TaskAssignee::COMPLETED)
+                ->whereHas('task', fn ($q) => $q->where('status', Task::OPEN))->count(),
+            'alerts' => $user->unreadNotifications()->count(),
+        ];
     }
 }

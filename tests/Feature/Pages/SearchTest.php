@@ -13,7 +13,8 @@ it('finds cars by folder or chassis for the command palette', function () {
 
     $this->actingAs($user)->getJson(route('search', ['q' => '26-40']))->assertOk()->assertJsonCount(2, 'cars');
     $this->actingAs($user)->getJson(route('search', ['q' => 'GRS210']))->assertJsonPath('cars.0.folderNo', '26-401');
-    $this->actingAs($user)->getJson(route('search', ['q' => 'x']))->assertJsonCount(0, 'cars');
+    // A one-letter query lists the first active cars (the palette's Cars section).
+    $this->actingAs($user)->getJson(route('search', ['q' => 'x']))->assertJsonPath('cars.0.folderNo', '26-401');
     auth()->logout();
     $this->getJson(route('search', ['q' => '26']))->assertUnauthorized();
 });

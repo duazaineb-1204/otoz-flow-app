@@ -25,10 +25,10 @@ final class Copilot
 
         return match (true) {
             $car !== null => $this->car($car),
+            Str::contains($text, ['task', 'todo', 'タスク']) => $this->tasks(),
             Str::contains($text, ['stuck', 'late', 'overdue', 'alarm', '遅れ', 'アラーム']) => $this->stuck(),
             Str::contains($text, ['pay', 'unpaid', 'finance', '入金', '支払']) => $this->unpaid(),
-            Str::contains($text, ['task', 'todo', 'タスク']) => $this->tasks(),
-            Str::contains($text, ['stage', 'how many', 'count', '台数', 'ステージ']) => $this->stages(),
+            Str::contains($text, ['stage', 'how many', 'count', 'pipeline', 'summar', '台数', 'ステージ', 'パイプライン', '要約']) => $this->stages(),
             default => ['key' => 'unknown', 'params' => [], 'trail' => [], 'carId' => null],
         };
     }

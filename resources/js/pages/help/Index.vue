@@ -49,7 +49,11 @@ const WORDS = [
 ] as const;
 const TOUR = ['board', 'drawer', 'complete', 'documents', 'alerts'] as const;
 
-const tourOpen = ref(false);
+// Today's 'Take the tour' opens Help with ?tour=1.
+const tourOpen = ref(
+    typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('tour'),
+);
 const tourStep = ref(0);
 </script>
 

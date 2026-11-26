@@ -32,7 +32,19 @@ const page = usePage();
 const { getInitials } = useInitials();
 
 const user = computed(() => page.props.auth.user);
-const groups = useRailNav();
+// Count badges (design): from the shared railCounts prop; alerts are "hot".
+const groups = computed(() => {
+    const counts = (page.props.railCounts ?? {}) as Record<string, number>;
+
+    return useRailNav().map((group) => ({
+        ...group,
+        items: group.items.map((item) => ({
+            ...item,
+            count: counts[item.key] || undefined,
+            hot: item.key === 'alerts',
+        })),
+    }));
+});
 const iconOnly = computed(() => props.collapsed && !props.phone);
 </script>
 
@@ -99,8 +111,19 @@ const iconOnly = computed(() => props.collapsed && !props.phone);
                     class="min-w-0 text-[12.5px] leading-[1.3]"
                 >
                     <span class="block truncate">{{ user.name }}</span>
-                    <small class="block text-[#8ea3bd]">{{
-                        user.is_admin ? t('shell.admin') : t('shell.member')
+                    <small class="block truncate text-[#8ea3bd]">{{
+                        user.title
+                            ? [
+                                  user.title,
+                                  user.office
+                                      ? t(`teamPage.offices.${user.office}`)
+                                      : null,
+                              ]
+                                  .filter(Boolean)
+                                  .join(' · ')
+                            : user.is_admin
+                              ? t('shell.admin')
+                              : t('shell.member')
                     }}</small>
                 </span>
             </DropdownMenuTrigger>
