@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    // Scan & Fill document reading (PLAN.md 5.2). Never log the key.
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL'),
+    ],
+
+    // claude (Claude API) or fake (fixed sample values, used by the tests).
+    'document_reader' => [
+        'driver' => env('OCR_DRIVER', 'claude'),
+    ],
+
 ];

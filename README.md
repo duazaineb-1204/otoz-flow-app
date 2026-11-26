@@ -38,6 +38,33 @@ demo data from the design file (`DemoSeeder`):
 
 Run `php artisan flow:process-alarms` afterwards to raise alarms for them.
 
+### Scan & Fill (document reading)
+
+Scan & Fill reads export certificates, inspection certificates, auction
+sheets and B/L copies, and suggests the values for the car's fields. Set in
+`.env`:
+
+```dotenv
+OCR_DRIVER=claude          # claude = read with the Claude API; fake = fixed sample values
+ANTHROPIC_API_KEY=         # your Claude API key (never commit it)
+ANTHROPIC_MODEL=           # optional; empty uses claude-opus-5-5
+```
+
+- The reader only suggests values. They appear pre-filled and editable,
+  values the reader was unsure about must be ticked as checked, and nothing
+  is saved until you press **Apply**.
+- If the key is missing or reading fails, the page says why (in English and
+  Japanese) and you can type the values by hand.
+- Files: JPG, PNG, GIF, WebP or PDF, up to 30 MB. Only people who may
+  upload documents to the car can read one.
+- Tests always use `OCR_DRIVER=fake` (set in `phpunit.xml`) and never call
+  the API.
+
+**Privacy:** with `OCR_DRIVER=claude`, the uploaded document is sent to the
+Claude API (Anthropic) to be read. Don't use it for documents that must not
+leave your systems. The app never logs the API key or the document
+contents; on an error it logs only the error type.
+
 ## Checks
 
 ```bash
@@ -51,7 +78,4 @@ Scheduled commands (every 15 minutes): `flow:inland-timeouts`,
 
 - **Reversed payments** are not tracked. Payments are set by hand (Finance →
   "Set by hand"); a reversal needs a payment ledger, which is not built.
-- **OCR is not connected.** Scan & Fill uses the manual driver: you upload
-  the document and type its values. A real OCR service can be added by
-  binding another `App\Services\Ocr\OcrDriver` in `AppServiceProvider`.
 - Copilot answers from fixed, read-only lookups, not from an AI model.

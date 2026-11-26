@@ -3,8 +3,9 @@
 namespace App\Providers;
 
 use App\Models\User;
-use App\Services\Ocr\ManualDriver;
-use App\Services\Ocr\OcrDriver;
+use App\Services\DocumentReader\ClaudeReader;
+use App\Services\DocumentReader\DocumentReader;
+use App\Services\DocumentReader\FakeReader;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -20,8 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Scan & Fill: no OCR service yet (PLAN.md 5.2), so values are typed.
-        $this->app->bind(OcrDriver::class, ManualDriver::class);
+        // Scan & Fill (PLAN.md 5.2): OCR_DRIVER=claude reads with the Claude
+        // API; fake returns fixed sample values and never calls anything.
+        $this->app->bind(DocumentReader::class, fn () => match (config('services.document_reader.driver')) {
+            'fake' => new FakeReader,
+            default => new ClaudeReader(config('services.anthropic.key'), config('services.anthropic.model')),
+        });
     }
 
     /**

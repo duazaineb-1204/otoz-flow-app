@@ -57,6 +57,8 @@ const rows = reactive<
 >({});
 const results = ref<Record<string, string>>({});
 const busy = ref(false);
+// Why reading failed (scan.errors.*), or null. Manual entry still works.
+const readError = ref<string | null>(null);
 
 const keys = computed(() =>
     type.value ? Object.values(props.fields[type.value] ?? {}).flat() : [],
@@ -107,16 +109,34 @@ async function read(): Promise<void> {
     }
 
     step.value = 'reading';
+    readError.value = null;
     const body = new FormData();
+    body.append('car_id', String(props.car?.id ?? ''));
     body.append('type', type.value);
     body.append('file', file.value);
-    const response = await fetch(ScanController.read.url(), {
-        method: 'POST',
-        headers: headers(),
-        body,
-    });
-    const found: Record<string, { value: string; confidence: number }> =
-        response.ok ? (await response.json()).values : {};
+    let found: Record<string, { value: string; confidence: number }> = {};
+
+    try {
+        const response = await fetch(ScanController.read.url(), {
+            method: 'POST',
+            headers: headers(),
+            body,
+        });
+        const json = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+            found = json.values ?? {};
+        } else {
+            readError.value =
+                typeof json.error === 'string'
+                    ? json.error
+                    : json.errors?.file
+                      ? 'file'
+                      : 'unavailable';
+        }
+    } catch {
+        readError.value = 'unavailable';
+    }
 
     for (const key of keys.value) {
         rows[key] = {
@@ -339,10 +359,24 @@ const savedText = (key: string) => {
             data-test="scan-review"
         >
             <p
-                v-if="driver === 'manual'"
+                v-if="readError"
+                role="alert"
+                class="rounded-xl bg-warn-bg px-3.5 py-2.5 text-[12.5px]"
+                data-test="scan-error"
+            >
+                {{ t(`scan.errors.${readError}`) }}
+                {{ t('scan.typeInstead') }}
+            </p>
+            <p
+                v-else-if="
+                    Object.values(rows).some((r) => r.use === 'document')
+                "
                 class="rounded-xl bg-info-bg px-3.5 py-2.5 text-[12.5px]"
             >
-                {{ t('scan.manualNote') }}
+                {{ t('scan.readNote') }}
+            </p>
+            <p v-else class="rounded-xl bg-info-bg px-3.5 py-2.5 text-[12.5px]">
+                {{ t('scan.nothingFound') }} {{ t('scan.typeInstead') }}
             </p>
             <table class="w-full text-[13px]">
                 <thead class="text-left text-[11.5px] text-ink-3">

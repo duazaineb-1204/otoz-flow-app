@@ -1531,7 +1531,8 @@
     "scan": {
         "subtitle": "Upload a document, check the values against the car, and apply them in one go.",
         "drivers": {
-            "manual": "No OCR connected: type the values"
+            "claude": "Read by Claude",
+            "fake": "Sample reader (no API)"
         },
         "steps": {
             "upload": "1 Upload",
@@ -1545,7 +1546,6 @@
         "createCar": "Create car",
         "read": "Read the document",
         "reading": "Reading the document…",
-        "manualNote": "No OCR service is connected yet, so nothing was read. Type the values from the document; they are checked like any other change.",
         "field": "Field",
         "saved": "Saved",
         "document": "From the document",
@@ -1557,7 +1557,16 @@
         "appliedTitle": "Applied",
         "notSaved": "Not saved",
         "failed": "Could not be saved.",
-        "another": "Scan another"
+        "another": "Scan another",
+        "readNote": "Claude read these values. Check each one: values marked as unsure need a tick. Nothing is saved until you press Apply.",
+        "nothingFound": "Nothing could be read for these fields.",
+        "typeInstead": "You can type the values from the document instead.",
+        "errors": {
+            "not_configured": "Document reading is not set up (no Claude API key).",
+            "unavailable": "The document could not be read right now (the reading service did not answer).",
+            "unreadable": "The document could not be read clearly.",
+            "file": "This file cannot be read: use a JPG, PNG, GIF, WebP or PDF under 30 MB."
+        }
     },
     "messages": {
         "title": "Messages",
