@@ -137,7 +137,7 @@ Fixed:
   warning. (`config/app.php` already defaults to off.)
 - **HTTPS-only session cookie in production** by default
   (`SESSION_SECURE_COOKIE` can still override it).
-- **Rate limit on the bell's `alerts/latest`** endpoint (60 a minute).
+- **Rate limit on the bell's `alerts/latest`** endpoint (60 a minute). (Endpoint removed in D8: the bell now reads the shared `alertState` prop.)
 - **`.env.example` completed** with the `FLOW_*` settings (with their real
   defaults, because an empty value would mean 0) and a commented
   `SESSION_SECURE_COOKIE`.
@@ -354,3 +354,22 @@ Also, when you no longer need it: `DROP DATABASE otoz_flow_install;`
   folder for you.
 - **Cost:** about $0.60 for the dry run (orchestrator and four
   subagents, 11 turns) plus about $0.37 for the re-checks.
+
+## D8. One shared alert state, polled every 30 seconds (branch `fix-alert-counts`)
+
+- **Bug:** after "Read" or "Mark all read" in the bell, the rail's Alerts
+  badge kept the old number until a reload. The bell reloaded `auth`
+  (its own count) but the rail read a second copy in `railCounts`.
+- **Fix:** one shared prop, `alertState` (`app/Support/AlertFeed.php`):
+  `{unread, latest (8), critical (up to 3 unread)}`. The bell, the rail
+  badge and Today's critical banner all read it through
+  `useAlertState()`. `auth.unreadAlerts`, `railCounts.alerts`, Today's own
+  `critical` prop and the bell's `alerts/latest` JSON endpoint are gone.
+- Marking read changes the shared state at once in the browser, then the
+  server reloads only `alertState`, so all three update together.
+- **Near real time:** the app layout uses Inertia's `usePoll` every 30
+  seconds with `only: ['alertState']` and `background: 'pause'` (Inertia
+  stops the timer while the tab is hidden). No new packages.
+- Tests: `tests/Feature/Alerts/BellTest.php` (shared state, partial
+  reload after read and read-all) and `tests/js/alertsRegression.mjs`
+  (instant local update, poll settings).

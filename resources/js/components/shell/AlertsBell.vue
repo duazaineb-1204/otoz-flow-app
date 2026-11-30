@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Bell } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AlertController from '@/actions/App/Http/Controllers/AlertController';
 import Pill from '@/components/flow/Pill.vue';
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover';
+import { useAlertState } from '@/composables/useAlertState';
 import { useCarDrawer } from '@/composables/useCarDrawer';
 import type { AlertRow } from '@/lib/alerts';
-import { alertText, levelTone } from '@/lib/alerts';
+import { ALERT_PROPS, alertText, levelTone } from '@/lib/alerts';
 import { alerts as alertsPage } from '@/routes';
 
 /**
@@ -22,61 +22,29 @@ import { alerts as alertsPage } from '@/routes';
 defineProps<{ buttonClass: string }>();
 
 const { t, locale } = useI18n();
-const page = usePage();
 const { openCar } = useCarDrawer();
+// The shared alert state: the same value as the rail badge and Today.
+const { unread, latest: rows, markRead: markId, markAllRead } = useAlertState();
 
 const open = ref(false);
-const loading = ref(false);
-const failed = ref(false);
-const rows = ref<AlertRow[]>([]);
 
-const unread = computed(
-    () => (page.props.auth.unreadAlerts as number | undefined) ?? 0,
-);
-
-async function load(): Promise<void> {
-    loading.value = true;
-    failed.value = false;
-
-    try {
-        const response = await fetch(AlertController.latest.url(), {
-            headers: { Accept: 'application/json' },
-        });
-
-        if (!response.ok) {
-            throw new Error(String(response.status));
-        }
-
-        rows.value = ((await response.json()) as { alerts: AlertRow[] }).alerts;
-    } catch {
-        failed.value = true;
-    } finally {
-        loading.value = false;
-    }
-}
-
+// Opening the pop-up fetches the freshest alerts (only that prop).
 function toggle(value: boolean): void {
     open.value = value;
 
     if (value) {
-        void load();
+        router.reload({ only: ALERT_PROPS });
     }
 }
 
-const visit = { preserveScroll: true, preserveState: true, only: ['auth'] };
-
 function markRead(alert: AlertRow): void {
-    if (alert.read) {
-        return;
+    if (!alert.read) {
+        markId(alert.id);
     }
-
-    alert.read = true;
-    router.post(AlertController.read.url({ alert: alert.id }), {}, visit);
 }
 
 function markAll(): void {
-    rows.value.forEach((alert) => (alert.read = true));
-    router.post(AlertController.readAll.url(), {}, visit);
+    markAllRead();
 }
 
 function choose(alert: AlertRow): void {
@@ -141,19 +109,7 @@ function when(iso: string): string {
             </div>
 
             <p
-                v-if="loading && !rows.length"
-                class="px-3.5 py-6 text-center text-[12.5px] text-ink-3"
-            >
-                {{ t('bell.loading') }}
-            </p>
-            <p
-                v-else-if="failed"
-                class="px-3.5 py-6 text-center text-[12.5px] text-bad"
-            >
-                {{ t('bell.failed') }}
-            </p>
-            <p
-                v-else-if="!rows.length"
+                v-if="!rows.length"
                 class="px-3.5 py-6 text-center text-[12.5px] text-ink-2"
             >
                 {{ t('bell.empty') }}

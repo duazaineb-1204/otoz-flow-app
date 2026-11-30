@@ -17,8 +17,8 @@ import Pill from '@/components/flow/Pill.vue';
 import StatTile from '@/components/flow/StatTile.vue';
 import { Button } from '@/components/ui/button';
 import { useAddCar } from '@/composables/useAddCar';
+import { useAlertState } from '@/composables/useAlertState';
 import { useCarDrawer } from '@/composables/useCarDrawer';
-import type { AlertRow } from '@/lib/alerts';
 import { alertText } from '@/lib/alerts';
 import type { BoardCar } from '@/lib/board';
 import { nextActionText } from '@/lib/board';
@@ -55,10 +55,12 @@ const props = defineProps<{
         etd: string | null;
         port: string | null;
     }[];
-    critical: (AlertRow & { id: string })[];
 }>();
 
 const { t, locale } = useI18n();
+// Critical alerts from the shared alert state, so marking one read in the
+// bell clears it here too.
+const { critical } = useAlertState();
 const { openAddCar } = useAddCar();
 const { openCar } = useCarDrawer();
 const page = usePage();

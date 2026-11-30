@@ -128,7 +128,7 @@ it('shows the Alerts page, marks read, and saves alert settings', function () {
     $first = $this->user->notifications()->first();
 
     $this->actingAs($this->user)->get(route('alerts'))
-        ->assertInertia(fn (Assert $page) => $page->component('alerts/Index')->has('alerts', 2)->where('auth.unreadAlerts', 2));
+        ->assertInertia(fn (Assert $page) => $page->component('alerts/Index')->has('alerts', 2)->where('alertState.unread', 2));
 
     $this->actingAs($this->user)->post(route('alerts.read', $first->id));
     expect($this->user->unreadNotifications()->count())->toBe(1);

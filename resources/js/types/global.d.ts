@@ -1,3 +1,4 @@
+import type { AlertState } from '@/lib/alerts';
 import type { Auth } from '@/types/auth';
 import type { CarDetails } from '@/types/car';
 import type { Stage } from '@/types/stage';
@@ -25,6 +26,7 @@ declare module '@inertiajs/core' {
             railCollapsed: boolean;
             stages: Stage[];
             drawer: CarDetails | null;
+            alertState: AlertState | null;
             flash: {
                 toast: {
                     key: string;

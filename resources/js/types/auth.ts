@@ -13,7 +13,6 @@ export type User = {
 
 export type Auth = {
     user: User;
-    unreadAlerts?: number;
     can: {
         manageTeam: boolean;
         manageLookups: boolean;

@@ -16,6 +16,55 @@ export type AlertRow = {
     params: Record<string, string | number | null>;
 };
 
+/**
+ * The shared `alertState` prop (app/Support/AlertFeed.php): the one value
+ * the bell, the rail's Alerts badge and Today's critical banner all read.
+ */
+export type AlertState = {
+    unread: number;
+    latest: AlertRow[];
+    critical: AlertRow[];
+};
+
+/** The props an alert change reloads, and the only ones the poll asks for. */
+export const ALERT_PROPS = ['alertState'];
+
+/** Refresh every 30 seconds; Inertia's poll stops while the tab is hidden. */
+export const ALERT_POLL = {
+    interval: 30_000,
+    request: { only: ALERT_PROPS },
+    options: { background: 'pause' as const },
+};
+
+/**
+ * Mark one alert read in the shared state right away (the server confirms
+ * a moment later), so every badge drops together. Returns false when it
+ * was already read.
+ */
+export function markReadIn(state: AlertState, id: string): boolean {
+    const row = state.latest.find((alert) => alert.id === id);
+
+    if (row?.read) {
+        return false;
+    }
+
+    if (row) {
+        row.read = true;
+    }
+
+    state.critical = state.critical.filter((alert) => alert.id !== id);
+    state.unread = Math.max(0, state.unread - 1);
+
+    return true;
+}
+
+/** Mark everything read in the shared state right away. */
+export function markAllReadIn(state: AlertState): void {
+    state.latest.forEach((alert) => (alert.read = true));
+    state.critical = [];
+    state.unread = 0;
+}
+
 export type AlertFilter =
     'all' | 'unread' | 'action' | 'mention' | 'deadline' | 'stage';
 

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\JsonResponse;
+use App\Support\AlertFeed;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
@@ -19,31 +19,7 @@ class AlertController extends Controller
     {
         return Inertia::render('alerts/Index', [
             'alerts' => $request->user()->notifications()->latest()->limit(200)->get()
-                ->map(fn (DatabaseNotification $n) => [
-                    'id' => $n->id,
-                    'read' => $n->read_at !== null,
-                    'at' => $n->created_at->toIso8601String(),
-                    ...$n->data,
-                ])->values(),
-        ]);
-    }
-
-    /**
-     * The bell's pop-up: the latest alerts and the unread count.
-     */
-    public function latest(Request $request): JsonResponse
-    {
-        $user = $request->user();
-
-        return response()->json([
-            'unread' => $user->unreadNotifications()->count(),
-            'alerts' => $user->notifications()->latest()->limit(8)->get()
-                ->map(fn (DatabaseNotification $n) => [
-                    'id' => $n->id,
-                    'read' => $n->read_at !== null,
-                    'at' => $n->created_at->toIso8601String(),
-                    ...$n->data,
-                ])->values(),
+                ->map(fn (DatabaseNotification $n) => AlertFeed::row($n))->values(),
         ]);
     }
 

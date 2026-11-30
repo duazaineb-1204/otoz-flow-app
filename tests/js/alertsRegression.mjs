@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { alertText, filterAlerts, levelTone } from '../../resources/js/lib/alerts.ts';
+import { ALERT_POLL, ALERT_PROPS, alertText, filterAlerts, levelTone, markAllReadIn, markReadIn } from '../../resources/js/lib/alerts.ts';
 
 /*
  * Alerts page: the filters, level colours, and the sentence with stage
@@ -35,5 +35,31 @@ assert.equal(
     alertText(alert(7, { type: 'missing_documents', params: { stage: 'forwarder', documents: 'copy_bl,ed_document' } }), t),
     'alerts.types.missing_documents{"stage":"stages.forwarder","documents":"docs.copy_bl, docs.ed_document"}',
 );
+
+// One shared alert state: marking read changes the unread count, the
+// bell's row and Today's critical list in the same object, at once.
+const state = {
+    unread: 3,
+    latest: [alert('a'), alert('b', { level: 'critical' }), alert('c', { read: true })],
+    critical: [alert('b', { level: 'critical' }), alert('old', { level: 'critical' })],
+};
+assert.equal(markReadIn(state, 'b'), true);
+assert.equal(state.unread, 2);
+assert.equal(state.latest[1].read, true);
+assert.deepEqual(state.critical.map((a) => a.id), ['old']);
+assert.equal(markReadIn(state, 'c'), false, 'already read: no second request');
+assert.equal(state.unread, 2);
+assert.equal(markReadIn(state, 'old'), true, 'older than the bell list still counts');
+assert.equal(state.unread, 1);
+assert.deepEqual(state.critical, []);
+markAllReadIn(state);
+assert.equal(state.unread, 0);
+assert.ok(state.latest.every((a) => a.read));
+
+// The poll: every 30 seconds, only the alert state, paused when hidden.
+assert.equal(ALERT_POLL.interval, 30000);
+assert.deepEqual(ALERT_POLL.request.only, ['alertState']);
+assert.deepEqual(ALERT_PROPS, ['alertState']);
+assert.equal(ALERT_POLL.options.background, 'pause');
 
 console.log('alertsRegression: ok');

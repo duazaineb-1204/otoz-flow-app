@@ -8,7 +8,6 @@ use App\Models\TaskAssignee;
 use App\Services\Flow\Query\BoardQuery;
 use App\Support\StageCatalog;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\DatabaseNotification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -69,10 +68,7 @@ class TodayController extends Controller
             'myTasks' => $myTasks,
             'waiting' => $waiting,
             'leaving' => $leaving,
-            'critical' => $user->unreadNotifications()->latest()->limit(20)->get()
-                ->filter(fn (DatabaseNotification $n) => ($n->data['level'] ?? null) === 'critical')
-                ->take(3)
-                ->map(fn (DatabaseNotification $n) => ['id' => $n->id, ...$n->data])->values(),
+            // Critical alerts come from the shared alertState prop.
         ]);
     }
 }

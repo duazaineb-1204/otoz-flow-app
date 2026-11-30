@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { Link, router, usePage, usePoll } from '@inertiajs/vue3';
 import { useEventListener, useMediaQuery } from '@vueuse/core';
 import { Sparkles } from 'lucide-vue-next';
 import { computed, onUnmounted, ref, watch } from 'vue';
@@ -14,6 +14,7 @@ import CommandPalette from '@/components/shell/CommandPalette.vue';
 import NewTaskDialog from '@/components/tasks/NewTaskDialog.vue';
 import { useAddCar } from '@/composables/useAddCar';
 import { useToast } from '@/composables/useToast';
+import { ALERT_POLL } from '@/lib/alerts';
 import { copilot } from '@/routes';
 
 /**
@@ -22,6 +23,11 @@ import { copilot } from '@/routes';
  * overlay and a tab bar appears at the bottom.
  */
 const page = usePage();
+
+// Near real time alerts: every 30 seconds reload only the shared alert
+// state (bell, rail badge, Today). Inertia pauses the poll while the tab
+// is hidden and resumes it when the tab is shown again.
+usePoll(ALERT_POLL.interval, ALERT_POLL.request, ALERT_POLL.options);
 
 const phone = useMediaQuery('(max-width: 820px)');
 const collapsed = ref(page.props.railCollapsed);

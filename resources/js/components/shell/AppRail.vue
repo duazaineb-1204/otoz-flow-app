@@ -11,6 +11,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import UserMenuContent from '@/components/UserMenuContent.vue';
+import { useAlertState } from '@/composables/useAlertState';
 import { useInitials } from '@/composables/useInitials';
 import { useRailNav } from '@/composables/useRailNav';
 import { dashboard } from '@/routes';
@@ -32,9 +33,16 @@ const page = usePage();
 const { getInitials } = useInitials();
 
 const user = computed(() => page.props.auth.user);
-// Count badges (design): from the shared railCounts prop; alerts are "hot".
+// The shared alert state: the same unread value as the bell and Today.
+const { unread } = useAlertState();
+
+// Count badges (design): from the shared railCounts prop, and the unread
+// alerts (in red, "hot") from the shared alert state.
 const groups = computed(() => {
-    const counts = (page.props.railCounts ?? {}) as Record<string, number>;
+    const counts: Record<string, number> = {
+        ...((page.props.railCounts ?? {}) as Record<string, number>),
+        alerts: unread.value,
+    };
 
     return useRailNav().map((group) => ({
         ...group,
