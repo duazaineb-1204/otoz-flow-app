@@ -373,3 +373,13 @@ Also, when you no longer need it: `DROP DATABASE otoz_flow_install;`
 - Tests: `tests/Feature/Alerts/BellTest.php` (shared state, partial
   reload after read and read-all) and `tests/js/alertsRegression.mjs`
   (instant local update, poll settings).
+- **Open waits for the read** (follow-up): on the Alerts page and in the
+  bell, Open used to post the read and open the car at once; the car's
+  navigation cancelled the read, so it never reached the server. Now
+  `openAlert()` opens the car only when the read request has finished.
+  The Alerts page's Unread tab shows the shared unread count too.
+- **"parentNode" console error**: it started right after the dev server
+  hot-swapped the always-mounted shell (AppLayout and what it renders)
+  in an open tab; every later page change then failed. In development,
+  a script change outside `resources/js/pages/` now reloads the tab
+  instead (`resources/js/lib/hmr.ts`). Production builds are unaffected.

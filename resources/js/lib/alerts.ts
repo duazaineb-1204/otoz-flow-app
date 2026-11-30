@@ -65,8 +65,51 @@ export function markAllReadIn(state: AlertState): void {
     state.unread = 0;
 }
 
+/**
+ * Open an alert: mark it read first and open its car only once the server
+ * has the read. Opening the car is a navigation, which would cancel a
+ * read request still in flight, so it must wait.
+ */
+export function openAlert(
+    alert: AlertRow,
+    markRead: (id: string, then: () => void) => void,
+    openCar: (carId: number) => void,
+): void {
+    const go = (): void => {
+        if (alert.carId) {
+            openCar(alert.carId);
+        }
+    };
+
+    if (alert.read) {
+        go();
+
+        return;
+    }
+
+    markRead(alert.id, go);
+}
+
 export type AlertFilter =
     'all' | 'unread' | 'action' | 'mention' | 'deadline' | 'stage';
+
+/**
+ * The Alerts page's tab counts. "Unread" is the shared unread count (the
+ * same number as the bell and the rail badge); the rest count the list.
+ */
+export function filterCounts(
+    alerts: AlertRow[],
+    unread: number,
+): Record<AlertFilter, number> {
+    const counts = {} as Record<AlertFilter, number>;
+
+    for (const key of ALERT_FILTERS) {
+        counts[key] =
+            key === 'unread' ? unread : filterAlerts(alerts, key).length;
+    }
+
+    return counts;
+}
 
 export const ALERT_FILTERS: AlertFilter[] = [
     'all',

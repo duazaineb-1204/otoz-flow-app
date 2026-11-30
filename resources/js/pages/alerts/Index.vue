@@ -1,19 +1,21 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AlertController from '@/actions/App/Http/Controllers/AlertController';
 import Chip from '@/components/flow/Chip.vue';
 import PageHeader from '@/components/flow/PageHeader.vue';
 import Pill from '@/components/flow/Pill.vue';
 import { Button } from '@/components/ui/button';
+import { useAlertState } from '@/composables/useAlertState';
 import { useCarDrawer } from '@/composables/useCarDrawer';
 import type { AlertFilter, AlertRow } from '@/lib/alerts';
 import {
     ALERT_FILTERS,
     alertText,
     filterAlerts,
+    filterCounts,
     levelTone,
+    openAlert,
 } from '@/lib/alerts';
 import { settings as alertSettings } from '@/routes/alerts';
 
@@ -27,8 +29,11 @@ const props = defineProps<{ alerts: AlertRow[] }>();
 
 const { t, locale } = useI18n();
 const { openCar } = useCarDrawer();
+const { unread, markRead, markAllRead } = useAlertState();
 const filter = ref<AlertFilter>('all');
 const list = computed(() => filterAlerts(props.alerts, filter.value));
+// Tab counts; "Unread" is the shared count, same as the bell and rail.
+const counts = computed(() => filterCounts(props.alerts, unread.value));
 
 function when(iso: string): string {
     return new Date(iso).toLocaleString(
@@ -42,18 +47,25 @@ function when(iso: string): string {
     );
 }
 
-function open(alert: AlertRow): void {
-    if (!alert.read) {
-        router.post(
-            AlertController.read.url({ alert: alert.id }),
-            {},
-            { preserveScroll: true, preserveState: true },
-        );
-    }
+// Reload this page's list along with the shared alert state.
+const also = ['alerts'];
 
-    if (alert.carId) {
-        openCar(alert.carId);
-    }
+// Mark read first, then open the car once the server has it (opening the
+// car straight away cancelled the read request).
+function open(alert: AlertRow): void {
+    openAlert(
+        alert,
+        (id, then) => {
+            alert.read = true;
+            markRead(id, { also, then });
+        },
+        openCar,
+    );
+}
+
+function readAll(): void {
+    props.alerts.forEach((alert) => (alert.read = true));
+    markAllRead({ also });
 }
 </script>
 
@@ -69,13 +81,7 @@ function open(alert: AlertRow): void {
                 <Button
                     variant="secondary"
                     data-test="read-all"
-                    @click="
-                        router.post(
-                            AlertController.readAll.url(),
-                            {},
-                            { preserveScroll: true },
-                        )
-                    "
+                    @click="readAll"
                     >{{ t('alerts.readAll') }}</Button
                 >
                 <Button variant="secondary" as-child>
@@ -91,7 +97,7 @@ function open(alert: AlertRow): void {
                 v-for="key in ALERT_FILTERS"
                 :key="key"
                 :pressed="filter === key"
-                :count="filterAlerts(alerts, key).length"
+                :count="counts[key]"
                 @click="filter = key"
                 >{{ t(`alerts.filters.${key}`) }}</Chip
             >

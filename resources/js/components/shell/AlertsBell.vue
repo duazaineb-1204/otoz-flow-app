@@ -12,7 +12,7 @@ import {
 import { useAlertState } from '@/composables/useAlertState';
 import { useCarDrawer } from '@/composables/useCarDrawer';
 import type { AlertRow } from '@/lib/alerts';
-import { ALERT_PROPS, alertText, levelTone } from '@/lib/alerts';
+import { ALERT_PROPS, alertText, levelTone, openAlert } from '@/lib/alerts';
 import { alerts as alertsPage } from '@/routes';
 
 /**
@@ -47,13 +47,14 @@ function markAll(): void {
     markAllRead();
 }
 
+// Mark read, then open the car once the server has it (opening it straight
+// away cancelled the read request).
 function choose(alert: AlertRow): void {
-    markRead(alert);
-
     if (alert.carId) {
         open.value = false;
-        openCar(alert.carId);
     }
+
+    openAlert(alert, (id, then) => markId(id, { then }), openCar);
 }
 
 function when(iso: string): string {

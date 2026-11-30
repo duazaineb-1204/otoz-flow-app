@@ -7,6 +7,7 @@ import { i18n } from '@/i18n';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import { needsFullReload } from '@/lib/hmr';
 import type { Preferences } from '@/types';
 
 const appName = import.meta.env.VITE_APP_NAME || 'OTOZ Flow';
@@ -38,3 +39,13 @@ router.on('navigate', (event) => {
 });
 
 watchSystemTheme();
+
+// Development: reload the tab when the always-mounted shell changes,
+// instead of hot-swapping it (see lib/hmr.ts).
+if (import.meta.hot) {
+    import.meta.hot.on('vite:beforeUpdate', (payload) => {
+        if (needsFullReload(payload.updates)) {
+            window.location.reload();
+        }
+    });
+}
